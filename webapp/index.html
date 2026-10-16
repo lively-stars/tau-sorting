@@ -296,6 +296,8 @@ function renderSplits() {
       + `<span class="spcoord">${at}</span><button type="button" class="spdel" data-i="${i}" title="remove this split">×</button>${spin}</div>`;
   }).join('');
   host.querySelectorAll('.spdel').forEach(b => b.addEventListener('click', () => {
+    const blocked = splitEditBlocked();
+    if (blocked) { setStatus(blocked, true); return; }
     cancelPendingMove();
     clearTree();
     SPLITS.splice(+b.dataset.i, 1);
@@ -503,6 +505,15 @@ function cliBinningBody() {
   if ((lpt || tpl) && flags) return {error: 'use --split-lambda or the per-group lists, not both'};
   if (lpt && tpl) return {error: 'use --lambda-per-tau or --tau-per-lambda, not both'};
   return {body, cli: true};
+}
+// Plot/panel split edits are a manual-binning intent, mutually exclusive with the #clibin
+// override (compute() drops SPLITS there): refuse with the reason instead of silently no-oping.
+// A tree overlay is fine — its split clicks edit the tree.
+function splitEditBlocked() {
+  if (BINNING_TREE) return null;
+  const cli = cliBinningBody();
+  if (cli.error) return cli.error;
+  return cli.cli ? 'CLI binning (#clibin) is active — clear it to edit splits on the plot' : null;
 }
 
 async function compute() {
@@ -1056,6 +1067,8 @@ function placeSplitAt(lam, tau) {
   lam = +lam;
   tau = +tau;
   if (!Number.isFinite(lam) || !Number.isFinite(tau)) return;
+  const blocked = splitEditBlocked();
+  if (blocked) { setStatus(blocked, true); return; }
   // Dry-run the ordered split list locally (same guillotine rule as the backend):
   // reject a click that falls outside the box or within min-gap of its bin edge,
   // so a redundant click explains itself instead of failing the recompute.
@@ -1170,6 +1183,8 @@ function removeSplitAt(lam, tau) {
   if (SPLIT_MODE !== 'remove') return;
   lam = +lam; tau = +tau;
   if (!Number.isFinite(lam) || !Number.isFinite(tau)) return;
+  const blocked = splitEditBlocked();
+  if (blocked) { setStatus(blocked, true); return; }
   if (BINNING_TREE) {
     // Optimizer tree active: collapse the internal node whose cut lies closest to the click.
     const segs = treeCutSegments(BINNING_TREE);
@@ -1296,6 +1311,8 @@ function moveSplitAt(lam, tau) {
   if (SPLIT_MODE !== 'move') return;
   lam = +lam; tau = +tau;
   if (!Number.isFinite(lam) || !Number.isFinite(tau)) return;
+  const blocked = splitEditBlocked();
+  if (blocked) { setStatus(blocked, true); return; }
   if (!MOVE_STATE) {
     if (BINNING_TREE) {
       const segs = treeCutSegments(BINNING_TREE);
