@@ -744,7 +744,7 @@ async function downloadKappa() {
   const body = {tau_edges:tauwin, lambda_edges:lam, splits:SPLITS, model:$('model').value,
                 min_opacity_delta: parseFloat($('min_opacity_delta').value) || 1};
   if (BINNING_TREE) body.binning_tree = BINNING_TREE;
-  if (cli.cli) {
+  else if (cli.cli) {
     if (cli.body.tau_edges) body.tau_edges = cli.body.tau_edges;
     if (cli.body.lambda_edges) body.lambda_edges = cli.body.lambda_edges;
     if (cli.body.split_lambda_spec) body.split_lambda_spec = cli.body.split_lambda_spec;
@@ -779,7 +779,7 @@ async function downloadNpy() {
   const body = {tau_edges:tauwin, lambda_edges:lam, splits:SPLITS, model:$('model').value,
                 min_opacity_delta: parseFloat($('min_opacity_delta').value) || 1};
   if (BINNING_TREE) body.binning_tree = BINNING_TREE;
-  if (cli.cli) {
+  else if (cli.cli) {
     if (cli.body.tau_edges) body.tau_edges = cli.body.tau_edges;
     if (cli.body.lambda_edges) body.lambda_edges = cli.body.lambda_edges;
     if (cli.body.split_lambda_spec) body.split_lambda_spec = cli.body.split_lambda_spec;
