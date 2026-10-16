@@ -511,6 +511,8 @@ class Handler(BaseHTTPRequestHandler):
                     self._send(400, json.dumps({"error": f"invalid tree file: {e}"}))
                 else:
                     self._send(200, json.dumps(tree))
+        else:
+            self._send(404, json.dumps({"error": "not found"}))
 
     def _save_plot(self):
         """GET /api/save_plot — render the optimizer's before/after Q_rad PNG (seed vs best).
