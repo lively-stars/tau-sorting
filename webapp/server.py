@@ -129,9 +129,9 @@ _QOPT: dict = {
 def _run_plan(opt) -> list[str]:
     """Ordered stage-tag plan for an optimize run (rendered upfront as a checklist).
     General path: optional staged seed (tau groups, fine-grid lambda split),
-    then grow -> polish -> topology."""
+    then grow -> polish -> topology; an explicit tree seed skips the staged steps."""
     plan = ["start"]
-    if opt.get("initial_tau_bins"):
+    if opt.get("initial_tau_bins") and not opt.get("binning_tree"):
         if opt.get("initial_tau_scan"):
             plan.append("tau-scan")
         plan.append("staged-tau")
@@ -184,6 +184,7 @@ def _run_qrad_opt(tau_edges, lambda_edges, flags, model, opt):
             _QOPT["stage"] = tag
 
     try:
+        btree = opt.get("binning_tree")
         _QOPT["result"] = qopt.optimize_qrad(
             tau_edges,
             lambda_edges,
@@ -208,8 +209,13 @@ def _run_qrad_opt(tau_edges, lambda_edges, flags, model, opt):
             tau_per_lambda=opt.get("tau_per_lambda"),
             tau_per_lambda_spec=opt.get("tau_per_lambda_spec"),
             splits=opt.get("splits"),
+            per_group_lambda=bool(opt.get("per_group_lambda")),
+            binning_tree=btree,
             min_opacity_delta=opt["min_opacity_delta"],
-            initial_tau_bins=(opt.get("initial_tau_bins") or None),
+            # An explicit tree (upload / best-trees / re-optimizing the shown tree) is the
+            # highest-priority seed; the staged seed would override it, so it stays off for it
+            # -- CLI parity with qrad_optimize main (initial_tau_bins=None if loaded_tree).
+            initial_tau_bins=(None if btree is not None else (opt.get("initial_tau_bins") or None)),
             initial_tau_scan=int(opt.get("initial_tau_scan") or 0),
             staged_lambda_n_keep=int(opt.get("staged_lambda_n_keep") or 3),
             seed=opt.get("seed"),

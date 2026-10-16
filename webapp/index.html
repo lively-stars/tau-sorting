@@ -601,7 +601,7 @@ async function qoptStart() {
 // Mirror of server _run_plan: ordered stage tags for this request, so the full checklist
 function predictPlan(body) {
   const plan = ['start'];
-  if (body.initial_tau_bins) {
+  if (body.initial_tau_bins && !body.binning_tree) {  // explicit tree seed: staged steps skipped
     if (body.initial_tau_scan) plan.push('tau-scan');
     plan.push('staged-tau');
     plan.push('staged-lambda');
