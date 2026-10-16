@@ -593,10 +593,15 @@ async function qoptStart() {
   try {
     const r = await fetch('/api/optimize_qrad', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
     const d = await r.json();
+    if (!r.ok) throw new Error(d.error || 'server error');
     $('qcancel').style.display = 'inline';
     startQBar(body.max_seconds);
     QPOLL = setInterval(qoptPoll, 1500);
-  } catch(e){ setQStatus(e.message, true); qoptBusy(false); stopQBar(); }
+  } catch(e){
+    setQStatus(e.message, true); qoptBusy(false); stopQBar();
+    renderSteps([], false, []);
+    $('qcancel').style.display = 'none';
+  }
 }
 // Mirror of server _has_custom_seed: a warm-start binning of the request's own (explicit tree,
 // split list, CLI spec, per-group-λ, >2-edge grid) turns staged seeding off server-side, so the
