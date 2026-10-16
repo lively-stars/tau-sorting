@@ -93,9 +93,10 @@
   .tab.active { color:var(--ink); background:var(--panel); border-bottom:1px solid var(--panel); }
   details#qadv { margin-top:8px; }
   details#qadv > summary { color:var(--muted); font-size:12px; cursor:pointer; font-weight:600; margin-bottom:6px; }
-  .adv-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px 10px; }
+  .adv-grid { display:grid; grid-template-columns:1fr; gap:6px 10px; }
   .adv-grid label { display:flex; align-items:center; justify-content:space-between; gap:6px; margin:0; font-weight:500; font-size:12px; }
-  .adv-grid input, .adv-grid select { width:98px; padding:4px 6px; background:#0e1420; color:var(--ink); border:1px solid var(--line); border-radius:7px; font:inherit; font-size:12px; }
+  .adv-grid input[type=number], .adv-grid input[type=text], .adv-grid select { width:98px; padding:4px 6px; background:#0e1420; color:var(--ink); border:1px solid var(--line); border-radius:7px; font:inherit; font-size:12px; }
+  .adv-grid label.flag { justify-content:flex-start; }
 </style>
 </head>
 <body>
