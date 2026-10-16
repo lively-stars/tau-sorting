@@ -276,7 +276,10 @@ const parseEdges = s => s.split(/[,\s]+/).map(t=>t.trim()).filter(Boolean).map(N
 let LAST = null;
 let SPLITS = [];   // ordered [{axis:'tau'|'lam', tau, lam}]; a cut spans the one bin holding its point
 let SPLIT_MODE = null;  // 'tau'|'lam' to place, 'move' to relocate, 'remove' to delete closest; next top-plot click acts
-let MOVE_STATE = null;  // while moving a picked-up split: {axis, splitsBackup?, treeBackup?}
+// while moving a picked-up split: {axis, index, splitsBackup} for the ordered SPLITS list
+// (index = slot the moved split re-inserts at), or {axis, treeBackup[, internal, node, t0/t1/l0/l1]}
+// for the optimizer tree (internal = an inner cut relocated in place, its subtree kept attached).
+let MOVE_STATE = null;
 let BINNING_TREE = null;  // optimizer-result overlay (explicit tree); any box/split edit exits it
 let _editTimer = null;  // debounce for auto-recompute after editing the windows
 const edgesValid = a => a.length === 2 && a.every(Number.isFinite) && a[0] < a[1];
@@ -381,6 +384,18 @@ function treeNodeAtPath(tree, path) {
   let node = tree.root;
   for (const step of path) node = node[step];
   return node;
+}
+// Extreme position of any cut on `axis` under `node` (recursive): max with `wantMax`, else min;
+// ±Infinity when the subtree holds no cut on that axis (used to keep a moved cut on one side).
+function _treeAxisExtreme(node, axis, wantMax) {
+  let best = wantMax ? -Infinity : Infinity;
+  const walk = n => {
+    if (!n || n.leaf || !n.axis) return;
+    if (n.axis === axis) best = wantMax ? Math.max(best, +n.at) : Math.min(best, +n.at);
+    walk(n.lo); walk(n.hi);
+  };
+  walk(node);
+  return best;
 }
 function renderSplitsNote() {
   const host = $('splits_host');
@@ -1185,6 +1200,20 @@ function previewMoveAt(lam, tau) {
   let activeSeg = null;
   if (BINNING_TREE) {
     const walk = (node, tlo, thi, llo, lhi) => {
+      // An inner cut being moved: draw it as if split at the cursor, without descending into
+      // its children (they ride along); cursor outside its span → fall through to the real tree.
+      if (MOVE_STATE.internal && node === MOVE_STATE.node) {
+        if (tlo <= tau && tau <= thi && llo <= lam && lam <= lhi) {
+          if (axis === 'tau') {
+            rects.push([tlo, tau, llo, lhi], [tau, thi, llo, lhi]);
+            activeSeg = {axis: 'tau', at: tau, l0: llo, l1: lhi};
+          } else {
+            rects.push([tlo, thi, llo, lam], [tlo, thi, lam, lhi]);
+            activeSeg = {axis: 'lam', at: lam, t0: tlo, t1: thi};
+          }
+          return;
+        }
+      }
       if (!node || node.leaf || !node.axis) {
         if (tlo <= tau && tau <= thi && llo <= lam && lam <= lhi) {
           if (axis === 'tau') {
@@ -1250,8 +1279,9 @@ function previewMoveAt(lam, tau) {
   }));
   try { Plotly.relayout('chart', {shapes}); } catch (_) {}
 }
-// Click-to-move: first click picks up the closest split (deleting the original without
-// recomputing); mousemove previews the new cut on the plot; second click places + recomputes.
+// Click-to-move: first click picks up the closest split without recomputing — a SPLITS-list entry
+// is removed (re-inserted at the same index on drop), a leaf tree cut is collapsed, an inner tree
+// cut stays put; mousemove previews the new cut on the plot; second click places + recomputes.
 function moveSplitAt(lam, tau) {
   if (SPLIT_MODE !== 'move') return;
   lam = +lam; tau = +tau;
@@ -1268,10 +1298,20 @@ function moveSplitAt(lam, tau) {
         if (dd < bestD) { bestD = dd; best = s; }
       }
       const treeBackup = JSON.parse(JSON.stringify(BINNING_TREE));
-      const parent = treeNodeAtPath(BINNING_TREE, best.path);
-      delete parent.axis; delete parent.at; delete parent.lo; delete parent.hi;
-      parent.leaf = true;
-      MOVE_STATE = {axis: best.axis, treeBackup};
+      const isLeaf = n => !n || !!n.leaf || !n.axis;
+      if (isLeaf(best.node.lo) && isLeaf(best.node.hi)) {
+        // Leaf cut: both sides are single leaves, so collapsing it is lossless; the drop re-splits
+        // the leaf under the cursor (the cut may land in a different leaf/region).
+        const parent = treeNodeAtPath(BINNING_TREE, best.path);
+        delete parent.axis; delete parent.at; delete parent.lo; delete parent.hi;
+        parent.leaf = true;
+        MOVE_STATE = {axis: best.axis, treeBackup};
+      } else {
+        // Inner cut: leave the tree untouched; only this node's own coordinate moves on drop,
+        // so its whole subtree (children and all) stays attached below it.
+        MOVE_STATE = {axis: best.axis, treeBackup, internal: true, node: best.node,
+                      t0: best.t0, t1: best.t1, l0: best.l0, l1: best.l1};
+      }
       renderSplitsNote();
       previewMoveAt(lam, tau);
       $('splitmode_hint').textContent =
@@ -1284,7 +1324,7 @@ function moveSplitAt(lam, tau) {
     if (found.index < 0) { setStatus('no splits to move', true); return; }
     const splitsBackup = SPLITS.map(s => ({...s}));
     const [gone] = SPLITS.splice(found.index, 1);
-    MOVE_STATE = {axis: gone.axis, splitsBackup};
+    MOVE_STATE = {axis: gone.axis, splitsBackup, index: found.index};
     renderSplits();
     previewMoveAt(lam, tau);
     $('splitmode_hint').textContent =
@@ -1293,6 +1333,36 @@ function moveSplitAt(lam, tau) {
   }
   // Second click: place the new split and recompute.
   const axis = MOVE_STATE.axis;
+  if (MOVE_STATE.internal) {
+    // Inner tree cut: relocate this node's own coordinate in place — no clearTree, keep the subtree.
+    const st = MOVE_STATE;
+    const at = +(axis === 'tau' ? tau : lam).toFixed(4);
+    if (tau < st.t0 || tau > st.t1 || lam < st.l0 || lam > st.l1) {
+      setStatus("click falls outside the moving cut's rectangle — ignored", true);
+      return;  // keep MOVE_STATE: fix the aim and click again (Esc cancels)
+    }
+    // Same-axis descendant cuts must stay on their side: lo subtree below `at`, hi subtree above.
+    const loMax = _treeAxisExtreme(st.node.lo, axis, true);
+    const hiMin = _treeAxisExtreme(st.node.hi, axis, false);
+    const ax = axis === 'tau' ? 'τ' : 'λ';
+    if (at <= loMax || at >= hiMin) {
+      setStatus(`the moved cut would cross a child ${ax} cut — ignored`, true);
+      return;
+    }
+    const mg = axis === 'tau' ? MG_TAU : MG_LAM;
+    const [b0, b1] = axis === 'tau' ? [st.t0, st.t1] : [st.l0, st.l1];
+    if (at - b0 < mg || b1 - at < mg || at - loMax < mg || hiMin - at < mg) {
+      setStatus(`the moved cut is too close to its edge or a child ${ax} cut (min gap ${mg}) — ignored`, true);
+      return;
+    }
+    st.node.at = at;
+    MOVE_STATE = null;
+    renderSplitsNote();
+    setStatus(`moved ${axis} cut to ${at.toFixed(3)} in optimizer tree (${_countLeaves(BINNING_TREE.root)} leaves)`);
+    $('splitmode_hint').textContent = 'moving a split — click a cut on the top plot to pick it up (Esc cancels).';
+    compute();
+    return;
+  }
   if (BINNING_TREE) {
     const leaf = treeLeafAt(BINNING_TREE, tau, lam);
     if (!leaf) { setStatus('click falls outside the tree window — ignored', true); return; }
@@ -1320,9 +1390,10 @@ function moveSplitAt(lam, tau) {
     setStatus(err, true);
     return;
   }
+  const backAt = Math.min(MOVE_STATE.index, SPLITS.length);  // read before MOVE_STATE is cleared
   MOVE_STATE = null;
   clearTree();
-  SPLITS.push({axis, tau: +tau.toFixed(4), lam: +lam.toFixed(4), pending: true});
+  SPLITS.splice(backAt, 0, {axis, tau: +tau.toFixed(4), lam: +lam.toFixed(4), pending: true});
   renderSplits();
   const pos = axis === 'tau' ? tau : lam;
   setStatus(`moved ${axis} split to ${axis === 'tau' ? 'tau=' + pos.toFixed(3) : 'lam=' + pos.toFixed(3)}`);
