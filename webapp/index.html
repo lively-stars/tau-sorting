@@ -64,9 +64,10 @@
   button { margin-top:16px; width:100%; padding:11px; font:inherit; font-weight:650; color:#0e1420;
            background:var(--accent); border:none; border-radius:9px; cursor:pointer; }
   button:disabled { opacity:.55; cursor:default; }
-  button.secondary { color:var(--ink); background:#26324a; border:1px solid var(--line); font-weight:600; margin-top:0; }
+  button.secondary, label.secondary { color:var(--ink); background:#26324a; border:1px solid var(--line); font-weight:600; margin-top:0; }
+  label.secondary { display:inline-block; margin:0; padding:11px; font:inherit; font-weight:600; text-align:center; border-radius:9px; cursor:pointer; }
   .opt-row { display:flex; gap:8px; align-items:center; margin-top:6px; flex-wrap:wrap; }
-  .opt-row button { flex:1 1 auto; padding:9px; white-space:nowrap; }
+  .opt-row button, .opt-row label.secondary { flex:1 1 auto; padding:9px; white-space:nowrap; }
   .opt-row .opt-n { display:flex; align-items:center; gap:6px; margin:0; font-weight:500; white-space:nowrap; font-size:13px; }
   .opt-row input[type=number] { width:72px; padding:6px 8px; background:#0e1420; color:var(--ink);
            border:1px solid var(--line); border-radius:8px; font:inherit; }
