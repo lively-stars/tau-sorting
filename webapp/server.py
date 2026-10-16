@@ -580,7 +580,67 @@ class Handler(BaseHTTPRequestHandler):
             model = _resolve_model(req)
             t0 = time.perf_counter()
             if self.path == "/api/optimize_qrad":
+                # Validate the request and build the optimizer options BEFORE touching _QOPT: a 400
+                # from here must leave the previous run's result/history/seed_tree intact (they back
+                # GET /api/save_plot) and must not clear a concurrently running job's flag.
+                if _QOPT["running"]:
+                    # Fast fail before the validation work; the check under the lock below is the
+                    # authoritative one.
+                    raise ValueError("a Q_rad optimization is already running")
+                split_spec = req.get("split_lambda_spec") or None
+                lpt_spec = req.get("lambda_per_tau_spec") or None
+                tpl_spec = req.get("tau_per_lambda_spec") or None
+                flags = qc.resolve_flags(req.get("split_lambda") or None, len(tau_edges) - 1)
+                if split_spec is not None:
+                    flags = qc.parse_split_lambda_flags(split_spec)
+                qc.reference(model)  # warm the chosen model's reference before threading
+                metric = req.get("metric", "rms")
+                if metric not in ("rms", "maxabs", "int_q"):
+                    raise ValueError(f"metric must be rms|maxabs|int_q, got {metric!r}")
+                target = req.get("target_rms")
+                opt = {
+                    "grow": bool(req.get("grow", True)),
+                    "topo": (None if req.get("topo") is None else bool(req.get("topo"))),
+                    # manual split-list warm start (box + ordered splits seed the tree)
+                    "splits": req.get("splits") or None,
+                    # per-column-tau warm start (re-running keeps refining the current cuts)
+                    "tau_per_lambda": req.get("tau_per_lambda") or None,
+                    "tau_per_lambda_spec": tpl_spec,
+                    # per-group-lambda warm start (legacy + CLI spec form)
+                    "lambda_edges_per_tau": req.get("lambda_edges_per_tau") or None,
+                    "lambda_per_tau_spec": lpt_spec,
+                    "binning_tree": req.get("binning_tree") or None,
+                    # split-flag CLI spec (flags above is resolved from it); recorded on opt so
+                    # the custom-seed predicate (_has_custom_seed) can see it
+                    "split_lambda_spec": split_spec,
+                    "metric": metric,
+                    "beam_width": max(1, int(req.get("beam_width", 3) or 3)),  # 1 = greedy grow, >= 2 = beam
+                    # Budget fallbacks match the CLI (`qrad_optimize main --help`):
+                    # batch runs get evals, interactive runs get the clock.
+                    "max_seconds": float(req.get("max_seconds", 1800.0)),
+                    "max_evals": int(req.get("max_evals", 400)),
+                    # user may ask for fewer than the host ceiling, never more.
+                    "max_groups": max(2, min(MAX_GROUPS, int(req.get("max_groups", 8)))),
+                    "initial_tau_bins": max(0, int(_num_opt(req, "initial_tau_bins", 3))),  # 0 = off
+                    "initial_tau_scan": max(0, int(_num_opt(req, "initial_tau_scan", 64))),  # 0 = off
+                    "staged_lambda_n_keep": max(1, int(req.get("staged_lambda_n_keep", 3) or 3)),
+                    "seed": (int(req["seed"]) if req.get("seed") not in (None, "") else None),
+                    "beam_leaves": max(1, int(req.get("beam_leaves", 4) or 4)),
+                    "beam_positions": req.get("beam_positions") or None,
+                    "per_group_lambda": bool(req.get("per_group_lambda", False)),
+                    "window": _window(req),
+                    "target_rms": (float(target) if target else None),
+                    "plateau_evals": max(0, int(req.get("plateau_evals", 0) or 0)),
+                    "plateau_rel": float(req.get("plateau_rel", 0.005) or 0.005),
+                    "grow_tol_rel": float(_num_opt(req, "grow_tol_rel", 0.01)),  # 0 = strictest grow
+                    "min_gap_tau": float(req.get("min_gap_tau", 0.15) or 0.15),
+                    "min_gap_lam": float(req.get("min_gap_lam", 0.10) or 0.10),
+                    "min_opacity_delta": float(req.get("min_opacity_delta", 1.0) or 1.0),
+                }
+                plan = _run_plan(opt, tau_edges, lambda_edges)
                 with _QOPT_LOCK:
+                    # Authoritative check: a job may have started while we validated above, and our
+                    # reset must not clobber it.
                     if _QOPT["running"]:
                         raise ValueError("a Q_rad optimization is already running")
                     _QOPT.update(
@@ -596,68 +656,20 @@ class Handler(BaseHTTPRequestHandler):
                         groups=0,
                         model=model,
                         diagram=None,
-                        plan=[],
+                        plan=plan,
                         stage=None,
                         seed_tree=None,
                         _last_eval_tree=None,
                     )
                 try:
-                    split_spec = req.get("split_lambda_spec") or None
-                    lpt_spec = req.get("lambda_per_tau_spec") or None
-                    tpl_spec = req.get("tau_per_lambda_spec") or None
-                    flags = qc.resolve_flags(req.get("split_lambda") or None, len(tau_edges) - 1)
-                    if split_spec is not None:
-                        flags = qc.parse_split_lambda_flags(split_spec)
-                    qc.reference(model)  # warm the chosen model's reference before threading
-                    metric = req.get("metric", "rms")
-                    if metric not in ("rms", "maxabs", "int_q"):
-                        raise ValueError(f"metric must be rms|maxabs|int_q, got {metric!r}")
-                    target = req.get("target_rms")
-                    opt = {
-                        "grow": bool(req.get("grow", True)),
-                        "topo": (None if req.get("topo") is None else bool(req.get("topo"))),
-                        # manual split-list warm start (box + ordered splits seed the tree)
-                        "splits": req.get("splits") or None,
-                        # per-column-tau warm start (re-running keeps refining the current cuts)
-                        "tau_per_lambda": req.get("tau_per_lambda") or None,
-                        "tau_per_lambda_spec": tpl_spec,
-                        # per-group-lambda warm start (legacy + CLI spec form)
-                        "lambda_edges_per_tau": req.get("lambda_edges_per_tau") or None,
-                        "lambda_per_tau_spec": lpt_spec,
-                        "binning_tree": req.get("binning_tree") or None,
-                        # split-flag CLI spec (flags above is resolved from it); recorded on opt so
-                        # the custom-seed predicate (_has_custom_seed) can see it
-                        "split_lambda_spec": split_spec,
-                        "metric": metric,
-                        "beam_width": max(1, int(req.get("beam_width", 3) or 3)),  # 1 = greedy grow, >= 2 = beam
-                        # Budget fallbacks match the CLI (`qrad_optimize main --help`):
-                        # batch runs get evals, interactive runs get the clock.
-                        "max_seconds": float(req.get("max_seconds", 1800.0)),
-                        "max_evals": int(req.get("max_evals", 400)),
-                        # user may ask for fewer than the host ceiling, never more.
-                        "max_groups": max(2, min(MAX_GROUPS, int(req.get("max_groups", 8)))),
-                        "initial_tau_bins": max(0, int(_num_opt(req, "initial_tau_bins", 3))),  # 0 = off
-                        "initial_tau_scan": max(0, int(_num_opt(req, "initial_tau_scan", 64))),  # 0 = off
-                        "staged_lambda_n_keep": max(1, int(req.get("staged_lambda_n_keep", 3) or 3)),
-                        "seed": (int(req["seed"]) if req.get("seed") not in (None, "") else None),
-                        "beam_leaves": max(1, int(req.get("beam_leaves", 4) or 4)),
-                        "beam_positions": req.get("beam_positions") or None,
-                        "per_group_lambda": bool(req.get("per_group_lambda", False)),
-                        "window": _window(req),
-                        "target_rms": (float(target) if target else None),
-                        "plateau_evals": max(0, int(req.get("plateau_evals", 0) or 0)),
-                        "plateau_rel": float(req.get("plateau_rel", 0.005) or 0.005),
-                        "grow_tol_rel": float(_num_opt(req, "grow_tol_rel", 0.01)),  # 0 = strictest grow
-                        "min_gap_tau": float(req.get("min_gap_tau", 0.15) or 0.15),
-                        "min_gap_lam": float(req.get("min_gap_lam", 0.10) or 0.10),
-                        "min_opacity_delta": float(req.get("min_opacity_delta", 1.0) or 1.0),
-                    }
-                    _QOPT["plan"] = _run_plan(opt, tau_edges, lambda_edges)
                     threading.Thread(
                         target=_run_qrad_opt, args=(tau_edges, lambda_edges, flags, model, opt), daemon=True
                     ).start()
                 except Exception:
-                    _QOPT["running"] = False
+                    # Clear only our own freshly-set flag (validation failures above never reach
+                    # here), so a failed thread start doesn't leave the UI believing a job is running.
+                    with _QOPT_LOCK:
+                        _QOPT["running"] = False
                     raise
                 self._send(200, json.dumps({"started": True}))
                 return
