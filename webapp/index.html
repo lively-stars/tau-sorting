@@ -1632,6 +1632,7 @@ $('size_reset').addEventListener('click', () => {
   $('q_total').value = SIZE_DEFAULTS.qTotal; $('a_total').value = SIZE_DEFAULTS.aTotal;
   document.querySelectorAll('.qw').forEach(el => { el.value = SIZE_DEFAULTS.qw[+el.dataset.i]; });
   document.querySelectorAll('.aw').forEach(el => { el.value = SIZE_DEFAULTS.aw[+el.dataset.i]; });
+  applySizes();
 });
 restoreSizes();
 
