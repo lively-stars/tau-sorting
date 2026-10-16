@@ -450,7 +450,17 @@ async function init() {
   // resume a Q_rad optimization that's already running (e.g. after a page reload)
   try {
     const s = await (await fetch('/api/optimize_qrad_status')).json();
-    if (s.running) { if (s.plan) { QPLAN = s.plan; renderSteps(s.history || [], true, QPLAN, s.stage); } qoptBusy(true); $('qcancel').style.display='inline'; QPOLL = setInterval(qoptPoll, 1500); return; }
+    if (s.running) {
+      if (s.plan) { QPLAN = s.plan; renderSteps(s.history || [], true, QPLAN, s.stage); }
+      qoptBusy(true); $('qcancel').style.display='inline'; QPOLL = setInterval(qoptPoll, 1500);
+      // Still draw the initial chart while the run continues: liveBinning() (qoptPoll) needs LAST.
+      // A poll landing mid-compute memoizes its diagram rms in QLASTDIAG but draws nothing (LAST
+      // null), so reset it afterwards — the next poll then redraws the current best regardless.
+      await compute();
+      QLASTDIAG = null;
+      if (QPOLL) qoptBusy(true);  // compute() re-enabled `go`; the running job keeps the UI locked
+      return;
+    }
   } catch(e){}
   compute();
 }
