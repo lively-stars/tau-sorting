@@ -15,6 +15,7 @@ Run:  uv run python webapp/server.py      (then open http://localhost:8771)
 
 from __future__ import annotations
 
+import copy
 import json
 import os
 import re
@@ -131,6 +132,7 @@ _QOPT: dict = {
     "plan": [],  # ordered stage-tag plan for the run (rendered upfront as a checklist)
     "stage": None,  # current plan stage tag (advances only on plan tags; sub-step noise ignored)
     "seed_tree": None,  # seed binning tree of the running/finished job (for the save-plot before/after)
+    "_last_eval_tree": None,  # snapshot of the latest eval's tree ("start" promotes it to seed_tree)
 }
 
 
@@ -174,9 +176,16 @@ def _run_qrad_opt(tau_edges, lambda_edges, flags, model, opt):
 
     def on_eval(n, cost, r):
         _QOPT["n_evals"] = n
-        # First evaluation is the seed binning: keep its tree for the save-plot before/after.
-        if _QOPT.get("seed_tree") is None and r.get("binning_tree") is not None:
-            _QOPT["seed_tree"] = r["binning_tree"]
+        # Snapshot (deep copy) the tree of every evaluation: the optimizer polishes its live tree
+        # in place after the "start" checkpoint, so a stored reference would drift away from the
+        # rms0 binning it was recorded for. The "start" checkpoint (emitted right after the rms0
+        # evaluation) promotes the latest snapshot to the real seed_tree; the first-eval capture
+        # is only a fallback for runs that never reach "start" (e.g. budget exhausted mid-scan) —
+        # with an initial tau scan the first eval is a random LHS sample, not the seed.
+        if r.get("binning_tree") is not None:
+            _QOPT["_last_eval_tree"] = copy.deepcopy(r["binning_tree"])
+            if _QOPT.get("seed_tree") is None:
+                _QOPT["seed_tree"] = copy.deepcopy(r["binning_tree"])
         _QOPT["groups"] = int(r.get("n_groups", 0))
         rms = float(r["rms"])
         if _QOPT["best"] is None or rms < _QOPT["best"]:
@@ -195,6 +204,11 @@ def _run_qrad_opt(tau_edges, lambda_edges, flags, model, opt):
     def on_progress(tag, value, groups, n):
         if tag == "start":
             _QOPT["rms0"] = float(value)
+            # The "start" checkpoint is emitted immediately after the rms0 evaluation (staged
+            # path) or for an identical tree (non-staged path), so the latest eval snapshot is
+            # the rms0 binning: promote it over any earlier scan/sample tree.
+            if _QOPT.get("_last_eval_tree") is not None:
+                _QOPT["seed_tree"] = _QOPT["_last_eval_tree"]
         _QOPT["history"].append(
             {
                 "tag": tag,
@@ -585,6 +599,7 @@ class Handler(BaseHTTPRequestHandler):
                         plan=[],
                         stage=None,
                         seed_tree=None,
+                        _last_eval_tree=None,
                     )
                 try:
                     split_spec = req.get("split_lambda_spec") or None
