@@ -69,6 +69,14 @@ def _window(req):
     return (lo, hi)
 
 
+def _num_opt(req, key, default):
+    """Numeric optimizer option: default when absent/empty, else the explicit value. Unlike
+    `value or default`, an explicit 0 survives — meaningful as "off" for staged seeding/tau
+    scan, and as the strictest bar for grow_tol_rel."""
+    v = req.get(key)
+    return default if v in (None, "") else v
+
+
 _TREES_DIR = _REPO / "trees"  # paper-claimed optimal tilings (tracked JSON + provenance README)
 
 
@@ -588,8 +596,8 @@ class Handler(BaseHTTPRequestHandler):
                         "max_evals": int(req.get("max_evals", 400)),
                         # user may ask for fewer than the host ceiling, never more.
                         "max_groups": max(2, min(MAX_GROUPS, int(req.get("max_groups", 8)))),
-                        "initial_tau_bins": max(0, int(req.get("initial_tau_bins", 3) or 3)),
-                        "initial_tau_scan": max(0, int(req.get("initial_tau_scan", 64) or 64)),
+                        "initial_tau_bins": max(0, int(_num_opt(req, "initial_tau_bins", 3))),  # 0 = off
+                        "initial_tau_scan": max(0, int(_num_opt(req, "initial_tau_scan", 64))),  # 0 = off
                         "staged_lambda_n_keep": max(1, int(req.get("staged_lambda_n_keep", 3) or 3)),
                         "seed": (int(req["seed"]) if req.get("seed") not in (None, "") else None),
                         "beam_leaves": max(1, int(req.get("beam_leaves", 4) or 4)),
@@ -599,7 +607,7 @@ class Handler(BaseHTTPRequestHandler):
                         "target_rms": (float(target) if target else None),
                         "plateau_evals": max(0, int(req.get("plateau_evals", 0) or 0)),
                         "plateau_rel": float(req.get("plateau_rel", 0.005) or 0.005),
-                        "grow_tol_rel": float(req.get("grow_tol_rel", 0.01) or 0.01),
+                        "grow_tol_rel": float(_num_opt(req, "grow_tol_rel", 0.01)),  # 0 = strictest grow
                         "min_gap_tau": float(req.get("min_gap_tau", 0.15) or 0.15),
                         "min_gap_lam": float(req.get("min_gap_lam", 0.10) or 0.10),
                         "min_opacity_delta": float(req.get("min_opacity_delta", 1.0) or 1.0),
