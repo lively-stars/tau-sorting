@@ -176,7 +176,7 @@
       <span class="opt-n"><input type="number" id="qbudget" min="20" max="1800" value="1800" /> s</span>
     </div>
     <div class="opt-row">
-      <button id="dlplot" class="secondary">&#x2913; Before/after plot (.png)</button>
+      <button id="dlplot" class="secondary" disabled>&#x2913; Before/after plot (.png)</button>
     </div>
     <div id="qprog" class="qprog" title="elapsed / time budget"><div id="qprogbar"></div></div>
     <div id="qstatus" class="hint" style="margin-top:6px; min-height:1.2em"></div>
@@ -466,6 +466,7 @@ async function init() {
       if (QPOLL) qoptBusy(true);  // compute() re-enabled `go`; the running job keeps the UI locked
       return;
     }
+    if (s.result && s.result.binning_tree) $('dlplot').disabled = false;
   } catch(e){}
   compute();
 }
@@ -634,6 +635,7 @@ async function qoptStart() {
     const d = await r.json();
     if (!r.ok) throw new Error(d.error || 'server error');
     $('qcancel').style.display = 'inline';
+    $('dlplot').disabled = true;  // a new run clears the server-side result
     startQBar(body.max_seconds);
     QPOLL = setInterval(qoptPoll, 1500);
   } catch(e){
@@ -723,6 +725,7 @@ function qoptFinish(result) {
   $('qcancel').style.display = 'none';
   qoptBusy(false);
   if (!result || !result.binning_tree) return;  // error path already reported via setQStatus
+  $('dlplot').disabled = false;  // a finished result exists: the before/after plot can render
   if (result.history) renderSteps(result.history, false, QPLAN);
   // The optimizer returns a free-form tree: keep the manual split list intact and show the
   // result as an overlay (any box/split edit exits it via onEdgeEdit).
@@ -734,7 +737,7 @@ function qoptFinish(result) {
 }
 
 async function downloadSavePlot() {
-  setStatus('rendering before/after plot…');
+  setQStatus('rendering before/after plot…');
   try {
     const r = await fetch('/api/save_plot?model=' + encodeURIComponent($('model').value));
     if (!r.ok) { let m='plot failed'; try { m=(await r.json()).error||m; } catch(_){} throw new Error(m); }
@@ -743,8 +746,8 @@ async function downloadSavePlot() {
     const a = document.createElement('a'); a.href = url; a.download = 'qrad_before_after.png';
     document.body.appendChild(a); a.click();
     a.remove(); URL.revokeObjectURL(url);
-    setStatus('downloaded qrad_before_after.png');
-  } catch(e){ setStatus(e.message, true); }
+    setQStatus('downloaded qrad_before_after.png');
+  } catch(e){ setQStatus(e.message, true); }
 }
 
 async function downloadKappa() {
