@@ -592,6 +592,23 @@ class Handler(BaseHTTPRequestHandler):
                 split_spec = req.get("split_lambda_spec") or None
                 lpt_spec = req.get("lambda_per_tau_spec") or None
                 tpl_spec = req.get("tau_per_lambda_spec") or None
+                if tau_edges is None:
+                    # Columns mode (validated above): the shared outer tau window is exact here
+                    # -- tree_from_columns enforces that every column carries the same first/last
+                    # edge -- so derive it from the first column's edge list.
+                    try:
+                        if tcols_early is not None:
+                            first = [float(v) for v in tcols_early[0]]
+                        else:
+                            first = qc.parse_edge_list(tpl_spec[0])
+                    except (TypeError, IndexError, KeyError, ValueError) as e:
+                        raise ValueError(f"columns mode without tau_edges needs per-column edge lists: {e}") from e
+                    if len(first) < 2 or first[0] >= first[-1]:
+                        raise ValueError(
+                            "columns mode without tau_edges needs per-column edge lists: "
+                            f"column 0 needs >= 2 increasing tau edges, got {first}"
+                        )
+                    tau_edges = [first[0], first[-1]]
                 flags = qc.resolve_flags(req.get("split_lambda") or None, len(tau_edges) - 1)
                 if split_spec is not None:
                     flags = qc.parse_split_lambda_flags(split_spec)
