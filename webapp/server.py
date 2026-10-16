@@ -134,12 +134,30 @@ _QOPT: dict = {
 }
 
 
-def _run_plan(opt) -> list[str]:
+def _has_custom_seed(opt, tau_edges, lambda_edges) -> bool:
+    """True when the request carries its own warm-start binning: an explicit tree, a split
+    list, a CLI spec (split-lambda flags, per-tau lambda, per-column tau), the per-group-lambda
+    checkbox, or a custom tau/lambda grid (>2 edges -- the plain UI windows have exactly 2
+    each). The staged seed would override any of those, so it must stay off for them; the CLI
+    does the same (`qrad_optimize main --load-tree` passes `initial_tau_bins=None`)."""
+    if opt.get("binning_tree") is not None or opt.get("splits"):
+        return True
+    if opt.get("split_lambda_spec") is not None or opt.get("per_group_lambda"):
+        return True
+    if any(
+        opt.get(k) is not None
+        for k in ("lambda_edges_per_tau", "lambda_per_tau_spec", "tau_per_lambda", "tau_per_lambda_spec")
+    ):
+        return True
+    return any(e is not None and len(e) > 2 for e in (tau_edges, lambda_edges))
+
+
+def _run_plan(opt, tau_edges, lambda_edges) -> list[str]:
     """Ordered stage-tag plan for an optimize run (rendered upfront as a checklist).
     General path: optional staged seed (tau groups, fine-grid lambda split),
-    then grow -> polish -> topology; an explicit tree seed skips the staged steps."""
+    then grow -> polish -> topology; a custom seed (see _has_custom_seed) skips the staged steps."""
     plan = ["start"]
-    if opt.get("initial_tau_bins") and not opt.get("binning_tree"):
+    if opt.get("initial_tau_bins") and not _has_custom_seed(opt, tau_edges, lambda_edges):
         if opt.get("initial_tau_scan"):
             plan.append("tau-scan")
         plan.append("staged-tau")
@@ -192,7 +210,11 @@ def _run_qrad_opt(tau_edges, lambda_edges, flags, model, opt):
             _QOPT["stage"] = tag
 
     try:
+        # A custom seed (explicit tree, split list, CLI spec, per-group lambda, custom grid -- see
+        # _has_custom_seed) is the highest-priority seed; the staged seed would override it, so it
+        # stays off for it -- CLI parity with qrad_optimize main (initial_tau_bins=None if loaded_tree).
         btree = opt.get("binning_tree")
+        custom_seed = _has_custom_seed(opt, tau_edges, lambda_edges)
         _QOPT["result"] = qopt.optimize_qrad(
             tau_edges,
             lambda_edges,
@@ -220,11 +242,11 @@ def _run_qrad_opt(tau_edges, lambda_edges, flags, model, opt):
             per_group_lambda=bool(opt.get("per_group_lambda")),
             binning_tree=btree,
             min_opacity_delta=opt["min_opacity_delta"],
-            # An explicit tree (upload / best-trees / re-optimizing the shown tree) is the
-            # highest-priority seed; the staged seed would override it, so it stays off for it
-            # -- CLI parity with qrad_optimize main (initial_tau_bins=None if loaded_tree).
-            initial_tau_bins=(None if btree is not None else (opt.get("initial_tau_bins") or None)),
-            initial_tau_scan=int(opt.get("initial_tau_scan") or 0),
+            # The staged seed is off whenever the request carries its own warm start (see
+            # _has_custom_seed) -- CLI parity with qrad_optimize main (initial_tau_bins=None
+            # if loaded_tree); initial_tau_scan is inert outside the staged branch, 0 for parity.
+            initial_tau_bins=(None if custom_seed else (opt.get("initial_tau_bins") or None)),
+            initial_tau_scan=(0 if custom_seed else int(opt.get("initial_tau_scan") or 0)),
             staged_lambda_n_keep=int(opt.get("staged_lambda_n_keep") or 3),
             seed=opt.get("seed"),
             freeze_top=bool(opt.get("freeze_top", True)),
@@ -588,6 +610,9 @@ class Handler(BaseHTTPRequestHandler):
                         "lambda_edges_per_tau": req.get("lambda_edges_per_tau") or None,
                         "lambda_per_tau_spec": lpt_spec,
                         "binning_tree": req.get("binning_tree") or None,
+                        # split-flag CLI spec (flags above is resolved from it); recorded on opt so
+                        # the custom-seed predicate (_has_custom_seed) can see it
+                        "split_lambda_spec": split_spec,
                         "metric": metric,
                         "beam_width": max(1, int(req.get("beam_width", 3) or 3)),  # 1 = greedy grow, >= 2 = beam
                         # Budget fallbacks match the CLI (`qrad_optimize main --help`):
@@ -612,7 +637,7 @@ class Handler(BaseHTTPRequestHandler):
                         "min_gap_lam": float(req.get("min_gap_lam", 0.10) or 0.10),
                         "min_opacity_delta": float(req.get("min_opacity_delta", 1.0) or 1.0),
                     }
-                    _QOPT["plan"] = _run_plan(opt)
+                    _QOPT["plan"] = _run_plan(opt, tau_edges, lambda_edges)
                     threading.Thread(
                         target=_run_qrad_opt, args=(tau_edges, lambda_edges, flags, model, opt), daemon=True
                     ).start()

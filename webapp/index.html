@@ -598,10 +598,24 @@ async function qoptStart() {
     QPOLL = setInterval(qoptPoll, 1500);
   } catch(e){ setQStatus(e.message, true); qoptBusy(false); stopQBar(); }
 }
+// Mirror of server _has_custom_seed: a warm-start binning of the request's own (explicit tree,
+// split list, CLI spec, per-group-λ, >2-edge grid) turns staged seeding off server-side, so the
+// plan must skip the staged bullets for it too. Missing edge arrays count as the 2-edge window.
+function hasCustomSeed(body) {
+  if (body.binning_tree) return true;
+  if (body.splits && body.splits.length) return true;
+  if (body.split_lambda_spec) return true;
+  if (body.lambda_per_tau_spec && body.lambda_per_tau_spec.length) return true;
+  if (body.tau_per_lambda_spec && body.tau_per_lambda_spec.length) return true;
+  if (body.per_group_lambda) return true;
+  if (body.tau_edges && body.tau_edges.length > 2) return true;
+  if (body.lambda_edges && body.lambda_edges.length > 2) return true;
+  return false;
+}
 // Mirror of server _run_plan: ordered stage tags for this request, so the full checklist
 function predictPlan(body) {
   const plan = ['start'];
-  if (body.initial_tau_bins && !body.binning_tree) {  // explicit tree seed: staged steps skipped
+  if (body.initial_tau_bins && !hasCustomSeed(body)) {  // custom seed: staged steps skipped
     if (body.initial_tau_scan) plan.push('tau-scan');
     plan.push('staged-tau');
     plan.push('staged-lambda');
