@@ -23,7 +23,6 @@ wheels/
 *.jpg
 *.jpeg
 *.png
-*.pdf
 *.gif
 !plots/*.jpg
 !plots/*.png
@@ -51,3 +50,10 @@ debug_tau_bin_*.json
 # Q_rad explorer server runtime (make start/stop)
 .webapp.pid
 webapp.log
+
+# Local manuscript checkout (separate git repo; the paper lives there)
+overleaf-paper/
+
+# Transient per-evaluation optimizer frame dumps
+runs/
+runs_ab/
