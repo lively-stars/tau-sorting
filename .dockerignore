@@ -37,10 +37,12 @@ kappa_*.dat
 tau_bin_opacities.npy
 debug_tau_bin_*.json
 
-# Blanket-ignore opacity .dat files, then re-include the tracked 1D model atmospheres.
-# models/*.dat must ship in the image so every model is selectable in the webapp.
+# Blanket-ignore opacity .dat files, then re-include the 1D model atmospheres.
+# models/*.dat are symlinks into atmospheres/, so the link targets must ship too --
+# without them the image carries broken links and the webapp loses those models.
 **/*.dat
 !models/*.dat
+!atmospheres/*.dat
 
 # Figures / archives / transient outputs (not needed at runtime)
 plots/

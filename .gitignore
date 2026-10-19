@@ -30,8 +30,10 @@ wheels/
 
 # Data
 *.dat
-# but track the small ASCII 1D atmospheric model so the tools run out-of-the-box
+# but track the small ASCII 1D model atmospheres so the tools run out-of-the-box: the
+# atmosphere data itself, plus the models/ symlinks that expose it in the discovery dir
 !models/*.dat
+!atmospheres/*.dat
 diff_binning
 *.nc
 *.tar

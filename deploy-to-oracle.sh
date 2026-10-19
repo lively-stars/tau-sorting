@@ -176,6 +176,31 @@ n_trees="$(remote_py 'import urllib.request,json;print(len(json.load(urllib.requ
 echo "trees served: ${n_trees} (minimum ${MIN_TREES})."
 [ "$n_trees" -ge "$MIN_TREES" ] || die "/api/trees serves only ${n_trees} trees"
 
+# Every atmosphere that validates locally (models/*.dat; dangling symlinks skipped) must
+# be in the served model list — this catches a build context that dropped the .dat files.
+phase "Verify: /api/models serves every locally valid atmosphere"
+expected_models=""
+n_expected=0
+for f in models/*.dat; do
+    [ -f "$f" ] || continue  # skip dangling symlinks (nothing to ship)
+    expected_models="${expected_models}$(basename -- "$f")"$'\n'
+    n_expected=$((n_expected + 1))
+done
+served_models="$(remote_py 'import urllib.request,json;d=json.load(urllib.request.urlopen("http://localhost:8771/api/models",timeout=30));print(" ".join(m["name"] for m in d["models"] if m["ok"]))' \
+    2>/dev/null || echo "")"
+missing_models=""
+# NB: IFS is $'\n\t' in this script, so split the expected list line-wise (never on spaces).
+while IFS= read -r m; do
+    [ -n "$m" ] || continue
+    case " ${served_models} " in
+        *" ${m} "*) ;;
+        *) missing_models="${missing_models} ${m}" ;;
+    esac
+done <<< "${expected_models}"
+n_served=$(echo "${served_models}" | wc -w | tr -d ' ')
+echo "models served: ${n_served} valid (locally valid: ${n_expected})."
+[ -z "$missing_models" ] || die "models missing from /api/models:${missing_models}"
+
 # The recreate itself kills the old container with SIGKILL (exitCode=137), so a
 # bare 137 match is meaningless. OOM is `oomKilled=true` on a die event, or an
 # `oom` action (a kernel OOM also bumps RestartCount, checked above).
@@ -211,6 +236,7 @@ echo "  Container:  ${container_state}"
 echo "  mem_limit:  ${mem_bytes} bytes"
 echo "  Health:     HTTP ${http_code} @ ${CONTAINER}:http://localhost:8771/api/init"
 echo "  Trees:      ${n_trees} via /api/trees"
+echo "  Models:     ${n_served}/${n_expected} atmospheres via /api/models"
 echo "  URL:        ${PUBLIC_URL}"
 echo "  Elapsed:    ${elapsed}s"
 echo "  Result:     ✅ SUCCESS — app is serving."
