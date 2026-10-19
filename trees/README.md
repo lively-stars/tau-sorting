@@ -10,7 +10,9 @@ Two generations live here:
   campaign;
 - `released/` holds the **paper finals**: the same trees after the final
   `root-release` phase (or its exact replay, `runs_atm5g/root_release_apply.py`),
-  re-scored at the present default `smooth_window=15`.
+  re-scored at the present default `smooth_window=15`;
+- `atm5g/` is the raw 12-atmosphere campaign archive (frozen staged root),
+  mirrored post-release as `released/trees__atm5g__*`.
 
 Use `released/` to reproduce the paper's numbers; the top-level trees document
 how the search arrived there. Names match (`trees/best_436.json` ->

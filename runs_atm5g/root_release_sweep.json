@@ -1,0 +1,191 @@
+[
+ {
+  "file": "trees/best_436.json",
+  "model": "G2_1D.dat",
+  "root_tau_before": 3.52,
+  "rms_before": 43151610.3778026,
+  "rms_after": 41188681.780395396,
+  "root_tau_after": 3.42,
+  "gain_pct": 4.548911570672104
+ },
+ {
+  "file": "trees/cap2_best.json",
+  "model": "G2_1D.dat",
+  "root_tau_before": 2.02,
+  "rms_before": 180922164.58086038,
+  "rms_after": 180922164.58086038,
+  "root_tau_after": 2.02,
+  "gain_pct": 0.0
+ },
+ {
+  "file": "trees/cap3_best.json",
+  "model": "G2_1D.dat",
+  "root_tau_before": 2.07,
+  "rms_before": 123905596.30420297,
+  "rms_after": 123905596.30420297,
+  "root_tau_after": 2.07,
+  "gain_pct": 0.0
+ },
+ {
+  "file": "trees/cap4_best.json",
+  "model": "G2_1D.dat",
+  "root_tau_before": 1.72,
+  "rms_before": 100129813.18305403,
+  "rms_after": 100129813.18305403,
+  "root_tau_after": 1.72,
+  "gain_pct": 0.0
+ },
+ {
+  "file": "trees/cap6_best.json",
+  "model": "G2_1D.dat",
+  "root_tau_before": 4.87,
+  "rms_before": 44104907.6505755,
+  "rms_after": 44034023.27750349,
+  "root_tau_after": 4.57,
+  "gain_pct": 0.1607176544469838
+ },
+ {
+  "file": "trees/k4_cap2_best.json",
+  "model": "K4_p05.dat",
+  "root_tau_before": 0.22,
+  "rms_before": 108797508.26822528,
+  "rms_after": 108797508.26822528,
+  "root_tau_after": 0.22,
+  "gain_pct": 0.0
+ },
+ {
+  "file": "trees/k4_cap3_best.json",
+  "model": "K4_p05.dat",
+  "root_tau_before": -0.13,
+  "rms_before": 96027214.02762645,
+  "rms_after": 96027214.02762645,
+  "root_tau_after": -0.13,
+  "gain_pct": 0.0
+ },
+ {
+  "file": "trees/k4_cap4_best.json",
+  "model": "K4_p05.dat",
+  "root_tau_before": -0.18,
+  "rms_before": 78507282.36014964,
+  "rms_after": 78507282.36014964,
+  "root_tau_after": -0.18,
+  "gain_pct": 0.0
+ },
+ {
+  "file": "trees/k4_cap5_best.json",
+  "model": "K4_p05.dat",
+  "root_tau_before": 1.07,
+  "rms_before": 34647432.53943368,
+  "rms_after": 33780865.969202176,
+  "root_tau_after": 0.97,
+  "gain_pct": 2.5010989464954707
+ },
+ {
+  "file": "trees/k4_cap6_best.json",
+  "model": "K4_p05.dat",
+  "root_tau_before": 1.07,
+  "rms_before": 29335111.652466934,
+  "rms_after": 29279018.044445343,
+  "root_tau_after": 1.37,
+  "gain_pct": 0.19121661674968832
+ },
+ {
+  "file": "trees/seed5g_0.json",
+  "model": "G2_1D.dat",
+  "root_tau_before": 4.97,
+  "rms_before": 99294348.66193752,
+  "rms_after": 92686485.2056371,
+  "root_tau_after": 4.47,
+  "gain_pct": 6.654823306004941
+ },
+ {
+  "file": "trees/seed5g_1.json",
+  "model": "G2_1D.dat",
+  "root_tau_before": 3.57,
+  "rms_before": 91570566.20078276,
+  "rms_after": 89999721.12329204,
+  "root_tau_after": 3.47,
+  "gain_pct": 1.715447597043786
+ },
+ {
+  "file": "trees/seed5g_2.json",
+  "model": "G2_1D.dat",
+  "root_tau_before": 4.37,
+  "rms_before": 85904966.21109335,
+  "rms_after": 83137386.01310617,
+  "root_tau_after": 3.87,
+  "gain_pct": 3.2216766038722824
+ },
+ {
+  "file": "trees/seed5g_3.json",
+  "model": "G2_1D.dat",
+  "root_tau_before": 4.37,
+  "rms_before": 46442239.42002341,
+  "rms_after": 46442239.42002341,
+  "root_tau_after": 4.37,
+  "gain_pct": 0.0
+ },
+ {
+  "file": "trees/seed5g_4.json",
+  "model": "G2_1D.dat",
+  "root_tau_before": 4.37,
+  "rms_before": 91759211.58180106,
+  "rms_after": 88639486.09133448,
+  "root_tau_after": 3.97,
+  "gain_pct": 3.3999044201523265
+ },
+ {
+  "file": "trees/atm5g/G2_1D_s0.json",
+  "model": "G2_1D.dat",
+  "root_tau_before": 4.87,
+  "rms_before": 47517163.03023507,
+  "rms_after": 46383540.782453984,
+  "root_tau_after": 4.47,
+  "gain_pct": 2.3857111314910817
+ },
+ {
+  "file": "trees/atm5g/G2_1D_s1.json",
+  "model": "G2_1D.dat",
+  "root_tau_before": 3.97,
+  "rms_before": 50527086.07892503,
+  "rms_after": 46442239.42002341,
+  "root_tau_after": 4.37,
+  "gain_pct": 8.0844690954886
+ },
+ {
+  "file": "trees/atm5g/G2_1D_s2.json",
+  "model": "G2_1D.dat",
+  "root_tau_before": 3.97,
+  "rms_before": 50785941.63915919,
+  "rms_after": 45101748.3357893,
+  "root_tau_after": 4.37,
+  "gain_pct": 11.19245428933233
+ },
+ {
+  "file": "trees/atm5g/K4_p05_s0.json",
+  "model": "K4_p05.dat",
+  "root_tau_before": 1.07,
+  "rms_before": 31124734.64560731,
+  "rms_after": 30100643.3916524,
+  "root_tau_after": 0.77,
+  "gain_pct": 3.2902810758563095
+ },
+ {
+  "file": "trees/atm5g/K4_p05_s1.json",
+  "model": "K4_p05.dat",
+  "root_tau_before": 1.27,
+  "rms_before": 45940218.502802245,
+  "rms_after": 42416962.5737,
+  "root_tau_after": 1.47,
+  "gain_pct": 7.669218919555926
+ },
+ {
+  "file": "trees/atm5g/K4_p05_s2.json",
+  "model": "K4_p05.dat",
+  "root_tau_before": 1.87,
+  "rms_before": 29588911.94595564,
+  "rms_after": 29588911.94595564,
+  "root_tau_after": 1.87,
+  "gain_pct": 0.0
+ }
+]

@@ -1,0 +1,1087 @@
+[
+ {
+  "file": "trees/best_436.json",
+  "model": "G2_1D.dat",
+  "root_tau_before": 3.52,
+  "rms_before": 43151610.3778026,
+  "rms_after": 41188681.780395396,
+  "root_tau_after": 3.42,
+  "gain_pct": 4.548911570672104,
+  "rms_refined": 40399420.57924528,
+  "root_tau_refined": 3.47,
+  "gain_refined_pct": 6.377953857251793,
+  "refine_evals": 29,
+  "tree": {
+   "window_tau": [
+    -0.63,
+    7.0
+   ],
+   "window_lam": [
+    3.0,
+    5.0
+   ],
+   "root": {
+    "axis": "tau",
+    "at": 3.47,
+    "lo": {
+     "axis": "lam",
+     "at": 3.82,
+     "lo": {
+      "axis": "tau",
+      "at": 1.05,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "leaf": true
+      }
+     },
+     "hi": {
+      "axis": "lam",
+      "at": 4.343,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "leaf": true
+      }
+     }
+    },
+    "hi": {
+     "leaf": true
+    },
+    "frozen": true
+   }
+  }
+ },
+ {
+  "file": "trees/cap2_best.json",
+  "model": "G2_1D.dat",
+  "root_tau_before": 2.02,
+  "rms_before": 180922164.58086038,
+  "rms_after": 180922164.58086038,
+  "root_tau_after": 2.02,
+  "gain_pct": 0.0,
+  "rms_refined": 180922164.58086038,
+  "root_tau_refined": 2.02,
+  "gain_refined_pct": 0.0,
+  "refine_evals": 18,
+  "tree": {
+   "window_tau": [
+    -0.63,
+    7.0
+   ],
+   "window_lam": [
+    3.0,
+    5.0
+   ],
+   "root": {
+    "axis": "tau",
+    "at": 2.02,
+    "lo": {
+     "leaf": true
+    },
+    "hi": {
+     "leaf": true
+    },
+    "frozen": true
+   }
+  }
+ },
+ {
+  "file": "trees/cap3_best.json",
+  "model": "G2_1D.dat",
+  "root_tau_before": 2.07,
+  "rms_before": 123905596.30420297,
+  "rms_after": 123905596.30420297,
+  "root_tau_after": 2.07,
+  "gain_pct": 0.0,
+  "rms_refined": 123905596.30420297,
+  "root_tau_refined": 2.07,
+  "gain_refined_pct": 0.0,
+  "refine_evals": 27,
+  "tree": {
+   "window_tau": [
+    -0.63,
+    7.0
+   ],
+   "window_lam": [
+    3.0,
+    5.0
+   ],
+   "root": {
+    "axis": "tau",
+    "at": 2.07,
+    "lo": {
+     "leaf": true
+    },
+    "hi": {
+     "axis": "tau",
+     "at": 4.87,
+     "lo": {
+      "leaf": true
+     },
+     "hi": {
+      "leaf": true
+     },
+     "frozen": true
+    }
+   }
+  }
+ },
+ {
+  "file": "trees/cap4_best.json",
+  "model": "G2_1D.dat",
+  "root_tau_before": 1.72,
+  "rms_before": 100129813.18305403,
+  "rms_after": 100129813.18305403,
+  "root_tau_after": 1.72,
+  "gain_pct": 0.0,
+  "rms_refined": 99805069.51032938,
+  "root_tau_refined": 1.72,
+  "gain_refined_pct": 0.3243226591574316,
+  "refine_evals": 29,
+  "tree": {
+   "window_tau": [
+    -0.63,
+    7.0
+   ],
+   "window_lam": [
+    3.0,
+    5.0
+   ],
+   "root": {
+    "axis": "tau",
+    "at": 1.72,
+    "lo": {
+     "axis": "lam",
+     "at": 4.25,
+     "lo": {
+      "leaf": true
+     },
+     "hi": {
+      "leaf": true
+     }
+    },
+    "hi": {
+     "axis": "tau",
+     "at": 4.07,
+     "lo": {
+      "leaf": true
+     },
+     "hi": {
+      "leaf": true
+     },
+     "frozen": true
+    }
+   }
+  }
+ },
+ {
+  "file": "trees/cap6_best.json",
+  "model": "G2_1D.dat",
+  "root_tau_before": 4.87,
+  "rms_before": 44104907.6505755,
+  "rms_after": 44034023.27750349,
+  "root_tau_after": 4.57,
+  "gain_pct": 0.1607176544469838,
+  "rms_refined": 44034023.27750349,
+  "root_tau_refined": 4.57,
+  "gain_refined_pct": 0.1607176544469838,
+  "refine_evals": 27,
+  "tree": {
+   "window_tau": [
+    -0.63,
+    7.0
+   ],
+   "window_lam": [
+    3.0,
+    5.0
+   ],
+   "root": {
+    "axis": "tau",
+    "at": 4.57,
+    "lo": {
+     "axis": "lam",
+     "at": 3.82,
+     "lo": {
+      "axis": "tau",
+      "at": 1.05,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "axis": "tau",
+       "at": 1.95,
+       "lo": {
+        "leaf": true
+       },
+       "hi": {
+        "axis": "tau",
+        "at": 2.5,
+        "lo": {
+         "leaf": true
+        },
+        "hi": {
+         "leaf": true
+        }
+       }
+      }
+     },
+     "hi": {
+      "leaf": true
+     }
+    },
+    "hi": {
+     "leaf": true
+    },
+    "frozen": true
+   }
+  }
+ },
+ {
+  "file": "trees/k4_cap2_best.json",
+  "model": "K4_p05.dat",
+  "root_tau_before": 0.22,
+  "rms_before": 108797508.26822528,
+  "rms_after": 108797508.26822528,
+  "root_tau_after": 0.22,
+  "gain_pct": 0.0,
+  "rms_refined": 108797508.26822528,
+  "root_tau_refined": 0.22,
+  "gain_refined_pct": 0.0,
+  "refine_evals": 18,
+  "tree": {
+   "window_tau": [
+    -0.63,
+    7.0
+   ],
+   "window_lam": [
+    3.0,
+    5.0
+   ],
+   "root": {
+    "axis": "tau",
+    "at": 0.22,
+    "lo": {
+     "leaf": true
+    },
+    "hi": {
+     "leaf": true
+    },
+    "frozen": true
+   }
+  }
+ },
+ {
+  "file": "trees/k4_cap3_best.json",
+  "model": "K4_p05.dat",
+  "root_tau_before": -0.13,
+  "rms_before": 96027214.02762645,
+  "rms_after": 96027214.02762645,
+  "root_tau_after": -0.13,
+  "gain_pct": 0.0,
+  "rms_refined": 96027214.02762645,
+  "root_tau_refined": -0.13,
+  "gain_refined_pct": 0.0,
+  "refine_evals": 27,
+  "tree": {
+   "window_tau": [
+    -0.63,
+    7.0
+   ],
+   "window_lam": [
+    3.0,
+    5.0
+   ],
+   "root": {
+    "axis": "tau",
+    "at": -0.13,
+    "lo": {
+     "leaf": true
+    },
+    "hi": {
+     "axis": "tau",
+     "at": 1.27,
+     "lo": {
+      "leaf": true
+     },
+     "hi": {
+      "leaf": true
+     },
+     "frozen": true
+    }
+   }
+  }
+ },
+ {
+  "file": "trees/k4_cap4_best.json",
+  "model": "K4_p05.dat",
+  "root_tau_before": -0.18,
+  "rms_before": 78507282.36014964,
+  "rms_after": 78507282.36014964,
+  "root_tau_after": -0.18,
+  "gain_pct": 0.0,
+  "rms_refined": 78507282.36014964,
+  "root_tau_refined": -0.18,
+  "gain_refined_pct": 0.0,
+  "refine_evals": 36,
+  "tree": {
+   "window_tau": [
+    -0.63,
+    7.0
+   ],
+   "window_lam": [
+    3.0,
+    5.0
+   ],
+   "root": {
+    "axis": "tau",
+    "at": -0.18,
+    "lo": {
+     "leaf": true
+    },
+    "hi": {
+     "axis": "tau",
+     "at": 1.07,
+     "lo": {
+      "leaf": true
+     },
+     "hi": {
+      "axis": "tau",
+      "at": 3.2455,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "leaf": true
+      }
+     },
+     "frozen": true
+    }
+   }
+  }
+ },
+ {
+  "file": "trees/k4_cap5_best.json",
+  "model": "K4_p05.dat",
+  "root_tau_before": 1.07,
+  "rms_before": 34647432.53943368,
+  "rms_after": 33780865.969202176,
+  "root_tau_after": 0.97,
+  "gain_pct": 2.5010989464954707,
+  "rms_refined": 29636485.50388558,
+  "root_tau_refined": 0.92,
+  "gain_refined_pct": 14.46267924714172,
+  "refine_evals": 42,
+  "tree": {
+   "window_tau": [
+    -0.63,
+    7.0
+   ],
+   "window_lam": [
+    3.0,
+    5.0
+   ],
+   "root": {
+    "axis": "tau",
+    "at": 0.92,
+    "lo": {
+     "axis": "lam",
+     "at": 3.94,
+     "lo": {
+      "axis": "tau",
+      "at": 0.55,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "leaf": true
+      }
+     },
+     "hi": {
+      "leaf": true
+     }
+    },
+    "hi": {
+     "axis": "tau",
+     "at": 2.8455,
+     "lo": {
+      "leaf": true
+     },
+     "hi": {
+      "leaf": true
+     }
+    },
+    "frozen": true
+   }
+  }
+ },
+ {
+  "file": "trees/k4_cap6_best.json",
+  "model": "K4_p05.dat",
+  "root_tau_before": 1.07,
+  "rms_before": 29335111.652466934,
+  "rms_after": 29279018.044445343,
+  "root_tau_after": 1.37,
+  "gain_pct": 0.19121661674968832,
+  "rms_refined": 28961030.208190937,
+  "root_tau_refined": 1.42,
+  "gain_refined_pct": 1.2752003425374359,
+  "refine_evals": 51,
+  "tree": {
+   "window_tau": [
+    -0.63,
+    7.0
+   ],
+   "window_lam": [
+    3.0,
+    5.0
+   ],
+   "root": {
+    "axis": "tau",
+    "at": 1.42,
+    "lo": {
+     "axis": "lam",
+     "at": 3.94,
+     "lo": {
+      "axis": "tau",
+      "at": 0.5,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "leaf": true
+      }
+     },
+     "hi": {
+      "axis": "tau",
+      "at": 0.425,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "leaf": true
+      }
+     }
+    },
+    "hi": {
+     "axis": "tau",
+     "at": 2.8455,
+     "lo": {
+      "leaf": true
+     },
+     "hi": {
+      "leaf": true
+     }
+    },
+    "frozen": true
+   }
+  }
+ },
+ {
+  "file": "trees/seed5g_0.json",
+  "model": "G2_1D.dat",
+  "root_tau_before": 4.97,
+  "rms_before": 99294348.66193752,
+  "rms_after": 92686485.2056371,
+  "root_tau_after": 4.47,
+  "gain_pct": 6.654823306004941,
+  "rms_refined": 91759211.58180106,
+  "root_tau_refined": 4.37,
+  "gain_refined_pct": 7.588686749727285,
+  "refine_evals": 28,
+  "tree": {
+   "window_tau": [
+    -0.63,
+    7.0
+   ],
+   "window_lam": [
+    3.0,
+    5.0
+   ],
+   "root": {
+    "axis": "tau",
+    "at": 4.37,
+    "lo": {
+     "axis": "lam",
+     "at": 3.35,
+     "lo": {
+      "leaf": true
+     },
+     "hi": {
+      "axis": "tau",
+      "at": 1.77,
+      "lo": {
+       "axis": "lam",
+       "at": 4.275,
+       "lo": {
+        "leaf": true
+       },
+       "hi": {
+        "leaf": true
+       }
+      },
+      "hi": {
+       "leaf": true
+      }
+     }
+    },
+    "hi": {
+     "leaf": true
+    },
+    "frozen": true
+   }
+  }
+ },
+ {
+  "file": "trees/seed5g_1.json",
+  "model": "G2_1D.dat",
+  "root_tau_before": 3.57,
+  "rms_before": 91570566.20078276,
+  "rms_after": 89999721.12329204,
+  "root_tau_after": 3.47,
+  "gain_pct": 1.715447597043786,
+  "rms_refined": 89863357.2628683,
+  "root_tau_refined": 3.47,
+  "gain_refined_pct": 1.864364291655835,
+  "refine_evals": 37,
+  "tree": {
+   "window_tau": [
+    -0.63,
+    7.0
+   ],
+   "window_lam": [
+    3.0,
+    5.0
+   ],
+   "root": {
+    "axis": "tau",
+    "at": 3.47,
+    "lo": {
+     "axis": "lam",
+     "at": 3.83,
+     "lo": {
+      "axis": "tau",
+      "at": 0.72,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "leaf": true
+      }
+     },
+     "hi": {
+      "axis": "tau",
+      "at": 1.24,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "leaf": true
+      }
+     }
+    },
+    "hi": {
+     "leaf": true
+    },
+    "frozen": true
+   }
+  }
+ },
+ {
+  "file": "trees/seed5g_2.json",
+  "model": "G2_1D.dat",
+  "root_tau_before": 4.37,
+  "rms_before": 85904966.21109335,
+  "rms_after": 83137386.01310617,
+  "root_tau_after": 3.87,
+  "gain_pct": 3.2216766038722824,
+  "rms_refined": 83137386.01310617,
+  "root_tau_refined": 3.87,
+  "gain_refined_pct": 3.2216766038722824,
+  "refine_evals": 27,
+  "tree": {
+   "window_tau": [
+    -0.63,
+    7.0
+   ],
+   "window_lam": [
+    3.0,
+    5.0
+   ],
+   "root": {
+    "axis": "tau",
+    "at": 3.87,
+    "lo": {
+     "axis": "lam",
+     "at": 4.25,
+     "lo": {
+      "axis": "tau",
+      "at": 1.67,
+      "lo": {
+       "axis": "lam",
+       "at": 3.3505,
+       "lo": {
+        "leaf": true
+       },
+       "hi": {
+        "leaf": true
+       }
+      },
+      "hi": {
+       "leaf": true
+      }
+     },
+     "hi": {
+      "leaf": true
+     }
+    },
+    "hi": {
+     "leaf": true
+    },
+    "frozen": true
+   }
+  }
+ },
+ {
+  "file": "trees/seed5g_3.json",
+  "model": "G2_1D.dat",
+  "root_tau_before": 4.37,
+  "rms_before": 46442239.42002341,
+  "rms_after": 46442239.42002341,
+  "root_tau_after": 4.37,
+  "gain_pct": 0.0,
+  "rms_refined": 46442239.42002341,
+  "root_tau_refined": 4.37,
+  "gain_refined_pct": 0.0,
+  "refine_evals": 27,
+  "tree": {
+   "window_tau": [
+    -0.63,
+    7.0
+   ],
+   "window_lam": [
+    3.0,
+    5.0
+   ],
+   "root": {
+    "axis": "tau",
+    "at": 4.37,
+    "lo": {
+     "axis": "lam",
+     "at": 3.83,
+     "lo": {
+      "axis": "tau",
+      "at": 1.02,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "axis": "tau",
+       "at": 2.0925,
+       "lo": {
+        "leaf": true
+       },
+       "hi": {
+        "leaf": true
+       }
+      }
+     },
+     "hi": {
+      "leaf": true
+     }
+    },
+    "hi": {
+     "leaf": true
+    },
+    "frozen": true
+   }
+  }
+ },
+ {
+  "file": "trees/seed5g_4.json",
+  "model": "G2_1D.dat",
+  "root_tau_before": 4.37,
+  "rms_before": 91759211.58180106,
+  "rms_after": 88639486.09133448,
+  "root_tau_after": 3.97,
+  "gain_pct": 3.3999044201523265,
+  "rms_refined": 88639486.09133448,
+  "root_tau_refined": 3.97,
+  "gain_refined_pct": 3.3999044201523265,
+  "refine_evals": 27,
+  "tree": {
+   "window_tau": [
+    -0.63,
+    7.0
+   ],
+   "window_lam": [
+    3.0,
+    5.0
+   ],
+   "root": {
+    "axis": "tau",
+    "at": 3.97,
+    "lo": {
+     "axis": "lam",
+     "at": 3.35,
+     "lo": {
+      "leaf": true
+     },
+     "hi": {
+      "axis": "tau",
+      "at": 1.77,
+      "lo": {
+       "axis": "lam",
+       "at": 4.275,
+       "lo": {
+        "leaf": true
+       },
+       "hi": {
+        "leaf": true
+       }
+      },
+      "hi": {
+       "leaf": true
+      }
+     }
+    },
+    "hi": {
+     "leaf": true
+    },
+    "frozen": true
+   }
+  }
+ },
+ {
+  "file": "trees/atm5g/G2_1D_s0.json",
+  "model": "G2_1D.dat",
+  "root_tau_before": 4.87,
+  "rms_before": 47517163.03023507,
+  "rms_after": 46383540.782453984,
+  "root_tau_after": 4.47,
+  "gain_pct": 2.3857111314910817,
+  "rms_refined": 46383540.782453984,
+  "root_tau_refined": 4.47,
+  "gain_refined_pct": 2.3857111314910817,
+  "refine_evals": 27,
+  "tree": {
+   "window_tau": [
+    -0.63,
+    7.0
+   ],
+   "window_lam": [
+    3.0,
+    5.0
+   ],
+   "root": {
+    "axis": "tau",
+    "at": 4.47,
+    "lo": {
+     "axis": "lam",
+     "at": 3.83,
+     "lo": {
+      "axis": "tau",
+      "at": 1.0,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "axis": "tau",
+       "at": 2.05,
+       "lo": {
+        "leaf": true
+       },
+       "hi": {
+        "leaf": true
+       }
+      }
+     },
+     "hi": {
+      "leaf": true
+     }
+    },
+    "hi": {
+     "leaf": true
+    },
+    "frozen": true
+   }
+  }
+ },
+ {
+  "file": "trees/atm5g/G2_1D_s1.json",
+  "model": "G2_1D.dat",
+  "root_tau_before": 3.97,
+  "rms_before": 50527086.07892503,
+  "rms_after": 46442239.42002341,
+  "root_tau_after": 4.37,
+  "gain_pct": 8.0844690954886,
+  "rms_refined": 46442239.42002341,
+  "root_tau_refined": 4.37,
+  "gain_refined_pct": 8.0844690954886,
+  "refine_evals": 27,
+  "tree": {
+   "window_tau": [
+    -0.63,
+    7.0
+   ],
+   "window_lam": [
+    3.0,
+    5.0
+   ],
+   "root": {
+    "axis": "tau",
+    "at": 4.37,
+    "lo": {
+     "axis": "lam",
+     "at": 3.83,
+     "lo": {
+      "axis": "tau",
+      "at": 1.0,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "axis": "tau",
+       "at": 2.1,
+       "lo": {
+        "leaf": true
+       },
+       "hi": {
+        "leaf": true
+       }
+      }
+     },
+     "hi": {
+      "leaf": true
+     }
+    },
+    "hi": {
+     "leaf": true
+    },
+    "frozen": true
+   }
+  }
+ },
+ {
+  "file": "trees/atm5g/G2_1D_s2.json",
+  "model": "G2_1D.dat",
+  "root_tau_before": 3.97,
+  "rms_before": 50785941.63915919,
+  "rms_after": 45101748.3357893,
+  "root_tau_after": 4.37,
+  "gain_pct": 11.19245428933233,
+  "rms_refined": 45101748.3357893,
+  "root_tau_refined": 4.37,
+  "gain_refined_pct": 11.19245428933233,
+  "refine_evals": 27,
+  "tree": {
+   "window_tau": [
+    -0.63,
+    7.0
+   ],
+   "window_lam": [
+    3.0,
+    5.0
+   ],
+   "root": {
+    "axis": "tau",
+    "at": 4.37,
+    "lo": {
+     "axis": "lam",
+     "at": 3.82,
+     "lo": {
+      "axis": "tau",
+      "at": 1.0,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "axis": "tau",
+       "at": 2.1,
+       "lo": {
+        "leaf": true
+       },
+       "hi": {
+        "leaf": true
+       }
+      }
+     },
+     "hi": {
+      "leaf": true
+     }
+    },
+    "hi": {
+     "leaf": true
+    },
+    "frozen": true
+   }
+  }
+ },
+ {
+  "file": "trees/atm5g/K4_p05_s0.json",
+  "model": "K4_p05.dat",
+  "root_tau_before": 1.07,
+  "rms_before": 31124734.64560731,
+  "rms_after": 30100643.3916524,
+  "root_tau_after": 0.77,
+  "gain_pct": 3.2902810758563095,
+  "rms_refined": 28758474.48363304,
+  "root_tau_refined": 0.67,
+  "gain_refined_pct": 7.602507102203438,
+  "refine_evals": 41,
+  "tree": {
+   "window_tau": [
+    -0.63,
+    7.0
+   ],
+   "window_lam": [
+    3.0,
+    5.0
+   ],
+   "root": {
+    "axis": "tau",
+    "at": 0.67,
+    "lo": {
+     "axis": "lam",
+     "at": 3.94,
+     "lo": {
+      "axis": "tau",
+      "at": 0.55,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "leaf": true
+      }
+     },
+     "hi": {
+      "leaf": true
+     }
+    },
+    "hi": {
+     "axis": "tau",
+     "at": 2.4455,
+     "lo": {
+      "leaf": true
+     },
+     "hi": {
+      "leaf": true
+     }
+    },
+    "frozen": true
+   }
+  }
+ },
+ {
+  "file": "trees/atm5g/K4_p05_s1.json",
+  "model": "K4_p05.dat",
+  "root_tau_before": 1.27,
+  "rms_before": 45940218.502802245,
+  "rms_after": 42416962.5737,
+  "root_tau_after": 1.47,
+  "gain_pct": 7.669218919555926,
+  "rms_refined": 38208908.723211944,
+  "root_tau_refined": 1.67,
+  "gain_refined_pct": 16.829066189832574,
+  "refine_evals": 47,
+  "tree": {
+   "window_tau": [
+    -0.63,
+    7.0
+   ],
+   "window_lam": [
+    3.0,
+    5.0
+   ],
+   "root": {
+    "axis": "tau",
+    "at": 1.67,
+    "lo": {
+     "axis": "lam",
+     "at": 3.92,
+     "lo": {
+      "axis": "tau",
+      "at": 0.35,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "leaf": true
+      }
+     },
+     "hi": {
+      "axis": "tau",
+      "at": 0.285,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "leaf": true
+      }
+     }
+    },
+    "hi": {
+     "leaf": true
+    },
+    "frozen": true
+   }
+  }
+ },
+ {
+  "file": "trees/atm5g/K4_p05_s2.json",
+  "model": "K4_p05.dat",
+  "root_tau_before": 1.87,
+  "rms_before": 29588911.94595564,
+  "rms_after": 29588911.94595564,
+  "root_tau_after": 1.87,
+  "gain_pct": 0.0,
+  "rms_refined": 29588911.94595564,
+  "root_tau_refined": 1.87,
+  "gain_refined_pct": 0.0,
+  "refine_evals": 36,
+  "tree": {
+   "window_tau": [
+    -0.63,
+    7.0
+   ],
+   "window_lam": [
+    3.0,
+    5.0
+   ],
+   "root": {
+    "axis": "tau",
+    "at": 1.87,
+    "lo": {
+     "axis": "lam",
+     "at": 3.94,
+     "lo": {
+      "axis": "tau",
+      "at": 0.5,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "leaf": true
+      }
+     },
+     "hi": {
+      "axis": "tau",
+      "at": 0.345,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "leaf": true
+      }
+     }
+    },
+    "hi": {
+     "leaf": true
+    },
+    "frozen": true
+   }
+  }
+ }
+]
