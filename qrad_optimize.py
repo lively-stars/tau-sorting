@@ -15,8 +15,14 @@ lambda edges, or shared tau + split flags) is normalized to a guillotine tree an
 a single seed/grow/polish path. `beam_width` is the structural knob: `>= 2` (default 3) runs
 a non-greedy beam search over tree topologies (keeps rival tilings alive, tries several split
 positions per leaf); `1` falls back to the greedy grow (one midpoint split per round,
-committed immediately). Each evaluation is a full RTE solve (~3 s via `qrad_core.score_binning`),
-so this is a run-and-wait / batch tool, bounded by an eval + wall-clock budget.
+committed immediately). Each evaluation is a full RTE solve (~0.35 s via
+`qrad_core.score_binning`), so this is a run-and-wait / batch tool, bounded by an
+eval + wall-clock budget.
+
+The staged pipeline freezes the top tau cut during the bottom-region scan (a search-cost
+decision, not an optimality claim). A final `root-release` phase unfreezes that cut,
+sweeps it over +-1 in 0.1 steps and re-polishes, with its own fixed evaluation allowance
+(`release_root_evals`, default 80) on top of the search budget.
 
 CLI:  uv run python qrad_optimize.py --help
 """
@@ -1387,6 +1393,112 @@ def freeze_tau_cuts(tree, *, top_only=True) -> dict:
     return tree
 
 
+def _tau_paths(node, path=()):
+    """(path, node) for every internal tau node, root first (pre-order)."""
+    if _is_leaf(node):
+        return
+    if node.get("axis") == "tau":
+        yield path, node
+    yield from _tau_paths(node["lo"], (*path, "lo"))
+    yield from _tau_paths(node["hi"], (*path, "hi"))
+
+
+def _staged_tau_path(tree) -> tuple | None:
+    """Path of the shallowest tau cut (the staged/root cut), or None if the tree has none.
+
+    The cut cannot be found by taking the largest `at`: grow/topo may later add cuts deeper in
+    the atmosphere (larger `at`) than the staged one, and `freeze_tau_cuts` itself then marks
+    that deeper cut. The shallowest tau node is the structural top of the tree and the one the
+    staging freezes in intent."""
+    paths = list(_tau_paths(tree["root"]))
+    if not paths:
+        return None
+    return min(paths, key=lambda pn: len(pn[0]))[0]
+
+
+def release_root_cut(tree) -> tuple | None:
+    """Unfreeze the staged tau cut and return its path (None if the tree has no tau cut).
+
+    The staged pipeline freezes the root tau cut for the expensive bottom-region scan, where a
+    movable root would multiply the candidate grid. That freeze is a search-cost decision, not a
+    statement that the root is optimal: on already-final trees a 1-D sweep of only the staged cut
+    improves most tracked winners. The final `root-release` phase unfreezes it and re-polishes so
+    the returned tree is positioned optimally in the coordinate staging could not revisit.
+    Clears every stale `frozen` flag so the final polish is unconstrained. Idempotent."""
+    path = _staged_tau_path(tree)
+    if path is None:
+        return None
+    for _path, node in _tau_paths(tree["root"]):
+        node.pop("frozen", None)
+    return path
+
+
+def _release_root_scan(
+    tree,
+    path,
+    cost_tree,
+    *,
+    cfg,
+    budget,
+    min_gap_tau,
+    min_gap_lam,
+    best=None,
+    span=(-1.0, 1.0),
+    step=0.10,
+    report=None,
+):
+    """Scan the staged tau cut over `span` around its current position, then polish the winner.
+
+    A coordinate descent from the frozen position is not enough: the staged freeze can sit on
+    the far side of a local barrier (the s0 tree's frozen 4.87 is separated from the 4.47
+    optimum by a rise at 4.9), so `_refine_node`'s +-0.1 steps never leave the basin. The cut
+    is a single scalar and the scan is cheap (~21 evals), so enumerate it, then polish. Every
+    candidate must pass `_tree_feasible`, so the release cannot create a band narrower than
+    the per-axis min gap.
+    """
+    node = _node_at_path(tree["root"], path)
+    spans = {id(n): (lo, hi) for n, lo, hi in _iter_internal(tree["root"], _root_rect(tree))}
+    lo, hi = spans.get(id(node), _root_rect(tree)[:2])
+    mg = float(min_gap_tau)
+    at0 = float(node["at"])
+
+    best_tree, best_c = tree, best if best is not None else cost_tree(tree)
+    n_steps = int(round((span[1] - span[0]) / step))
+    # Visit positions nearest the current cut first, then work outward on both sides: if the
+    # allowance runs out, the most likely optimum is already covered.
+    offsets = sorted(
+        (round(span[0] + k * step, 4) for k in range(n_steps + 1)),
+        key=abs,
+    )
+    for d in offsets:
+        if budget.exhausted():
+            break
+        at = round(at0 + d, 4)
+        if at <= lo + mg - 1e-12 or at >= hi - mg + 1e-12:
+            continue
+        cand = copy.deepcopy(tree)
+        _node_at_path(cand["root"], path)["at"] = at
+        if not _tree_feasible(cand, min_gap_tau, min_gap_lam):
+            continue
+        c = cost_tree(cand)
+        if report:
+            report("root-scan", c, _n_leaves(cand))
+        if c < best_c - 1e-12:
+            best_tree, best_c = cand, c
+
+    best_tree, best_c = _refine_node(
+        best_tree,
+        path,
+        cost_tree,
+        cfg=cfg,
+        budget=budget,
+        min_gap_tau=min_gap_tau,
+        min_gap_lam=min_gap_lam,
+        best=best_c,
+    )
+    return best_tree, best_c
+
+
 # --- shared search scaffolding (both optimizers) --------------------------------------
 def _new_search_context(
     *,
@@ -1513,6 +1625,8 @@ def optimize_qrad(
     initial_tau_bins=None,  # staged seeding: N equally-spaced tau cuts, tau-only polish, fine-grid lambda split
     initial_tau_scan=0,  # staged seeding: LHS-scan this many tau-cut sets first, seed from the winner (0 = off)
     freeze_top=True,  # staged seeding: freeze the top tau cut after tau polish (later phases never move/remove it)
+    release_root=True,  # final phase: unfreeze the staged tau cut and re-polish it after topo
+    release_root_evals=80,  # evaluation allowance for that phase, on top of the search budget
     staged_lambda_n_keep=3,  # staged lambda step: fine-grid survivors polished + returned best-first
     seed=None,  # RNG seed for the tau-cut scan (None = fresh entropy; same seed = reproducible run)
     score_fn=None,
@@ -1796,6 +1910,41 @@ def optimize_qrad(
                 report=on_step,
             )
             checkpoint("topo", evaluate(binning_tree=tree)[1])
+        # Root release: the staged pipeline freezes the top tau cut for the expensive
+        # bottom-region scan, and no later phase may move it. That freeze buys search time,
+        # not accuracy -- on final trees a 1-D sweep of only this cut improves most winners.
+        # Unfreeze it and re-polish it here, after the topology has settled, so the tree is
+        # positioned optimally in the one coordinate staging could not revisit.
+        if release_root:
+            path = release_root_cut(tree)
+            if path is not None:
+                # The release is a fixed, small allowance on top of the search budget: growth
+                # may have consumed the whole budget, and a release starved of evaluations
+                # would scan only one side of the cut.
+                saved_max = budget.max_evals
+                budget.max_evals = state["n_evals"] + int(release_root_evals)
+                tree, best = _release_root_scan(
+                    tree,
+                    path,
+                    cost_tree,
+                    cfg=cfg,
+                    budget=budget,
+                    min_gap_tau=min_gap_tau,
+                    min_gap_lam=min_gap_lam,
+                    best=best,
+                    report=on_step,
+                )
+                tree, best = _block_fixed_point_tree(
+                    tree,
+                    cost_tree,
+                    cfg=cfg,
+                    budget=budget,
+                    min_gap_tau=min_gap_tau,
+                    min_gap_lam=min_gap_lam,
+                    report=on_step,
+                )
+                budget.max_evals = saved_max
+                checkpoint("root-release", evaluate(binning_tree=tree)[1])
         return tree, best
 
     btree, _best_cost = _refine(btree)
@@ -1877,6 +2026,17 @@ def main(
         True,
         "--freeze-top/--no-freeze-top",
         help="Staged seeding: freeze the top tau cut after tau polish (later phases never move/remove it).",
+    ),
+    release_root: bool = typer.Option(
+        True,
+        "--release-root/--no-release-root",
+        help="Final phase: unfreeze the staged tau cut after topology and re-polish it "
+        "(the freeze is a search-cost decision, not an optimality claim).",
+    ),
+    release_root_evals: int = typer.Option(
+        80,
+        "--release-root-evals",
+        help="Evaluation allowance for the root-release phase, on top of the search budget.",
     ),
     max_evals: int = typer.Option(400, "--max-evals"),
     max_seconds: float = typer.Option(1800.0, "--max-seconds"),
@@ -2048,6 +2208,8 @@ def main(
         ),
         seed=seed,
         freeze_top=freeze_top,
+        release_root=release_root,
+        release_root_evals=release_root_evals,
         on_progress=_progress,
         on_eval=_on_eval_frame if plot_dir and plot_every else None,
         on_improve=_on_improve if plot_dir else None,

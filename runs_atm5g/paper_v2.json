@@ -1,0 +1,1798 @@
+{
+ "window": [
+  -5.0,
+  3.0
+ ],
+ "smooth_window": 15,
+ "release_phase": {
+  "evals": 80,
+  "span": 1.0,
+  "step": 0.1
+ },
+ "trees": [
+  {
+   "file": "trees/best_436.json",
+   "model": "G2_1D.dat",
+   "before": 43151610.3778026,
+   "after": 40399420.57924528,
+   "evals": -1
+  },
+  {
+   "file": "trees/cap2_best.json",
+   "model": "G2_1D.dat",
+   "before": 180922164.58086038,
+   "after": 180922164.58086038,
+   "evals": -1
+  },
+  {
+   "file": "trees/cap3_best.json",
+   "model": "G2_1D.dat",
+   "before": 123905596.30420297,
+   "after": 123905596.30420297,
+   "evals": -1
+  },
+  {
+   "file": "trees/cap4_best.json",
+   "model": "G2_1D.dat",
+   "before": 100129813.18305403,
+   "after": 99805069.51032938,
+   "evals": -1
+  },
+  {
+   "file": "trees/cap6_best.json",
+   "model": "G2_1D.dat",
+   "before": 44104907.6505755,
+   "after": 43687053.2038781,
+   "evals": -1
+  },
+  {
+   "file": "trees/k4_cap2_best.json",
+   "model": "K4_p05.dat",
+   "before": 108797508.26822528,
+   "after": 108797508.26822528,
+   "evals": -1
+  },
+  {
+   "file": "trees/k4_cap3_best.json",
+   "model": "K4_p05.dat",
+   "before": 96027214.02762645,
+   "after": 96027214.02762645,
+   "evals": -1
+  },
+  {
+   "file": "trees/k4_cap4_best.json",
+   "model": "K4_p05.dat",
+   "before": 78507282.36014964,
+   "after": 78507282.36014964,
+   "evals": -1
+  },
+  {
+   "file": "trees/k4_cap5_best.json",
+   "model": "K4_p05.dat",
+   "before": 34647432.53943368,
+   "after": 29636485.50388558,
+   "evals": -1
+  },
+  {
+   "file": "trees/k4_cap6_best.json",
+   "model": "K4_p05.dat",
+   "before": 29335111.652466934,
+   "after": 28937129.535422985,
+   "evals": -1
+  },
+  {
+   "file": "trees/seed5g_0.json",
+   "model": "G2_1D.dat",
+   "before": 99294348.66193752,
+   "after": 88639486.09133448,
+   "evals": -1
+  },
+  {
+   "file": "trees/seed5g_1.json",
+   "model": "G2_1D.dat",
+   "before": 91570566.20078276,
+   "after": 89863357.2628683,
+   "evals": -1
+  },
+  {
+   "file": "trees/seed5g_2.json",
+   "model": "G2_1D.dat",
+   "before": 85904966.21109335,
+   "after": 83137386.01310617,
+   "evals": -1
+  },
+  {
+   "file": "trees/seed5g_3.json",
+   "model": "G2_1D.dat",
+   "before": 46442239.42002341,
+   "after": 46442239.42002341,
+   "evals": -1
+  },
+  {
+   "file": "trees/seed5g_4.json",
+   "model": "G2_1D.dat",
+   "before": 91759211.58180106,
+   "after": 88631328.43171956,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/G2_1D_s0.json",
+   "model": "G2_1D.dat",
+   "before": 47517163.03023507,
+   "after": 46383540.782453984,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/G2_1D_s1.json",
+   "model": "G2_1D.dat",
+   "before": 50527086.07892503,
+   "after": 46442239.42002341,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/G2_1D_s2.json",
+   "model": "G2_1D.dat",
+   "before": 50785941.63915919,
+   "after": 45101748.3357893,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/K4_p05_s0.json",
+   "model": "K4_p05.dat",
+   "before": 31124734.64560731,
+   "after": 29925379.53140781,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/K4_p05_s1.json",
+   "model": "K4_p05.dat",
+   "before": 45940218.502802245,
+   "after": 37709152.49590576,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/K4_p05_s2.json",
+   "model": "K4_p05.dat",
+   "before": 29588911.94595564,
+   "after": 29588911.94595564,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_01_s0.json",
+   "model": "mean_atmosphere_group_01.dat",
+   "before": 52196317.925801516,
+   "after": 39565431.73984417,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_01_s1.json",
+   "model": "mean_atmosphere_group_01.dat",
+   "before": 52196317.925801516,
+   "after": 39565431.73984417,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_01_s2.json",
+   "model": "mean_atmosphere_group_01.dat",
+   "before": 47738094.37586353,
+   "after": 47738094.37586353,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_02_s0.json",
+   "model": "mean_atmosphere_group_02.dat",
+   "before": 47093709.943491206,
+   "after": 37869557.93059244,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_02_s1.json",
+   "model": "mean_atmosphere_group_02.dat",
+   "before": 47093709.943491206,
+   "after": 37869557.93059244,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_02_s2.json",
+   "model": "mean_atmosphere_group_02.dat",
+   "before": 45858073.02684816,
+   "after": 35553879.5259593,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_03_s0.json",
+   "model": "mean_atmosphere_group_03.dat",
+   "before": 41498566.73391813,
+   "after": 39373817.84749536,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_03_s1.json",
+   "model": "mean_atmosphere_group_03.dat",
+   "before": 41498566.73391813,
+   "after": 39373817.84749536,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_03_s2.json",
+   "model": "mean_atmosphere_group_03.dat",
+   "before": 41163156.91887206,
+   "after": 41163156.91887206,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_04_s0.json",
+   "model": "mean_atmosphere_group_04.dat",
+   "before": 47133127.02486475,
+   "after": 43976616.39700251,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_04_s1.json",
+   "model": "mean_atmosphere_group_04.dat",
+   "before": 47133127.02486475,
+   "after": 43976616.39700251,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_04_s2.json",
+   "model": "mean_atmosphere_group_04.dat",
+   "before": 46495870.84604599,
+   "after": 43684924.28646525,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_05_s0.json",
+   "model": "mean_atmosphere_group_05.dat",
+   "before": 48993709.01619051,
+   "after": 48993709.01619051,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_05_s1.json",
+   "model": "mean_atmosphere_group_05.dat",
+   "before": 48993709.01619051,
+   "after": 48993709.01619051,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_05_s2.json",
+   "model": "mean_atmosphere_group_05.dat",
+   "before": 29475552.834003028,
+   "after": 29475552.834003028,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_06_s0.json",
+   "model": "mean_atmosphere_group_06.dat",
+   "before": 37809284.37535143,
+   "after": 36219744.34383624,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_06_s1.json",
+   "model": "mean_atmosphere_group_06.dat",
+   "before": 36219744.34383624,
+   "after": 36219744.34383624,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_06_s2.json",
+   "model": "mean_atmosphere_group_06.dat",
+   "before": 68386510.80896631,
+   "after": 62525539.085201405,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_07_s0.json",
+   "model": "mean_atmosphere_group_07.dat",
+   "before": 114363702.60653827,
+   "after": 112558772.23127815,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_07_s1.json",
+   "model": "mean_atmosphere_group_07.dat",
+   "before": 93354930.59262402,
+   "after": 85148420.8347898,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_07_s2.json",
+   "model": "mean_atmosphere_group_07.dat",
+   "before": 87120614.54928453,
+   "after": 85448144.53316508,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_08_s0.json",
+   "model": "mean_atmosphere_group_08.dat",
+   "before": 164670933.38087696,
+   "after": 164670933.38087696,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_08_s1.json",
+   "model": "mean_atmosphere_group_08.dat",
+   "before": 164670933.38087696,
+   "after": 164670933.38087696,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_08_s2.json",
+   "model": "mean_atmosphere_group_08.dat",
+   "before": 148075724.24715403,
+   "after": 136748552.34185237,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_09_s0.json",
+   "model": "mean_atmosphere_group_09.dat",
+   "before": 503622169.69706005,
+   "after": 495890943.22632074,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_09_s1.json",
+   "model": "mean_atmosphere_group_09.dat",
+   "before": 503622169.69706005,
+   "after": 495890943.22632074,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_09_s2.json",
+   "model": "mean_atmosphere_group_09.dat",
+   "before": 552362781.6909747,
+   "after": 549656244.1024979,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_10_s0.json",
+   "model": "mean_atmosphere_group_10.dat",
+   "before": 212959986.63982254,
+   "after": 211524904.50154167,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_10_s1.json",
+   "model": "mean_atmosphere_group_10.dat",
+   "before": 212021369.36494383,
+   "after": 191391424.09250185,
+   "evals": -1
+  },
+  {
+   "file": "trees/atm5g/mean_atmosphere_group_10_s2.json",
+   "model": "mean_atmosphere_group_10.dat",
+   "before": 182462855.7593643,
+   "after": 165442013.60124993,
+   "evals": -1
+  }
+ ],
+ "scores": {
+  "trees/best_436.json": {
+   "G2_1D.dat": {
+    "rms": 40399420.57924528,
+    "max_abs": 115338688.72274734,
+    "int_q_pct": -0.17744078264925384,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 134390831.93237332,
+    "max_abs": 381875723.6756457,
+    "int_q_pct": -1.2543090980896514,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/cap2_best.json": {
+   "G2_1D.dat": {
+    "rms": 180922164.58086038,
+    "max_abs": 506901450.1601884,
+    "int_q_pct": -0.33915427775008916,
+    "n_groups": 2,
+    "n_bands": 6,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 229442070.29717973,
+    "max_abs": 767058645.047272,
+    "int_q_pct": 2.784075361736903,
+    "n_groups": 2,
+    "n_bands": 6,
+    "n_empty": 0
+   }
+  },
+  "trees/cap3_best.json": {
+   "G2_1D.dat": {
+    "rms": 123905596.30420297,
+    "max_abs": 481985085.90342516,
+    "int_q_pct": -0.3196117565461071,
+    "n_groups": 3,
+    "n_bands": 9,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 227875304.47861493,
+    "max_abs": 744405891.9822804,
+    "int_q_pct": 2.4319903068125934,
+    "n_groups": 3,
+    "n_bands": 9,
+    "n_empty": 0
+   }
+  },
+  "trees/cap4_best.json": {
+   "G2_1D.dat": {
+    "rms": 99805069.51032938,
+    "max_abs": 288311352.74571455,
+    "int_q_pct": 0.2453757795963075,
+    "n_groups": 4,
+    "n_bands": 12,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 88334123.70395927,
+    "max_abs": 174471551.93707833,
+    "int_q_pct": -1.7100686305609718,
+    "n_groups": 4,
+    "n_bands": 12,
+    "n_empty": 0
+   }
+  },
+  "trees/cap6_best.json": {
+   "G2_1D.dat": {
+    "rms": 43687053.2038781,
+    "max_abs": 177302591.67637172,
+    "int_q_pct": -0.27071701933707243,
+    "n_groups": 6,
+    "n_bands": 18,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 176302237.76878136,
+    "max_abs": 364133274.17622304,
+    "int_q_pct": -1.4987825855466737,
+    "n_groups": 6,
+    "n_bands": 18,
+    "n_empty": 0
+   }
+  },
+  "trees/k4_cap2_best.json": {
+   "G2_1D.dat": {
+    "rms": 497009489.58920753,
+    "max_abs": 1421036964.9960823,
+    "int_q_pct": -0.17043229068162968,
+    "n_groups": 2,
+    "n_bands": 6,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 108797508.26822528,
+    "max_abs": 286027016.4245251,
+    "int_q_pct": 0.6520636495285,
+    "n_groups": 2,
+    "n_bands": 6,
+    "n_empty": 0
+   }
+  },
+  "trees/k4_cap3_best.json": {
+   "G2_1D.dat": {
+    "rms": 344987368.6852032,
+    "max_abs": 1262601132.835115,
+    "int_q_pct": 0.8726023451671224,
+    "n_groups": 3,
+    "n_bands": 9,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 96027214.02762645,
+    "max_abs": 317963572.6924374,
+    "int_q_pct": -0.5100260722720582,
+    "n_groups": 3,
+    "n_bands": 9,
+    "n_empty": 0
+   }
+  },
+  "trees/k4_cap4_best.json": {
+   "G2_1D.dat": {
+    "rms": 215083745.91629717,
+    "max_abs": 1158271193.6655934,
+    "int_q_pct": 1.182270698663968,
+    "n_groups": 4,
+    "n_bands": 12,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 78507282.36014964,
+    "max_abs": 344904588.80206305,
+    "int_q_pct": -1.253131364941058,
+    "n_groups": 4,
+    "n_bands": 12,
+    "n_empty": 0
+   }
+  },
+  "trees/k4_cap5_best.json": {
+   "G2_1D.dat": {
+    "rms": 168188662.21145967,
+    "max_abs": 869775311.9837515,
+    "int_q_pct": 0.3327940909056888,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 29636485.50388558,
+    "max_abs": 134872668.76127803,
+    "int_q_pct": -0.8051427972360676,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/k4_cap6_best.json": {
+   "G2_1D.dat": {
+    "rms": 160809534.0561497,
+    "max_abs": 912412398.4223858,
+    "int_q_pct": 0.3804325320865897,
+    "n_groups": 6,
+    "n_bands": 18,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 28937129.535422985,
+    "max_abs": 128590565.25392373,
+    "int_q_pct": -0.7871347607579225,
+    "n_groups": 6,
+    "n_bands": 18,
+    "n_empty": 0
+   }
+  },
+  "trees/seed5g_0.json": {
+   "G2_1D.dat": {
+    "rms": 88639486.09133448,
+    "max_abs": 286644392.1500738,
+    "int_q_pct": 0.09004721598966685,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 88667092.66166629,
+    "max_abs": 207797155.61525345,
+    "int_q_pct": -1.3989490508310425,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/seed5g_1.json": {
+   "G2_1D.dat": {
+    "rms": 89863357.2628683,
+    "max_abs": 396116833.6124073,
+    "int_q_pct": 0.4374763943934633,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 97410574.91175851,
+    "max_abs": 303925348.6828944,
+    "int_q_pct": 0.1926420353370453,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/seed5g_2.json": {
+   "G2_1D.dat": {
+    "rms": 83137386.01310617,
+    "max_abs": 258680190.25835165,
+    "int_q_pct": 0.1461834308525883,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 71796713.64140916,
+    "max_abs": 199715230.15254006,
+    "int_q_pct": -1.8064395653320533,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 3
+   }
+  },
+  "trees/seed5g_3.json": {
+   "G2_1D.dat": {
+    "rms": 46442239.42002341,
+    "max_abs": 199891083.58232704,
+    "int_q_pct": -0.24741165230566836,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 158225138.45882443,
+    "max_abs": 355179685.3043213,
+    "int_q_pct": -1.394149419108915,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/seed5g_4.json": {
+   "G2_1D.dat": {
+    "rms": 88631328.43171956,
+    "max_abs": 278081069.67014706,
+    "int_q_pct": 0.09413027825197351,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 89293699.19600783,
+    "max_abs": 211251857.05864337,
+    "int_q_pct": -1.398282815310036,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/G2_1D_s0.json": {
+   "G2_1D.dat": {
+    "rms": 46383540.782453984,
+    "max_abs": 197100970.7277776,
+    "int_q_pct": -0.24817328802728242,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 156756620.56042367,
+    "max_abs": 355711112.8510054,
+    "int_q_pct": -1.44600632827248,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/G2_1D_s1.json": {
+   "G2_1D.dat": {
+    "rms": 46442239.42002341,
+    "max_abs": 199891083.58232704,
+    "int_q_pct": -0.24741165230566836,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 158225138.45882443,
+    "max_abs": 355179685.3043213,
+    "int_q_pct": -1.394149419108915,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/G2_1D_s2.json": {
+   "G2_1D.dat": {
+    "rms": 45101748.3357893,
+    "max_abs": 186214693.76289436,
+    "int_q_pct": -0.27506037050861304,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 167287623.9757053,
+    "max_abs": 365707818.09160584,
+    "int_q_pct": -1.4038505873130123,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/K4_p05_s0.json": {
+   "G2_1D.dat": {
+    "rms": 177083609.43520474,
+    "max_abs": 903152387.7256604,
+    "int_q_pct": 0.2946815817202234,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 29925379.53140781,
+    "max_abs": 124298843.13397817,
+    "int_q_pct": -0.7979740372892788,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/K4_p05_s1.json": {
+   "G2_1D.dat": {
+    "rms": 248313065.53736892,
+    "max_abs": 855862062.8050172,
+    "int_q_pct": 0.10939735369742683,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 37709152.49590576,
+    "max_abs": 145246619.3228041,
+    "int_q_pct": -0.7542840714953951,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/K4_p05_s2.json": {
+   "G2_1D.dat": {
+    "rms": 242276341.84409374,
+    "max_abs": 932972697.6827191,
+    "int_q_pct": 0.2687811966338042,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 29588911.94595564,
+    "max_abs": 113645395.29967959,
+    "int_q_pct": -0.8686885738108703,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_01_s0.json": {
+   "G2_1D.dat": {
+    "rms": 197482891.7092103,
+    "max_abs": 1181954496.4397411,
+    "int_q_pct": 0.7607246621989595,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 147306973.14441124,
+    "max_abs": 416402432.3404732,
+    "int_q_pct": 2.1607424706018294,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_01.dat": {
+    "rms": 39565431.73984417,
+    "max_abs": 132043904.34074388,
+    "int_q_pct": 0.12460970296811387,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_01_s1.json": {
+   "G2_1D.dat": {
+    "rms": 197482891.7092103,
+    "max_abs": 1181954496.4397411,
+    "int_q_pct": 0.7607246621989595,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 147306973.14441124,
+    "max_abs": 416402432.3404732,
+    "int_q_pct": 2.1607424706018294,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_01.dat": {
+    "rms": 39565431.73984417,
+    "max_abs": 132043904.34074388,
+    "int_q_pct": 0.12460970296811387,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_01_s2.json": {
+   "G2_1D.dat": {
+    "rms": 117976907.79356955,
+    "max_abs": 379026706.70875233,
+    "int_q_pct": -0.38754744322116685,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 101983454.98848574,
+    "max_abs": 329366671.6739576,
+    "int_q_pct": -0.7254260914309653,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_01.dat": {
+    "rms": 47738094.37586353,
+    "max_abs": 165929056.93968782,
+    "int_q_pct": -0.1792138521616717,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_02_s0.json": {
+   "G2_1D.dat": {
+    "rms": 193783736.13960752,
+    "max_abs": 1141012439.747181,
+    "int_q_pct": 0.8839622592579777,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 152998294.66710564,
+    "max_abs": 424949243.2917556,
+    "int_q_pct": 2.204442872564957,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_02.dat": {
+    "rms": 37869557.93059244,
+    "max_abs": 122898030.08669002,
+    "int_q_pct": 0.27544209223191,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_02_s1.json": {
+   "G2_1D.dat": {
+    "rms": 193783736.13960752,
+    "max_abs": 1141012439.747181,
+    "int_q_pct": 0.8839622592579777,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 152998294.66710564,
+    "max_abs": 424949243.2917556,
+    "int_q_pct": 2.204442872564957,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_02.dat": {
+    "rms": 37869557.93059244,
+    "max_abs": 122898030.08669002,
+    "int_q_pct": 0.27544209223191,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_02_s2.json": {
+   "G2_1D.dat": {
+    "rms": 196145943.47362497,
+    "max_abs": 1172723110.8845048,
+    "int_q_pct": 0.8069133698367305,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 151328879.35521892,
+    "max_abs": 421653375.9714971,
+    "int_q_pct": 2.1768628617892074,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_02.dat": {
+    "rms": 35553879.5259593,
+    "max_abs": 126287572.54004858,
+    "int_q_pct": 0.24490237882673974,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_03_s0.json": {
+   "G2_1D.dat": {
+    "rms": 209109285.19692656,
+    "max_abs": 1205216190.672807,
+    "int_q_pct": 0.37540178483192527,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 159716795.8255621,
+    "max_abs": 435951487.1817814,
+    "int_q_pct": 2.2665873577632327,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_03.dat": {
+    "rms": 39373817.84749536,
+    "max_abs": 175101771.44983888,
+    "int_q_pct": 0.36759251331813053,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_03_s1.json": {
+   "G2_1D.dat": {
+    "rms": 209109285.19692656,
+    "max_abs": 1205216190.672807,
+    "int_q_pct": 0.37540178483192527,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 159716795.8255621,
+    "max_abs": 435951487.1817814,
+    "int_q_pct": 2.2665873577632327,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_03.dat": {
+    "rms": 39373817.84749536,
+    "max_abs": 175101771.44983888,
+    "int_q_pct": 0.36759251331813053,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_03_s2.json": {
+   "G2_1D.dat": {
+    "rms": 192089874.5323795,
+    "max_abs": 1181910020.6240387,
+    "int_q_pct": 0.771670347566369,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 144605501.38291508,
+    "max_abs": 395642470.0640105,
+    "int_q_pct": 2.0043051989969527,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_03.dat": {
+    "rms": 41163156.91887206,
+    "max_abs": 132065907.32375252,
+    "int_q_pct": 0.34386949983757686,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_04_s0.json": {
+   "G2_1D.dat": {
+    "rms": 45613760.84772294,
+    "max_abs": 186405533.37036565,
+    "int_q_pct": -0.27582694731031504,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 165970750.351755,
+    "max_abs": 366234054.1555474,
+    "int_q_pct": -1.4564002620722476,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_04.dat": {
+    "rms": 43976616.39700251,
+    "max_abs": 182160439.38900632,
+    "int_q_pct": -0.3287084623709957,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_04_s1.json": {
+   "G2_1D.dat": {
+    "rms": 45613760.84772294,
+    "max_abs": 186405533.37036565,
+    "int_q_pct": -0.27582694731031504,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 165970750.351755,
+    "max_abs": 366234054.1555474,
+    "int_q_pct": -1.4564002620722476,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_04.dat": {
+    "rms": 43976616.39700251,
+    "max_abs": 182160439.38900632,
+    "int_q_pct": -0.3287084623709957,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_04_s2.json": {
+   "G2_1D.dat": {
+    "rms": 46107180.43241686,
+    "max_abs": 186275937.46327317,
+    "int_q_pct": -0.27644827443622666,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 165669389.61599416,
+    "max_abs": 364539406.97768694,
+    "int_q_pct": -1.4570038235479568,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_04.dat": {
+    "rms": 43684924.28646525,
+    "max_abs": 182159514.72679853,
+    "int_q_pct": -0.3289399953631438,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_05_s0.json": {
+   "G2_1D.dat": {
+    "rms": 90340209.26884423,
+    "max_abs": 280215587.9087011,
+    "int_q_pct": -0.1115394248407825,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 102057373.3734355,
+    "max_abs": 334742000.6484305,
+    "int_q_pct": -0.42885748764074805,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_05.dat": {
+    "rms": 48993709.01619051,
+    "max_abs": 216395805.6784402,
+    "int_q_pct": 0.16850079382535688,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_05_s1.json": {
+   "G2_1D.dat": {
+    "rms": 90340209.26884423,
+    "max_abs": 280215587.9087011,
+    "int_q_pct": -0.1115394248407825,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 102057373.3734355,
+    "max_abs": 334742000.6484305,
+    "int_q_pct": -0.42885748764074805,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_05.dat": {
+    "rms": 48993709.01619051,
+    "max_abs": 216395805.6784402,
+    "int_q_pct": 0.16850079382535688,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_05_s2.json": {
+   "G2_1D.dat": {
+    "rms": 49954117.88621145,
+    "max_abs": 195769729.3324875,
+    "int_q_pct": -0.2486158579046513,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 143894268.54272503,
+    "max_abs": 365505211.228962,
+    "int_q_pct": -1.1212563641594508,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_05.dat": {
+    "rms": 29475552.834003028,
+    "max_abs": 126618895.55999598,
+    "int_q_pct": -0.1536609944581504,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_06_s0.json": {
+   "G2_1D.dat": {
+    "rms": 54162148.44188412,
+    "max_abs": 214582913.5027993,
+    "int_q_pct": -0.1578840662366913,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 143894268.54272503,
+    "max_abs": 365505211.228962,
+    "int_q_pct": -1.1212563641594508,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_06.dat": {
+    "rms": 36219744.34383624,
+    "max_abs": 180346365.47028473,
+    "int_q_pct": -0.003122787399726919,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_06_s1.json": {
+   "G2_1D.dat": {
+    "rms": 54162148.44188412,
+    "max_abs": 214582913.5027993,
+    "int_q_pct": -0.1578840662366913,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 143894268.54272503,
+    "max_abs": 365505211.228962,
+    "int_q_pct": -1.1212563641594508,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_06.dat": {
+    "rms": 36219744.34383624,
+    "max_abs": 180346365.47028473,
+    "int_q_pct": -0.003122787399726919,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_06_s2.json": {
+   "G2_1D.dat": {
+    "rms": 70078074.2793851,
+    "max_abs": 278868321.2161145,
+    "int_q_pct": 0.19356886193676717,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 96745645.81104098,
+    "max_abs": 346970260.8950978,
+    "int_q_pct": -0.09638963304248993,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_06.dat": {
+    "rms": 62525539.085201405,
+    "max_abs": 273699239.78186923,
+    "int_q_pct": 0.3847896460456272,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_07_s0.json": {
+   "G2_1D.dat": {
+    "rms": 54835264.44682095,
+    "max_abs": 206445599.01112142,
+    "int_q_pct": -0.2481043726448726,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 149775139.71546835,
+    "max_abs": 363457651.699337,
+    "int_q_pct": -1.2354653689287802,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_07.dat": {
+    "rms": 112558772.23127815,
+    "max_abs": 601067145.6671542,
+    "int_q_pct": -0.31777152135122827,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_07_s1.json": {
+   "G2_1D.dat": {
+    "rms": 85317222.8890476,
+    "max_abs": 297282154.8835226,
+    "int_q_pct": -0.7312425361251633,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 113978367.95740141,
+    "max_abs": 346592879.5644523,
+    "int_q_pct": -1.2480451409532916,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_07.dat": {
+    "rms": 85148420.8347898,
+    "max_abs": 552567377.2291477,
+    "int_q_pct": -0.040129518819361436,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_07_s2.json": {
+   "G2_1D.dat": {
+    "rms": 90789884.72619747,
+    "max_abs": 268819066.52198553,
+    "int_q_pct": -0.7948325643610807,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 120409047.48877208,
+    "max_abs": 361022829.42666024,
+    "int_q_pct": -1.2469066924136598,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_07.dat": {
+    "rms": 85448144.53316508,
+    "max_abs": 516497046.7431999,
+    "int_q_pct": -0.09740234997014305,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_08_s0.json": {
+   "G2_1D.dat": {
+    "rms": 110207660.3497599,
+    "max_abs": 443137483.3220781,
+    "int_q_pct": -0.8920298737342095,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 188856704.94260073,
+    "max_abs": 389068437.1781502,
+    "int_q_pct": -2.094172521910727,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_08.dat": {
+    "rms": 164670933.38087696,
+    "max_abs": 801452588.7513974,
+    "int_q_pct": -0.5895323982777375,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_08_s1.json": {
+   "G2_1D.dat": {
+    "rms": 110207660.3497599,
+    "max_abs": 443137483.3220781,
+    "int_q_pct": -0.8920298737342095,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 188856704.94260073,
+    "max_abs": 389068437.1781502,
+    "int_q_pct": -2.094172521910727,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_08.dat": {
+    "rms": 164670933.38087696,
+    "max_abs": 801452588.7513974,
+    "int_q_pct": -0.5895323982777375,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_08_s2.json": {
+   "G2_1D.dat": {
+    "rms": 80067987.26372793,
+    "max_abs": 247982430.45551684,
+    "int_q_pct": 0.03926585603834202,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 108846334.73239823,
+    "max_abs": 381897807.891433,
+    "int_q_pct": -0.1030129332109283,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_08.dat": {
+    "rms": 136748552.34185237,
+    "max_abs": 923379813.5761731,
+    "int_q_pct": 0.3034851847795833,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_09_s0.json": {
+   "G2_1D.dat": {
+    "rms": 178441769.55596313,
+    "max_abs": 630880268.4304329,
+    "int_q_pct": -0.172664270813603,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 122186447.06504081,
+    "max_abs": 264577717.0534515,
+    "int_q_pct": -0.685582665625541,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_09.dat": {
+    "rms": 495890943.22632074,
+    "max_abs": 3073419480.596279,
+    "int_q_pct": -4.703532574722368,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_09_s1.json": {
+   "G2_1D.dat": {
+    "rms": 178441769.55596313,
+    "max_abs": 630880268.4304329,
+    "int_q_pct": -0.172664270813603,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 122186447.06504081,
+    "max_abs": 264577717.0534515,
+    "int_q_pct": -0.685582665625541,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_09.dat": {
+    "rms": 495890943.22632074,
+    "max_abs": 3073419480.596279,
+    "int_q_pct": -4.703532574722368,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_09_s2.json": {
+   "G2_1D.dat": {
+    "rms": 112140401.44175471,
+    "max_abs": 422947132.519573,
+    "int_q_pct": -0.2771254003610124,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 88196562.3557002,
+    "max_abs": 304942193.17535406,
+    "int_q_pct": -0.6663145698423019,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_09.dat": {
+    "rms": 549656244.1024979,
+    "max_abs": 3277279425.6222377,
+    "int_q_pct": -5.4142094579949225,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_10_s0.json": {
+   "G2_1D.dat": {
+    "rms": 137037669.30095875,
+    "max_abs": 321308695.6891835,
+    "int_q_pct": -0.981671459978909,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 126760702.05561431,
+    "max_abs": 286602445.9115744,
+    "int_q_pct": -2.763805368253751,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_10.dat": {
+    "rms": 211524904.50154167,
+    "max_abs": 1156162471.6544776,
+    "int_q_pct": -0.6231364909999543,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_10_s1.json": {
+   "G2_1D.dat": {
+    "rms": 100943972.55824703,
+    "max_abs": 338201738.3324221,
+    "int_q_pct": -0.14320107327097983,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 105503458.63112406,
+    "max_abs": 316371770.79390675,
+    "int_q_pct": -1.126437635817123,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_10.dat": {
+    "rms": 191391424.09250185,
+    "max_abs": 1275516161.3619483,
+    "int_q_pct": 0.21385537167850063,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  },
+  "trees/atm5g/mean_atmosphere_group_10_s2.json": {
+   "G2_1D.dat": {
+    "rms": 87394195.67201608,
+    "max_abs": 379049431.19017833,
+    "int_q_pct": -0.0306118879450629,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "K4_p05.dat": {
+    "rms": 86439939.05688784,
+    "max_abs": 319891265.73715997,
+    "int_q_pct": -0.36805314975095177,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   },
+   "mean_atmosphere_group_10.dat": {
+    "rms": 165442013.60124993,
+    "max_abs": 1098204257.6601722,
+    "int_q_pct": 0.3416977963547882,
+    "n_groups": 5,
+    "n_bands": 15,
+    "n_empty": 0
+   }
+  }
+ },
+ "winners": {
+  "G2_1D": {
+   "tree": "trees/best_436.json",
+   "rms": 40399420.57924528
+  },
+  "K4_p05": {
+   "tree": "trees/atm5g/K4_p05_s2.json",
+   "rms": 29588911.94595564
+  },
+  "mean_atmosphere_group_01": {
+   "tree": "trees/atm5g/mean_atmosphere_group_01_s0.json",
+   "rms": 39565431.73984417
+  },
+  "mean_atmosphere_group_02": {
+   "tree": "trees/atm5g/mean_atmosphere_group_02_s2.json",
+   "rms": 35553879.5259593
+  },
+  "mean_atmosphere_group_03": {
+   "tree": "trees/atm5g/mean_atmosphere_group_03_s0.json",
+   "rms": 39373817.84749536
+  },
+  "mean_atmosphere_group_04": {
+   "tree": "trees/atm5g/mean_atmosphere_group_04_s2.json",
+   "rms": 43684924.28646525
+  },
+  "mean_atmosphere_group_05": {
+   "tree": "trees/atm5g/mean_atmosphere_group_05_s2.json",
+   "rms": 29475552.834003028
+  },
+  "mean_atmosphere_group_06": {
+   "tree": "trees/atm5g/mean_atmosphere_group_06_s0.json",
+   "rms": 36219744.34383624
+  },
+  "mean_atmosphere_group_07": {
+   "tree": "trees/atm5g/mean_atmosphere_group_07_s1.json",
+   "rms": 85148420.8347898
+  },
+  "mean_atmosphere_group_08": {
+   "tree": "trees/atm5g/mean_atmosphere_group_08_s2.json",
+   "rms": 136748552.34185237
+  },
+  "mean_atmosphere_group_09": {
+   "tree": "trees/atm5g/mean_atmosphere_group_09_s0.json",
+   "rms": 495890943.22632074
+  },
+  "mean_atmosphere_group_10": {
+   "tree": "trees/atm5g/mean_atmosphere_group_10_s2.json",
+   "rms": 165442013.60124993
+  }
+ },
+ "matrix": {
+  "atms": [
+   "G2_1D",
+   "K4_p05",
+   "mean_atmosphere_group_01",
+   "mean_atmosphere_group_02",
+   "mean_atmosphere_group_03",
+   "mean_atmosphere_group_04",
+   "mean_atmosphere_group_05",
+   "mean_atmosphere_group_06",
+   "mean_atmosphere_group_07",
+   "mean_atmosphere_group_08",
+   "mean_atmosphere_group_09",
+   "mean_atmosphere_group_10"
+  ],
+  "labels": [
+   "G2",
+   "K4",
+   "g01",
+   "g02",
+   "g03",
+   "g04",
+   "g05",
+   "g06",
+   "g07",
+   "g08",
+   "g09",
+   "g10"
+  ],
+  "rms": {
+   "G2": {
+    "G2": 40399420.57924528,
+    "K4": 134390831.93237332,
+    "g01": 81937439.81334472,
+    "g02": 78794437.69209827,
+    "g03": 69276210.76305443,
+    "g04": 73168055.72817905,
+    "g05": 71164292.59662358,
+    "g06": 80245623.62387149,
+    "g07": 101707845.2415758,
+    "g08": 167818379.97775808,
+    "g09": 636058168.8261935,
+    "g10": 239110155.39532685
+   },
+   "K4": {
+    "G2": 242276341.84409374,
+    "K4": 29588911.94595564,
+    "g01": 129120303.58146884,
+    "g02": 119449159.55212311,
+    "g03": 117729004.18977597,
+    "g04": 215395070.2356353,
+    "g05": 142903764.403355,
+    "g06": 177632332.4277373,
+    "g07": 232354864.3982361,
+    "g08": 295339347.4324135,
+    "g09": 600801144.6945857,
+    "g10": 340686276.68600714
+   },
+   "g01": {
+    "G2": 197482891.7092103,
+    "K4": 147306973.14441124,
+    "g01": 39565431.73984417,
+    "g02": 40174581.36105906,
+    "g03": 41001721.80860556,
+    "g04": 77768937.36838585,
+    "g05": 117110991.08128971,
+    "g06": 194286100.52749935,
+    "g07": 299748946.1998433,
+    "g08": 390051129.4891598,
+    "g09": 639515393.8465405,
+    "g10": 470600133.6568688
+   },
+   "g02": {
+    "G2": 196145943.47362497,
+    "K4": 151328879.35521892,
+    "g01": 39778680.014997415,
+    "g02": 35553879.5259593,
+    "g03": 43409651.06749792,
+    "g04": 74185206.95311613,
+    "g05": 114484436.37454808,
+    "g06": 197569484.32551548,
+    "g07": 302268325.8922323,
+    "g08": 394305923.20865965,
+    "g09": 637912896.5322038,
+    "g10": 475751249.9736772
+   },
+   "g03": {
+    "G2": 209109285.19692656,
+    "K4": 159716795.8255621,
+    "g01": 66731725.995963484,
+    "g02": 75728169.66027011,
+    "g03": 39373817.84749536,
+    "g04": 63667710.14860382,
+    "g05": 131637127.25214297,
+    "g06": 214756774.72820297,
+    "g07": 322578617.3810783,
+    "g08": 411432574.5210064,
+    "g09": 623224234.565019,
+    "g10": 459147964.3723898
+   },
+   "g04": {
+    "G2": 46107180.43241686,
+    "K4": 165669389.61599416,
+    "g01": 86287090.73700133,
+    "g02": 83559684.08028588,
+    "g03": 56342106.958689,
+    "g04": 43684924.28646525,
+    "g05": 59310941.79949812,
+    "g06": 79976992.62294607,
+    "g07": 117892698.72330095,
+    "g08": 170535469.0192203,
+    "g09": 641917629.2235366,
+    "g10": 250808773.0255649
+   },
+   "g05": {
+    "G2": 49954117.88621145,
+    "K4": 143894268.54272503,
+    "g01": 74517979.53020601,
+    "g02": 66749611.69102535,
+    "g03": 60831023.72170993,
+    "g04": 47495700.456050105,
+    "g05": 29475552.834003028,
+    "g06": 37442556.02936262,
+    "g07": 117747912.71591714,
+    "g08": 176096286.00564355,
+    "g09": 647288774.7100593,
+    "g10": 258402343.06719226
+   },
+   "g06": {
+    "G2": 54162148.44188412,
+    "K4": 143894268.54272503,
+    "g01": 74517979.53020601,
+    "g02": 60337269.90710662,
+    "g03": 63673961.098434456,
+    "g04": 49081038.578022026,
+    "g05": 29478687.22103654,
+    "g06": 36219744.34383624,
+    "g07": 126632210.03233387,
+    "g08": 179544548.78927353,
+    "g09": 648265838.1975943,
+    "g10": 256070207.68905893
+   },
+   "g07": {
+    "G2": 85317222.8890476,
+    "K4": 113978367.95740141,
+    "g01": 88875640.0868766,
+    "g02": 79536776.5520324,
+    "g03": 57908180.37463992,
+    "g04": 68355249.37935619,
+    "g05": 60720405.07901094,
+    "g06": 73976976.62688428,
+    "g07": 85148420.8347898,
+    "g08": 162586063.30110028,
+    "g09": 637479976.4002669,
+    "g10": 236262433.12858585
+   },
+   "g08": {
+    "G2": 80067987.26372793,
+    "K4": 108846334.73239823,
+    "g01": 67315834.94397834,
+    "g02": 59280119.6224427,
+    "g03": 59144978.24089642,
+    "g04": 64835805.80711428,
+    "g05": 59317202.23569178,
+    "g06": 71261952.55972275,
+    "g07": 98989512.50489877,
+    "g08": 136748552.34185237,
+    "g09": 562990022.0747927,
+    "g10": 170469992.495478
+   },
+   "g09": {
+    "G2": 178441769.55596313,
+    "K4": 122186447.06504081,
+    "g01": 116328879.44811644,
+    "g02": 131308118.67488658,
+    "g03": 121074510.21672235,
+    "g04": 143605662.15821064,
+    "g05": 200155752.93336463,
+    "g06": 264965116.85997987,
+    "g07": 251317024.8814773,
+    "g08": 334260381.4127277,
+    "g09": 495890943.22632074,
+    "g10": 255583914.37469727
+   },
+   "g10": {
+    "G2": 87394195.67201608,
+    "K4": 86439939.05688784,
+    "g01": 66156655.15043806,
+    "g02": 57408243.59573798,
+    "g03": 48752021.68881434,
+    "g04": 58527526.759198174,
+    "g05": 64634405.186495915,
+    "g06": 84340509.82368165,
+    "g07": 116415519.46038224,
+    "g08": 152819028.48495516,
+    "g09": 555949169.3536652,
+    "g10": 165442013.60124993
+   }
+  }
+ },
+ "nofreeze": {
+  "0": {
+   "before": 46657105.37484474,
+   "after": 46383540.782453984,
+   "evals": 54
+  },
+  "1": {
+   "before": 49428866.678915985,
+   "after": 46442239.42002341,
+   "evals": 54
+  },
+  "2": {
+   "before": 49428866.678915985,
+   "after": 46442239.42002341,
+   "evals": 54
+  }
+ }
+}

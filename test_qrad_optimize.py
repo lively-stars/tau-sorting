@@ -212,8 +212,9 @@ class TestStoppingAndWindow(unittest.TestCase):
             max_seconds=100,
         )
         self.assertEqual(res["stop_reason"], "max_evals")
-        # a few un-budgeted checkpoint/final evals record the result, so allow a small overshoot
-        self.assertLessEqual(res["n_evals"], 8 + 5)
+        # checkpoint/final evals plus the explicitly budgeted root-release allowance (80)
+        # run on top of the search budget, so allow that overshoot.
+        self.assertLessEqual(res["n_evals"], 8 + 5 + 80)
 
     def test_window_forwarded_only_when_set(self):
         seen = []
@@ -875,6 +876,65 @@ class TestDeterministicFineGrid(unittest.TestCase):
         self.assertEqual(len(calls), 1)  # fine grid ran on the staged path with no flags
         self.assertIn("staged-lambda", [h["tag"] for h in res["history"]])
         self.assertTrue(qo._tree_feasible(res["binning_tree"], qo.MIN_GAP_TAU, qo.MIN_GAP_LAM))
+
+
+class TestRootRelease(unittest.TestCase):
+    """Data-free tests for the final root-release phase (the staged freeze is a search-cost
+    decision, not an optimality claim)."""
+
+    @staticmethod
+    def _budget(max_evals=80):
+        return qo._Budget(max_evals=max_evals, max_seconds=1e12, state={"n_evals": 0}, t0=0.0)
+
+    def test_targets_shallowest_tau_cut_and_thaws_all(self):
+        tree = {
+            "window_tau": [0.0, 4.0],
+            "window_lam": [0.0, 4.0],
+            "root": {
+                "axis": "tau",
+                "at": 1.07,
+                "frozen": True,
+                "lo": {
+                    "axis": "lam",
+                    "at": 2.0,
+                    "lo": {"leaf": True},
+                    "hi": {"axis": "tau", "at": 2.85, "frozen": True, "lo": {"leaf": True}, "hi": {"leaf": True}},
+                },
+                "hi": {"leaf": True},
+            },
+        }
+        path = qo.release_root_cut(tree)
+        self.assertEqual(path, ())  # the shallow root cut, not the deeper 2.85 cut
+        self.assertNotIn("frozen", tree["root"])
+        self.assertNotIn("frozen", tree["root"]["lo"]["hi"])
+
+    def test_scan_moves_root_and_respects_feasibility(self):
+        def tree_with(at):
+            return {
+                "window_tau": [-0.63, 7.0],
+                "window_lam": [3.0, 5.0],
+                "root": {"axis": "tau", "at": at, "lo": {"leaf": True}, "hi": {"leaf": True}},
+            }
+
+        target = 1.7
+
+        def cost(t):
+            return 1e8 + 1e7 * (float(t["root"]["at"]) - target) ** 2
+
+        budget = self._budget()
+        tree, best = qo._release_root_scan(
+            tree_with(1.0),
+            (),
+            cost,
+            cfg=qo._Cfg(),
+            budget=budget,
+            min_gap_tau=qo.MIN_GAP_TAU,
+            min_gap_lam=qo.MIN_GAP_LAM,
+        )
+        self.assertLess(best, cost(tree_with(1.0)))
+        self.assertAlmostEqual(float(tree["root"]["at"]), target, places=6)
+        self.assertLessEqual(budget.state["n_evals"], 80)
+        self.assertTrue(qo._tree_feasible(tree, qo.MIN_GAP_TAU, qo.MIN_GAP_LAM))
 
 
 class TestMainGroupingDispatch(unittest.TestCase):

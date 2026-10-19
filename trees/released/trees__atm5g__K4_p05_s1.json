@@ -1,0 +1,41 @@
+{
+ "window_tau": [
+  -0.63,
+  7.0
+ ],
+ "window_lam": [
+  3.0,
+  5.0
+ ],
+ "root": {
+  "axis": "tau",
+  "at": 1.6700000000000002,
+  "lo": {
+   "axis": "lam",
+   "at": 3.92,
+   "lo": {
+    "axis": "tau",
+    "at": 0.35000000000000003,
+    "lo": {
+     "leaf": true
+    },
+    "hi": {
+     "leaf": true
+    }
+   },
+   "hi": {
+    "axis": "tau",
+    "at": 0.23500000000000001,
+    "lo": {
+     "leaf": true
+    },
+    "hi": {
+     "leaf": true
+    }
+   }
+  },
+  "hi": {
+   "leaf": true
+  }
+ }
+}
