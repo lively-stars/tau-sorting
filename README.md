@@ -87,7 +87,7 @@ uv run python compare_Qrad_from_kappa.py        # writes Qrad_comparison.png
 A small local web app to play with the λ cuts and per-column τ stacks and see the
 effect on Q_rad live, instead of regenerating tables by hand. It precomputes the expensive,
 edge-independent work once at startup, then each edge change re-runs only the cheap
-binning + RTE (~3 s):
+binning + band averaging + RTE (~0.35 s):
 
 ```bash
 uv run python webapp/server.py        # then open the printed http://localhost:<port>
@@ -137,7 +137,8 @@ stacked panels:
 the current binning: tick which of τ / λ / grow-N to vary, set a time budget, and watch the rms tick
 down live (with a **cancel** that keeps the best binning found so far). When it finishes it loads the
 optimized binning and recomputes. It minimizes the
-residual *directly* — a full RTE solve per step (~2.5 s). Under
+residual *directly* — one full binning evaluation per step (band averaging over the ODF
+sub-bins plus a 1D transfer solve; ~0.35 s, of which 95% is the band averaging). Under
 **Advanced** set the **beam width** (`1` = greedy grow, `≥ 2` = non-greedy beam search over
 rival tree topologies — the default), plus `max τ-groups`, the `metric`, and the stopping
 conditions.
@@ -189,8 +190,9 @@ several split positions tried per leaf, deduped by leaf-rectangle signature), or
 (`--beam-width 1`: one midpoint split of the widest leaf per round, committed only if rms improves) —
 then **polishes** every cut position, then runs the **topology search** (SPLIT/TRANSPLANT/REALLOC,
 each polished to its position optimum; count-neutral under `--max-groups` except SPLIT below the
-cap). Each evaluation is a full RTE solve (~2.5 s via the
-shared `qrad_core.score_binning`), so it is a **run-and-wait / batch tool**, bounded by `--max-evals`
+cap). Each evaluation re-averages the ODF sub-bins into the band table and then runs a 1D
+transfer solve (~0.35 s via the shared `qrad_core.score_binning`; 95% of that is the band
+averaging, 2% the transfer solve), so it is a **run-and-wait / batch tool**, bounded by `--max-evals`
 / `--max-seconds`; it logs progress and prints the before/after rms and the resulting tree's leaf
 bands. Guardrails keep edges strictly increasing and above a per-axis min-gap, and an empty-band
 penalty stops the search from collapsing groups. `--split-lambda`, `--per-group-lambda`, and

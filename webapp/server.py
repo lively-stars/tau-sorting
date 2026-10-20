@@ -8,7 +8,7 @@ The expensive, edge-independent work (reading the ODF, interpolating opacity ont
 atmosphere, the reference heating rates) is done ONCE at startup by
 `qrad_core.precompute()` and cached; each /api/compute then re-runs only the cheap
 per-edge pipeline via `qrad_core.score_binning` (assign -> sort -> split -> band-average
--> RTE, ~3 s). The scoring core lives in `qrad_core` so the Q_rad optimizer can share it.
+-> RTE -> residual, ~0.33 s). The scoring core lives in `qrad_core` so the Q_rad optimizer can share it.
 
 Run:  uv run python webapp/server.py      (then open http://localhost:8771)
 """

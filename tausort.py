@@ -1792,6 +1792,7 @@ def sort_weighted_opacity_per_tau_bin(
     wavelength_grid_subbins_centers: NDArray[np.float64],
     write_debug_json: bool = True,
     verbose: bool = True,
+    rank_mode: str = "weighted",
 ) -> dict[int, dict[str, NDArray[np.float64] | NDArray[np.int64] | float | int | bool]]:
     r"""
     For each group, locate the two atmospheric layers (top and bottom) that
@@ -1822,6 +1823,10 @@ def sort_weighted_opacity_per_tau_bin(
             before this descriptor is built.
         wavelength_grid_subbins_centers: Sub-bin center wavelengths [cm],
             shape [nbins*nsubbins].
+        rank_mode: What the within-group rank (and hence the opacity segments)
+            is built on: ``"weighted"`` (default) = the Planck-weighted opacity
+            kappa * dlambda * B_lambda, ``"raw_kappa"`` = the raw bottom-layer
+            opacity kappa (the ablation of the split machinery of Sect. 4.3).
 
     Returns:
         Dict keyed by group index. Empty groups → {"empty": True, "members": 0}.
@@ -1905,8 +1910,19 @@ def sort_weighted_opacity_per_tau_bin(
         weighted_top = kappa_top * weights_top
         weighted_bot = kappa_bot * weights_bot
 
-        sort_idx_top = np.argsort(weighted_top)
-        sort_idx_bot = np.argsort(weighted_bot)
+        if rank_mode == "weighted":
+            sort_key_top = weighted_top
+            sort_key_bot = weighted_bot
+        elif rank_mode == "raw_kappa":
+            # The raw opacity rank: the same fitted break machinery, but the
+            # members are ranked by kappa alone (no Planck weighting).
+            sort_key_top = kappa_top
+            sort_key_bot = kappa_bot
+        else:
+            raise ValueError(f"unknown rank_mode {rank_mode!r}")
+
+        sort_idx_top = np.argsort(sort_key_top)
+        sort_idx_bot = np.argsort(sort_key_bot)
 
         T_top = float(atm.T[i_top])
         T_bot = float(atm.T[i_bot])
@@ -1928,8 +1944,8 @@ def sort_weighted_opacity_per_tau_bin(
             "weighted_kappa_bot": weighted_bot,
             "sort_idx_top": sort_idx_top,
             "sort_idx_bot": sort_idx_bot,
-            "sorted_weighted_kappa_top": weighted_top[sort_idx_top],
-            "sorted_weighted_kappa_bot": weighted_bot[sort_idx_bot],
+            "sorted_weighted_kappa_top": sort_key_top[sort_idx_top],
+            "sorted_weighted_kappa_bot": sort_key_bot[sort_idx_bot],
         }
 
         if write_debug_json:
@@ -2087,6 +2103,246 @@ def _segment_defs(
     ]
 
 
+def _segment_ranges(breaks: list[int], n: int) -> list[tuple[int, int]]:
+    """Half-open ``[lo, hi)`` index ranges of the N opacity segments.
+
+    ``breaks`` holds the N-1 break indices of the segmented (bot-sorted)
+    curve of length n. The partition follows the 3-segment convention of
+    ``_segment_defs``: the first break belongs to the low piece, the last
+    break to the high piece, and the interior pieces take what is left
+    between them. For N=3 this reproduces ``_segment_defs`` exactly
+    (``[0, b1+1)``, ``[b1+1, b2)``, ``[b2, n)``).
+    """
+    nb = len(breaks)
+    if nb == 0:
+        return [(0, n)]
+    bounds = [0]
+    for k, b in enumerate(breaks):
+        # Interior breaks are owned by the piece on their left, the last break
+        # by the last piece (so the pieces tile [0, n) without gaps).
+        bounds.append(int(b) + 1 if k < nb - 1 else int(b))
+    bounds.append(int(n))
+    return [(bounds[k], bounds[k + 1]) for k in range(nb + 1)]
+
+
+def _segment_breaks_vectorized(
+    s_bot: NDArray[np.float64],
+    n_segments: int = 3,
+    smooth_window: int = 15,
+    max_tail_frac_high: float = 0.1,
+    min_tail_frac_low: float = 0.01,
+    max_tail_frac_low: float = 0.20,
+    min_mid_frac: float = 0.20,
+) -> list[int]:
+    """N-segment tail-break search — the generalization of the 3-segment rule.
+
+    The rule (the *implemented* one — the paper's "least-squares
+    piecewise-linear fit to the log-sorted opacity curve after a moving-average
+    smoothing" describes its intent): the bot-sorted, Planck-weighted opacity
+    curve of a group is log10-transformed, moving-average smoothed (window
+    ``smooth_window``) and cut into ``n_segments`` pieces by least-squares
+    straight lines. The cut positions minimize the total residual sum of
+    squares of the pieces, subject to the tail constraints of the original
+    3-segment search:
+
+    * the first piece is the *low tail*: it spans at most 20% of the members
+      (``max_tail_frac_low``) and at least 1% (3 members minimum),
+    * the last piece is the *high tail*: at most ``max_tail_frac_high`` (10%
+      here) of the members and at least 1%,
+    * every interior piece holds at least 20% of the members (``min_mid``);
+      for more than three segments that requirement is relaxed to the
+      largest value that still admits a feasible segmentation, since 20% per
+      interior piece cannot be met by many pieces at once.
+
+    For ``n_segments == 3`` this is *exactly* the original search: the same
+    candidate grids (1% of n steps), the same three closed-form least-squares
+    windows (which overlap by one member at each break), the same
+    feasibility test on the middle piece, and the same tie-break (smallest
+    low piece first, then smallest high piece) — so it returns the same
+    ``(b1, b2)`` bit for bit. For more segments the interior breaks are
+    chosen by a dynamic program over the candidate grids (a min-plus
+    recursion on the prefix-sum SSE), i.e. the N-segment optimum of the same
+    objective under the same constraints.
+
+    Returns the N-1 break indices (ascending), or ``[]`` for a single segment.
+    """
+    from group_derivatives import smooth_1d
+
+    n_seg = int(n_segments)
+    if n_seg < 1:
+        raise ValueError(f"n_segments must be >= 1, got {n_segments}")
+    v = np.asarray(s_bot, dtype=float)
+    pos = v[v > 0]
+    if pos.size == 0:
+        raise ValueError("All values are <= 0, cannot take log10.")
+    y_data = np.log10(np.where(v <= 0, pos.min() * 1e-6, v)) if bool((v <= 0).any()) else np.log10(v)
+    y_smooth = np.asarray(smooth_1d(y_data, window=smooth_window), dtype=float)
+    n = y_smooth.size
+    if n < 10:
+        raise ValueError("Too few points for 3 segments.")
+    if n_seg == 1:
+        return []
+
+    x = np.arange(n, dtype=float)
+    min_lo = max(3, int(round(min_tail_frac_low * n)))
+    max_lo = max(min_lo + 1, int(round(max_tail_frac_low * n)))
+    min_hi = max(3, int(round(min_tail_frac_low * n)))
+    max_hi = max(min_hi + 1, int(round(max_tail_frac_high * n)))
+    step = max(1, int(round(0.01 * n)))
+    min_mid = max(1, int(round(min_mid_frac * n)))
+    px = np.concatenate(([0.0], np.cumsum(x)))
+    pxx = np.concatenate(([0.0], np.cumsum(x * x)))
+    py = np.concatenate(([0.0], np.cumsum(y_smooth)))
+    pxy = np.concatenate(([0.0], np.cumsum(x * y_smooth)))
+    pyy = np.concatenate(([0.0], np.cumsum(y_smooth * y_smooth)))
+
+    def _sse_mat(I: NDArray[np.int64], J: NDArray[np.int64]) -> NDArray[np.float64]:
+        # SSE of the least-squares line over the inclusive windows [I..J], for
+        # every (I, J) pair (same closed form as the reference:
+        # SSE = Syy - a*Sy - b*Sxy).
+        ii = I[:, None]
+        jj = J[None, :]
+        m = jj - ii + 1
+        sx = px[jj + 1] - px[ii]
+        sxx = pxx[jj + 1] - pxx[ii]
+        sy = py[jj + 1] - py[ii]
+        sxy = pxy[jj + 1] - pxy[ii]
+        syy = pyy[jj + 1] - pyy[ii]
+        denom = m * sxx - sx * sx
+        safe = np.where(denom > 0.0, denom, 1.0)
+        slope = np.where(denom > 0.0, (m * sxy - sx * sy) / safe, 0.0)
+        intercept = np.where(denom > 0.0, (sy - slope * sx) / m, sy / m)
+        return syy - intercept * sy - slope * sxy
+
+    # Candidate break positions: the low-tail grid for the first break, the
+    # high-tail grid for the last break, a free grid (same 1% step) for the
+    # interior breaks.
+    low_cands = np.arange(min_lo, max_lo + 1, step) - 1
+    high_cands = n - np.arange(min_hi, max_hi + 1, step)
+
+    if n_seg == 2:
+        # One break: the low tail is isolated, the rest is a single piece
+        # (the high-tail cap cannot apply — there is no bulk to protect).
+        sse = _sse_mat(np.zeros(1, dtype=np.int64), low_cands)[0] + _sse_mat(low_cands, np.array([n - 1]))[:, 0]
+        return [int(low_cands[int(np.argmin(sse))])]
+
+    mid_cands = np.arange(min_lo - 1, n - min_hi + 1, step)
+    # Every interior piece holds at least `L` members (the 3-segment rule's
+    # 20% of n), relaxed to the largest feasible value for many segments.
+    L = min(min_mid, (n - min_hi - min_lo + 1) // (n_seg - 2) - 1)
+    gap_min = L + 1
+
+    # Candidate levels of the dynamic program: the low break, then the free
+    # interior breaks, then the high break.
+    levels: list[NDArray[np.int64]] = [mid_cands] * (n_seg - 3) + [high_cands]
+
+    prev_cands = low_cands
+    cost = _sse_mat(np.zeros(1, dtype=np.int64), prev_cands)[0]
+    first = prev_cands.copy()  # first break of each state (tie-break key)
+    parents: list[NDArray[np.int64]] = []
+
+    for cands in levels:
+        m_sse = _sse_mat(prev_cands, cands)
+        m_sse = np.where((cands[None, :] - prev_cands[:, None]) >= gap_min, m_sse, np.inf)
+        tot = cost[:, None] + m_sse
+        col_min = tot.min(axis=0)
+        feasible = np.isfinite(col_min)
+        # Lexicographic argmin: smallest cost, then smallest first break —
+        # the tie-break of the 3-segment search (low piece first).
+        keys = np.where(tot <= col_min[None, :], first[:, None], np.iinfo(np.int64).max)
+        pick = np.argmin(keys, axis=0)
+        parents.append(pick)
+        cost = np.where(feasible, tot[pick, np.arange(cands.size)], np.inf)
+        first = first[pick]
+        prev_cands = cands
+
+    # The last piece (the high tail) closes the fit.
+    total = cost + _sse_mat(prev_cands, np.array([n - 1]))[:, 0]
+    cmin = float(total.min())
+    if not np.isfinite(cmin):
+        raise RuntimeError("No valid segmentation found. Check parameters.")
+    # Tie-break: smallest low piece first, then smallest high piece (the
+    # original 3-segment search scans (low_len asc, high_len asc)).
+    cand = np.flatnonzero(total <= cmin)
+    fmin = int(first[cand].min())
+    cand = cand[first[cand] == fmin]
+    pick_final = int(cand[int(np.argmax(prev_cands[cand]))])
+
+    # Backtrack the break sequence.
+    idx = pick_final
+    breaks = [int(prev_cands[idx])]
+    for k in range(len(levels), 0, -1):
+        idx = int(parents[k - 1][idx])
+        if k > 1:
+            breaks.append(int(levels[k - 2][idx]))
+    breaks.append(int(low_cands[idx]))
+    breaks.reverse()
+    return breaks
+
+
+def _breaks_from_boundaries(c: list[int]) -> list[int]:
+    """Convert piece start indices ``c`` (len N+1, c[0]=0, c[N]=n) into break indices.
+
+    The inverse of ``_segment_ranges``: the interior breaks are the last member
+    of the piece on their left, the last break starts the last piece.
+    """
+    n_seg = len(c) - 1
+    if n_seg < 2:
+        return []
+    breaks = [int(c[k]) - 1 for k in range(1, n_seg - 1)]
+    breaks.append(int(c[n_seg - 1]))
+    return breaks
+
+
+def _segment_breaks_equal_count(n: int, n_segments: int) -> list[int]:
+    """Fixed-fraction alternative: N pieces of (as near as possible) equal member count."""
+    n_seg = int(n_segments)
+    if n_seg < 2:
+        return []
+    c = [int(round(k * n / n_seg)) for k in range(n_seg + 1)]
+    c[0] = 0
+    c[-1] = int(n)
+    # keep the boundaries strictly increasing
+    for k in range(1, n_seg):
+        c[k] = min(max(c[k], c[k - 1] + 1), n - (n_seg - k))
+    return _breaks_from_boundaries(c)
+
+
+def _segment_breaks_equal_log_width(
+    s_bot: NDArray[np.float64],
+    n_segments: int,
+    smooth_window: int = 15,
+) -> list[int]:
+    """Fixed-fraction alternative: N pieces of equal width in log10(opacity).
+
+    The log-sorted curve is cut at the thresholds that split its log10 range
+    into N equal-width intervals (the same preprocessing as the fitted rule:
+    log10 + moving-average smoothing, so only the break *placement* differs).
+    """
+    from group_derivatives import smooth_1d
+
+    n_seg = int(n_segments)
+    if n_seg < 2:
+        return []
+    v = np.asarray(s_bot, dtype=float)
+    pos = v[v > 0]
+    if pos.size == 0:
+        raise ValueError("All values are <= 0, cannot take log10.")
+    y_data = np.log10(np.where(v <= 0, pos.min() * 1e-6, v)) if bool((v <= 0).any()) else np.log10(v)
+    y = np.asarray(smooth_1d(y_data, window=smooth_window), dtype=float)
+    n = y.size
+    y_lo = float(y[0])
+    y_hi = float(y[-1])
+    c = [0]
+    for k in range(1, n_seg):
+        thr = y_lo + (y_hi - y_lo) * k / n_seg
+        idx = int(np.searchsorted(y, thr, side="right"))
+        idx = min(max(idx, c[-1] + 1), n - (n_seg - k))
+        c.append(idx)
+    c.append(n)
+    return _breaks_from_boundaries(c)
+
+
 def _tail_breaks_vectorized(
     s_bot: NDArray[np.float64],
     smooth_window: int = 15,
@@ -2103,60 +2359,21 @@ def _tail_breaks_vectorized(
     pass per segment instead of hundreds of Python calls (~6x on the 5-group
     seed). Returns ``{"seg": {"b1", "b2", "split_mid": False}}``.
 
-    The meshgrid visits candidates in the same (low-outer, high-inner) order
+    This is the 3-segment special case of ``_segment_breaks_vectorized``,
+    which reproduces the same (b1, b2) bit for bit (same candidate grids,
+    same feasibility test, same tie-break). The meshgrid of the original
+    search visits candidates in the same (low-outer, high-inner) order
     with the same strict ``<`` comparison, so ties resolve identically —
     verified bit-identical (b1, b2) against ``analyze_group`` on all seed
     trees (5-leaf seeds 0–4 and the columns case).
     """
-    from group_derivatives import smooth_1d
-
-    v = np.asarray(s_bot, dtype=float)
-    pos = v[v > 0]
-    if pos.size == 0:
-        raise ValueError("All values are <= 0, cannot take log10.")
-    y_data = np.log10(np.where(v <= 0, pos.min() * 1e-6, v)) if bool((v <= 0).any()) else np.log10(v)
-    y_smooth = np.asarray(smooth_1d(y_data, window=smooth_window), dtype=float)
-    n = y_smooth.size
-    if n < 10:
-        raise ValueError("Too few points for 3 segments.")
-    x = np.arange(n, dtype=float)
-    min_lo = max(3, int(round(0.01 * n)))
-    max_lo = max(min_lo + 1, int(round(0.20 * n)))
-    min_hi = max(3, int(round(0.01 * n)))
-    max_hi = max(min_hi + 1, int(round(max_tail_frac_high * n)))
-    step = max(1, int(round(0.01 * n)))
-    min_mid = max(1, int(round(0.20 * n)))
-    px = np.concatenate(([0.0], np.cumsum(x)))
-    pxx = np.concatenate(([0.0], np.cumsum(x * x)))
-    py = np.concatenate(([0.0], np.cumsum(y_smooth)))
-    pxy = np.concatenate(([0.0], np.cumsum(x * y_smooth)))
-    pyy = np.concatenate(([0.0], np.cumsum(y_smooth * y_smooth)))
-
-    def _sse(I: NDArray[np.float64], J: NDArray[np.float64]) -> NDArray[np.float64]:
-        # SSE of the least-squares line over inclusive windows [I..J] (same
-        # closed form as the reference: SSE = Syy - a*Sy - b*Sxy).
-        m = J - I + 1
-        sx = px[J + 1] - px[I]
-        sxx = pxx[J + 1] - pxx[I]
-        sy = py[J + 1] - py[I]
-        sxy = pxy[J + 1] - pxy[I]
-        syy = pyy[J + 1] - pyy[I]
-        denom = m * sxx - sx * sx
-        safe = np.where(denom > 0.0, denom, 1.0)
-        slope = np.where(denom > 0.0, (m * sxy - sx * sy) / safe, 0.0)
-        intercept = np.where(denom > 0.0, (sy - slope * sx) / m, sy / m)
-        return syy - intercept * sy - slope * sxy
-
-    lows = np.arange(min_lo, max_lo + 1, step)
-    highs = np.arange(min_hi, max_hi + 1, step)
-    L, H = np.meshgrid(lows, highs, indexing="ij")
-    B1 = L - 1
-    B2 = n - H
-    sse = (_sse(np.zeros_like(B1), B1) + _sse(B1, B2) + _sse(B2, np.full_like(B2, n - 1))).astype(float)
-    sse[(n - L - H) < min_mid] = np.inf  # middle too small, skip (as the reference)
-    k = int(np.argmin(sse.ravel()))  # ravel = low-outer/high-inner = reference loop order
-    b1, b2 = int(B1.ravel()[k]), int(B2.ravel()[k])
-    return {"seg": {"b1": b1, "b2": b2, "split_mid": False}}
+    breaks = _segment_breaks_vectorized(
+        s_bot,
+        n_segments=3,
+        smooth_window=smooth_window,
+        max_tail_frac_high=max_tail_frac_high,
+    )
+    return {"seg": {"b1": int(breaks[0]), "b2": int(breaks[1]), "split_mid": False}}
 
 
 def compute_bot_segment_overlap_per_tau_bin(
@@ -2283,17 +2500,20 @@ def build_split_band_index(
     n_splits: int = 3,
     smooth_window: int = 15,
     min_opacity_delta: float = 1.0,
+    split_mode: str = "fitted",
 ) -> NDArray[np.int32]:
     """
     Build a split-resolved band index from the per-group sorted-opacity curves.
 
     Each group g (a (lambda cell, tau) pair; with a single lambda cell g is just
-    the tau index) is subdivided into ``n_splits`` opacity segments (low/mid/high)
-    by running analyze_group on its bot-sorted weighted-opacity curve with
-    ``refine_mid=False`` (so exactly 3 segments — no mid split). Every member
-    sub-bin of group g is assigned the combined band index ``g * n_splits + seg``,
-    where ``seg`` is its segment (0=low, 1=mid, 2=high) by rank in the bot-sorted
-    curve. Unassigned sub-bins stay -1.
+    the tau index) is subdivided into ``n_splits`` opacity segments by the
+    N-segment tail-break search ``_segment_breaks_vectorized`` on its
+    bot-sorted weighted-opacity curve (3 segments = low/mid/high, the default
+    and the historical behaviour; more segments are the same fit with more
+    pieces, see that function for the rule). Every member sub-bin of group g
+    is assigned the combined band index ``g * n_splits + seg``, where ``seg``
+    is its segment (0 = lowest opacity, ..., n_splits-1 = highest) by rank in
+    the bot-sorted curve. Unassigned sub-bins stay -1.
 
     The result is suitable as the ``band_index`` argument to
     calculate_tau_bin_opacities with ``n_bins = n_groups * n_splits``, producing
@@ -2304,18 +2524,28 @@ def build_split_band_index(
         sorted_per_bin: Output of sort_weighted_opacity_per_tau_bin (keyed by group g).
         n_subbin_points: Total number of flattened wavelength sub-bins (nbins * nsubbins).
         n_groups: Number of (lambda cell, tau) groups (= sum of tau-groups over cells).
-        n_splits: Number of opacity segments per group (fixed 3: low/mid/high).
-        smooth_window: Smoothing window forwarded to analyze_group.
+        n_splits: Number of opacity segments per group (3 = low/mid/high; 1 = no split).
+        smooth_window: Smoothing window forwarded to the break search.
         min_opacity_delta: Minimum opacity dynamic range (max/min ratio of the bottom
-            weighted opacity within a group) required to justify a low/mid/high split.
+            weighted opacity within a group) required to justify the opacity split.
             A group whose range is below this collapses to a single band (split 0).
             1.0 = always split (preserve the original behaviour); e.g. 20 keeps
             near-uniform groups unsplit.
+        split_mode: How the segment boundaries are placed:
+            ``"fitted"`` (default) = the least-squares tail-break search,
+            ``"equal_count"`` = N pieces of equal member count,
+            ``"equal_log_width"`` = N pieces of equal width in log10(opacity).
+            The last two are the fixed-fraction alternatives of the split ablation.
 
     Returns:
         split_band_index: int32 array of shape [n_subbin_points], values in
             [0, n_groups*n_splits) for assigned sub-bins, -1 otherwise.
     """
+    n_splits = int(n_splits)
+    if n_splits < 1:
+        raise ValueError(f"n_splits must be >= 1, got {n_splits}")
+    if split_mode not in ("fitted", "equal_count", "equal_log_width"):
+        raise ValueError(f"unknown split_mode {split_mode!r}")
     split_band_index = np.full(n_subbin_points, -1, dtype=np.int32)
 
     for g in range(n_groups):
@@ -2348,19 +2578,27 @@ def build_split_band_index(
             continue
 
         try:
-            # Vectorized 3-segment break search (bit-identical to analyze_group
-            # with refine_mid=False; verified on all seed trees — no fallback).
-            res = _tail_breaks_vectorized(s_bot, smooth_window=smooth_window, max_tail_frac_high=0.1)
+            # Vectorized N-segment break search (bit-identical to analyze_group
+            # with refine_mid=False for n_splits=3; verified on all seed trees — no fallback).
+            if split_mode == "fitted":
+                breaks = _segment_breaks_vectorized(
+                    s_bot,
+                    n_segments=n_splits,
+                    smooth_window=smooth_window,
+                    max_tail_frac_high=0.1,
+                )
+            elif split_mode == "equal_count":
+                breaks = _segment_breaks_equal_count(n, n_splits)
+            elif split_mode == "equal_log_width":
+                breaks = _segment_breaks_equal_log_width(s_bot, n_splits, smooth_window=smooth_window)
+            else:
+                raise ValueError(f"unknown split_mode {split_mode!r}")
         except Exception as e:
             split_band_index[member_indices] = g * n_splits
             console.print(f"[yellow]group {g}: analyze_group failed ({e}); assigned all to split 0 (low).[/yellow]")
             continue
 
-        seg = res["seg"]
-        b1 = int(seg["b1"])
-        b2 = int(seg["b2"])
-        # refine_mid=False guarantees split_mid=False -> exactly n_splits (3) segments.
-        for seg_id, (_name, lo, hi) in enumerate(_segment_defs(b1, b2, None, False, n)):
+        for seg_id, (lo, hi) in enumerate(_segment_ranges(breaks, n)):
             if hi <= lo:
                 continue
             members = member_indices[sort_idx_bot[lo:hi]]
@@ -2988,6 +3226,12 @@ def main(
         "group stays one band. 1.0 = always split (default); e.g. 20 keeps near-uniform "
         "groups unsplit.",
     ),
+    n_splits: int = typer.Option(
+        3,
+        "--n-splits",
+        help="Opacity segments per (lambda,tau) group (3 = low/mid/high, the default; 1 = no "
+        "opacity split). The band count is n_groups * n_splits.",
+    ),
     verbose: bool = typer.Option(False, "--verbose", "-v", help="Verbose output"),
 ):
     """
@@ -3127,7 +3371,9 @@ def main(
     tau_rosseland_at_tau_lambda_one = tau_rosseland[height_at_tau_index[:, -1]]
 
     n_lambda = len(lambda_bin_edges) - 1
-    n_splits = 3
+    n_splits = int(n_splits)
+    if n_splits < 1:
+        raise typer.BadParameter(f"--n-splits must be >= 1, got {n_splits}")
     # Atmosphere-top clamp for the first (smallest -log10 tau) edge. Applied to the
     # descriptor used for sort/plots/save AFTER the membership assign (which uses the
     # un-clamped edges), reproducing the original in-sort clamp.

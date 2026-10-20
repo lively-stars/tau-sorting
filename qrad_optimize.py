@@ -30,6 +30,7 @@ CLI:  uv run python qrad_optimize.py --help
 from __future__ import annotations
 
 import copy
+import inspect
 import itertools
 import json
 import math
@@ -45,6 +46,7 @@ _REPO = Path(__file__).resolve().parent
 sys.path.insert(0, str(_REPO))
 
 import qrad_core  # noqa: E402
+import tausort as ts  # noqa: E402
 from tausort import parse_split_lambda  # noqa: E402
 
 
@@ -114,6 +116,25 @@ def _check_feasible(edges, min_gap: float, name: str) -> None:
 
 
 # --- objective ------------------------------------------------------------------
+def _accepted_kwargs(score, kw: dict) -> dict:
+    """Drop the optional keywords the (possibly injected) score function does not accept.
+
+    `score_fn` is dependency-injected and the tests inject a scorer with a
+    4-positional signature; the optional keywords (window, min_opacity_delta,
+    smooth_window, n_splits, split_mode, rank_mode) are only forwarded when
+    the scorer can take them, so an injected scorer keeps working.
+    """
+    if not kw:
+        return kw
+    try:
+        params = inspect.signature(score).parameters
+    except (TypeError, ValueError):  # pragma: no cover - builtins without a signature
+        return kw
+    if any(p.kind is inspect.Parameter.VAR_KEYWORD for p in params.values()):
+        return kw
+    return {k: v for k, v in kw.items() if k in params}
+
+
 def make_evaluator(
     model,
     *,
@@ -124,6 +145,9 @@ def make_evaluator(
     window=None,
     min_opacity_delta=None,
     smooth_window=None,
+    n_splits=None,
+    split_mode=None,
+    rank_mode=None,
 ):
     """Return (evaluate, state). `evaluate(*, binning_tree) -> (cost, raw_dict)`.
 
@@ -132,7 +156,9 @@ def make_evaluator(
     (which would otherwise *lower* rms and let the search collapse groups). `model` selects
     the atmosphere passed through to `score_fn`; `window` (log10 tau_Ross (lo,hi)) narrows the
     rms/max_abs scoring range and is forwarded only when set, so an injected `score_fn` keeps
-    its 4-positional signature by default. `score_fn` is dependency-injected (defaults to
+    its 4-positional signature by default. `n_splits` (opacity segments per group) is likewise
+    forwarded only when set, so an injected `score_fn` without that keyword still works.
+    `score_fn` is dependency-injected (defaults to
     qrad_core.score_binning) so the search logic is unit-testable against an analytic objective
     with no ODF. `state["n_evals"]` counts calls. `on_eval(n_evals, cost, raw_dict)` (optional)
     fires after every evaluation — used by the webapp for a live progress ticker.
@@ -145,6 +171,13 @@ def make_evaluator(
         _kw["min_opacity_delta"] = float(min_opacity_delta)
     if smooth_window is not None:
         _kw["smooth_window"] = int(smooth_window)
+    if n_splits is not None:
+        _kw["n_splits"] = int(n_splits)
+    if split_mode is not None:
+        _kw["split_mode"] = str(split_mode)
+    if rank_mode is not None:
+        _kw["rank_mode"] = str(rank_mode)
+    _kw = _accepted_kwargs(score, _kw)
 
     def evaluate(*, binning_tree):
         # Tree-only: the optimizer always calls this with a guillotine tree. The positional
@@ -559,10 +592,13 @@ def tree_from_lpt(tau_edges, lambda_edges_per_tau) -> dict:
     return {"window_tau": [tau[0], tau[-1]], "window_lam": [lmin, lmax], "root": node}
 
 
-def _tree_position_search(tree, cost_tree, *, cfg, budget, min_gap_tau, min_gap_lam):
+def _tree_position_search(tree, cost_tree, *, cfg, budget, min_gap_tau, min_gap_lam, skip_root=False):
     """Gauss-Seidel coordinate descent on every internal cut's position. Each candidate must
     stay in its node's axis span (per-axis min gap) and keep the whole tree feasible; the best
-    strict improvement per node is committed in place."""
+    strict improvement per node is committed in place. `skip_root` leaves the root cut where
+    it is (used by the root-complete branch, where the root position is the branch's identity
+    and polishing it before the allocation moves would drag every branch into the same basin).
+    """
     best = cost_tree(tree)
     for _ in range(cfg.max_sweeps):
         improved = False
@@ -570,6 +606,8 @@ def _tree_position_search(tree, cost_tree, *, cfg, budget, min_gap_tau, min_gap_
         for node, _span_lo, _span_hi in list(_iter_internal(tree["root"], _root_rect(tree))):
             if node.get("frozen"):
                 continue  # staged seed cut: position fixed, never wiggled again
+            if skip_root and node is tree["root"]:
+                continue  # root-complete branch: the seed's root position is fixed for now
             mg = min_gap_tau if node["axis"] == "tau" else min_gap_lam
             old = float(node["at"])
             best_at, best_c = old, best
@@ -595,12 +633,18 @@ def _tree_position_search(tree, cost_tree, *, cfg, budget, min_gap_tau, min_gap_
     return tree, best
 
 
-def _block_fixed_point_tree(tree, cost_tree, *, cfg, budget, min_gap_tau, min_gap_lam, report=None):
+def _block_fixed_point_tree(tree, cost_tree, *, cfg, budget, min_gap_tau, min_gap_lam, report=None, skip_root=False):
     best = cost_tree(tree)
     for _ in range(cfg.max_block_rounds):
         start = best
         tree, best = _tree_position_search(
-            tree, cost_tree, cfg=cfg, budget=budget, min_gap_tau=min_gap_tau, min_gap_lam=min_gap_lam
+            tree,
+            cost_tree,
+            cfg=cfg,
+            budget=budget,
+            min_gap_tau=min_gap_tau,
+            min_gap_lam=min_gap_lam,
+            skip_root=skip_root,
         )
         if report:
             report("tree", best, _n_leaves(tree))
@@ -695,6 +739,105 @@ def _tree_signature(tree):
     with the same signature score identically, so beam search can drop duplicates."""
     rects = list(_leaf_rects(tree["root"], _root_rect(tree)))
     return tuple(sorted((round(tlo, 3), round(thi, 3), round(llo, 3), round(lhi, 3)) for tlo, thi, llo, lhi in rects))
+
+
+# --- canonical coordinates & exact partition signatures -----------------------------
+# A cut position enters the score only through the band mask it induces, and the mask is
+# piecewise constant in the position: it changes only when the cut crosses a sub-bin
+# coordinate (membership) or a Rosseland-level threshold (the bottom layer index of the
+# leaf, which sets the within-group opacity ranking). The helpers below turn that
+# observation into a finite, canonical set of cut positions and an exact partition key.
+def canonical_axis_positions(values, lo, hi, min_gap) -> list[float]:
+    """One representative cut position per gap between consecutive distinct coordinates.
+
+    Every cut inside one gap induces the same partition (and therefore the same score),
+    so one position per gap covers the axis exhaustively. The representative is the gap
+    midpoint; positions that leave less than `min_gap` of room on either side of the
+    axis window are dropped (the same guard the tree feasibility check applies).
+
+    Pure: no ODF, no atmosphere -- just the coordinate values.
+    """
+    vals = sorted({float(v) for v in values if lo <= v <= hi})
+    pos = [0.5 * (vals[i] + vals[i + 1]) for i in range(len(vals) - 1)]
+    return [p for p in pos if lo + min_gap + 1e-12 < p < hi - min_gap - 1e-12]
+
+
+def canonical_tau_positions(inv, *, tau_window, lam_window, min_gap=MIN_GAP_TAU) -> list[float]:
+    """Canonical positions for a root tau cut on one atmosphere.
+
+    The breakpoints of the score in a tau cut position are (i) the distinct in-window
+    sub-bin tau coordinates (`inv["bin_y_all"]`, the -log10 tau of each sub-bin) and
+    (ii) the Rosseland-level thresholds -log10 tau_ross[k] of the atmosphere, because a
+    leaf's bottom layer index is a step function of the leaf's lower tau edge. The union
+    of the two sets is the canonical breakpoint set; `canonical_axis_positions` turns it
+    into one representative position per gap.
+
+    `inv` is the precompute cache of one model (`qrad_core.inv_for`); only the
+    atmosphere-independent sub-bin geometry and the model's Rosseland profile are used.
+    """
+    y = np.asarray(inv["bin_y_all"], dtype=float)
+    x = np.asarray(inv["bin_x_all"], dtype=float)
+    tlo, thi = float(tau_window[0]), float(tau_window[1])
+    llo, lhi = float(lam_window[0]), float(lam_window[1])
+    in_win = (y >= tlo) & (y < thi) & (x >= llo) & (x < lhi)
+    yw = np.unique(y[in_win])
+    tau_ross = np.asarray(inv["tau_ross"], dtype=float)
+    with np.errstate(divide="ignore"):
+        thr = -np.log10(tau_ross)
+    thr = thr[np.isfinite(thr)]
+    thr_win = thr[(thr > tlo) & (thr < thi)]
+    merged = np.unique(np.concatenate((yw, thr_win)))
+    return canonical_axis_positions(merged, tlo, thi, min_gap)
+
+
+def in_window_tau_coords(inv, *, tau_window, lam_window) -> np.ndarray:
+    """The distinct in-window sub-bin tau coordinates (-log10 tau) of one atmosphere."""
+    y = np.asarray(inv["bin_y_all"], dtype=float)
+    x = np.asarray(inv["bin_x_all"], dtype=float)
+    tlo, thi = float(tau_window[0]), float(tau_window[1])
+    llo, lhi = float(lam_window[0]), float(lam_window[1])
+    in_win = (y >= tlo) & (y < thi) & (x >= llo) & (x < lhi)
+    return np.unique(y[in_win])
+
+
+def partition_signature(tree, tau_rosseland, wl_centers) -> tuple[int, ...]:
+    """Exact signature of the partition a tree induces on the sub-bin grid.
+
+    The tuple is the leaf index of every sub-bin (in the ODF's sub-bin order), relabelled
+    by first occurrence, with -1 for the sub-bins outside the tree's window. Two trees
+    with the same signature induce the same partition and therefore score identically.
+    Unlike `_tree_signature` (which rounds the rectangle corners to 3 decimals and can
+    therefore collide for genuinely different partitions) this key is exact.
+
+    `tau_rosseland` is the sub-bin's Rosseland tau and `wl_centers` its wavelength
+    centre -- the same arguments `tausort.assign_tree` takes.
+    """
+    idx = np.asarray(
+        ts.assign_tree(tau_rosseland, wl_centers, tree["root"], tree["window_tau"], tree["window_lam"]),
+        dtype=np.int64,
+    )
+    uniq, first = np.unique(idx, return_index=True)
+    inside = uniq >= 0
+    if not inside.any():
+        return tuple([-1] * int(idx.size))
+    order = np.argsort(first[inside], kind="stable")
+    rank = np.empty(int(inside.sum()), dtype=np.int64)
+    rank[order] = np.arange(rank.size, dtype=np.int64)
+    lut = np.full(int(uniq.max()) + 1, -1, dtype=np.int64)
+    lut[uniq[inside]] = rank
+    out = np.where(idx < 0, -1, lut[np.maximum(idx, 0)])
+    return tuple(int(v) for v in out)
+
+
+def partition_key(signature) -> bytes:
+    """Compact, exact, hashable key of a partition signature (lossless byte encoding)."""
+    return np.asarray(signature, dtype=np.int16).tobytes()
+
+
+def partition_signature_for_model(tree, model=None) -> tuple[int, ...]:
+    """Exact partition signature of a tree on one atmosphere (`qrad_core.inv_for`)."""
+    inv = qrad_core.inv_for(model)
+    return partition_signature(tree, inv["tau_at_lam1"], inv["wl_centers"])
 
 
 def _beam_grow_tree(
@@ -1499,6 +1642,384 @@ def _release_root_scan(
     return best_tree, best_c
 
 
+# --- root-complete staging ----------------------------------------------------------
+def root_tau_branch_seed(position, tau_window, lam_window) -> dict | None:
+    """Seed tree of one root-complete branch: the root is a tau cut at `position`.
+
+    Two leaves (the root's two children); the branch pipeline then adds the allocation
+    structure (lambda column, depth stack) with the beam grow and the topology search.
+    Returns None when the cut is not a legal root position of the window.
+    """
+    tlo, thi = float(tau_window[0]), float(tau_window[1])
+    llo, lhi = float(lam_window[0]), float(lam_window[1])
+    p = float(position)
+    if not (tlo < p < thi):
+        return None
+    return {
+        "window_tau": [tlo, thi],
+        "window_lam": [llo, lhi],
+        "root": {"axis": "tau", "at": p, "lo": {"leaf": True}, "hi": {"leaf": True}},
+    }
+
+
+def _root_branch_search(
+    seed_tree,
+    cost_tree,
+    *,
+    cfg,
+    budget,
+    min_gap_tau,
+    min_gap_lam,
+    max_groups,
+    beam_width,
+    beam_positions,
+    beam_leaves,
+    grow_tol,
+    explore,
+    explore_rounds,
+    alloc="grid",
+    alloc_mirror=False,
+    alloc_lam_lo=3.5,
+    alloc_lam_hi=4.0,
+    alloc_dlam=0.1,
+    alloc_tau_lo=0.4,
+    alloc_tau_hi=2.2,
+    alloc_dtau=0.2,
+    report=None,
+):
+    """One root-complete branch: allocation search -> polish -> topology -> polish.
+
+    The root cut is **not** frozen inside a branch (no `frozen` flag is ever set), so the
+    position polish may move it and the topology search may split or transplant it away.
+    The allocation moves are what let a branch reach a different *allocation* of the
+    tau/lambda plane and not merely a different root position -- a root-position sweep
+    alone cannot leave the basin (see the study notes in
+    runs_atm5g/study/g05g06_study/).
+
+    Two allocation steps are available:
+
+    * ``alloc="grid"`` (default): the staged path's bottom-region fine grid, re-rooted at
+      the branch's root cut. It enumerates the (lambda cut, per-column tau cuts) well of
+      the photospheric region exhaustively on a coarse grid, which is the allocation the
+      campaign's winners are built from. Rooted at every canonical root position, it is
+      the "root-complete" version of the staged allocation search.
+    * ``alloc="beam"``: the generic beam grow. It is the move repertoire the study calls
+      "allocation-capable", but measured on g05 it does *not* reach the winning
+      allocation (its raw split positions are too coarse for the sharp lambda well), so it
+      is kept as the control arm of the ablation, not as the default.
+
+    The *first* polish deliberately leaves the root alone: the branch's root position is
+    its identity, and polishing the bare two-leaf seed would drag every branch to the
+    optimum of the single root-cut landscape -- one basin again, which is exactly the
+    staging blind spot this phase exists to remove. The root is free to move from the
+    post-allocation polish onwards (and only if that improves the structured tree).
+    """
+    tree = copy.deepcopy(seed_tree)
+    best = cost_tree(tree)
+    tlo, thi = float(seed_tree["window_tau"][0]), float(seed_tree["window_tau"][1])
+    llo, lhi = float(seed_tree["window_lam"][0]), float(seed_tree["window_lam"][1])
+
+    if alloc in ("grid", "both"):
+        n_cuts = max(1, int(max_groups) - 3)
+        allocations = ((n_cuts, 0), (0, n_cuts)) if alloc_mirror else ((n_cuts, 0),)
+        seeds = scan_bottom_fine_grid(
+            [tlo, thi],
+            [llo, lhi],
+            _root_tau_cut(tree) if _root_tau_cut(tree) is not None else 0.5 * (tlo + thi),
+            lam_lo=alloc_lam_lo,
+            lam_hi=alloc_lam_hi,
+            dlam=alloc_dlam,
+            tau_lo=alloc_tau_lo,
+            tau_hi=alloc_tau_hi,
+            dtau=alloc_dtau,
+            min_gap_tau=min_gap_tau,
+            min_gap_lam=min_gap_lam,
+            n_keep=3,
+            allocations=allocations,
+            cost_tree=cost_tree,
+            budget=budget,
+            freeze_top=False,  # the root is not frozen: the branch may move it
+        )
+        for c, cand in seeds:  # best-first
+            if c < best:
+                tree, best = cand, c
+    if alloc in ("beam", "both"):
+        if beam_width >= 2:
+            tree, best = _beam_grow_tree(
+                tree,
+                cost_tree,
+                cfg=cfg,
+                budget=budget,
+                min_gap_tau=min_gap_tau,
+                min_gap_lam=min_gap_lam,
+                max_groups=max_groups,
+                beam_width=beam_width,
+                beam_positions=tuple(beam_positions),
+                beam_leaves=beam_leaves,
+                grow_tol=grow_tol,
+                explore=explore,
+                explore_rounds=explore_rounds,
+                report=report,
+            )
+        else:
+            while _n_leaves(tree) < max_groups and not budget.exhausted():
+                cand = _grow_tree(
+                    tree,
+                    cost_tree,
+                    cfg=cfg,
+                    budget=budget,
+                    min_gap_tau=min_gap_tau,
+                    min_gap_lam=min_gap_lam,
+                    light=True,
+                )
+                if cand is None:
+                    break
+                ctree, cbest = cand
+                if (best - cbest) > grow_tol:
+                    tree, best = ctree, cbest
+                else:
+                    break
+    tree, best = _block_fixed_point_tree(
+        tree, cost_tree, cfg=cfg, budget=budget, min_gap_tau=min_gap_tau, min_gap_lam=min_gap_lam, report=report
+    )
+    tree, best = _topology_search(
+        tree,
+        cost_tree,
+        cfg=cfg,
+        budget=budget,
+        max_groups=max_groups,
+        min_gap_tau=min_gap_tau,
+        min_gap_lam=min_gap_lam,
+        report=report,
+    )
+    tree, best = _block_fixed_point_tree(
+        tree, cost_tree, cfg=cfg, budget=budget, min_gap_tau=min_gap_tau, min_gap_lam=min_gap_lam, report=report
+    )
+    return tree, best
+
+
+def root_complete_search(
+    positions,
+    *,
+    tau_window,
+    lam_window,
+    cost_tree,
+    evaluate,
+    cfg,
+    budget,
+    state,
+    min_gap_tau=MIN_GAP_TAU,
+    min_gap_lam=MIN_GAP_LAM,
+    max_groups=8,
+    branch_evals=150,
+    max_branches=0,
+    beam_width=3,
+    beam_positions=(0.35, 0.5, 0.65),
+    beam_leaves=4,
+    grow_tol=None,
+    grow_tol_rel=0.01,
+    explore=0.0,
+    explore_rounds=0,
+    alloc="grid",
+    alloc_mirror=False,
+    alloc_lam_lo=3.5,
+    alloc_lam_hi=4.0,
+    alloc_dlam=0.1,
+    alloc_tau_lo=0.4,
+    alloc_tau_hi=2.2,
+    alloc_dtau=0.2,
+    in_window_tau=None,
+    signature_key=None,
+    on_branch=None,
+    on_progress=None,
+    checkpoint=None,
+):
+    """Root-complete staging: seed the search from *every* canonical root tau cut.
+
+    The staged path freezes its root tau cut, so a basin that needs a different root is
+    unreachable from the staged seed. This phase removes that blind spot: every canonical
+    root position becomes a branch seed, and a reduced but allocation-capable pipeline
+    runs inside each branch with the root never frozen (the staged allocation grid ->
+    position polish -> topology search -> position polish; the grid can be swapped for the
+    generic beam grow with `alloc="beam"`). The global best over the branches is returned.
+
+    `signature_key(tree) -> hashable` is used to count the *distinct partitions* that were
+    evaluated; it must be exact (see `partition_key`). `in_window_tau` (the distinct
+    in-window sub-bin tau coordinates) lets the phase drop the root positions whose cut
+    would leave one child empty.
+
+    Returns (best_tree, best_cost, coverage) where `coverage` is the machine-readable
+    scope report of the phase.
+    """
+    tlo, thi = float(tau_window[0]), float(tau_window[1])
+    llo, lhi = float(lam_window[0]), float(lam_window[1])
+    all_positions = [float(p) for p in positions]
+
+    skipped = {"infeasible": 0, "empty_child": 0, "max_branches": 0, "budget": 0}
+    seeds: list[tuple[float, dict]] = []
+    for p in all_positions:
+        tree = root_tau_branch_seed(p, (tlo, thi), (llo, lhi))
+        if tree is None or not _tree_feasible(tree, min_gap_tau, min_gap_lam):
+            skipped["infeasible"] += 1
+            continue
+        if in_window_tau is not None:
+            coords = np.asarray(in_window_tau, dtype=float)
+            i = int(np.searchsorted(coords, p, side="left"))
+            if i == 0 or i >= coords.size:  # one child would hold no sub-bin at all
+                skipped["empty_child"] += 1
+                continue
+        if max_branches and len(seeds) >= int(max_branches):
+            skipped["max_branches"] += 1
+            continue
+        seeds.append((p, tree))
+
+    seen_partitions: set[bytes] = set()
+    n_evals_start = int(state["n_evals"])
+
+    def _counting_cost(t):
+        c = cost_tree(t)
+        if signature_key is not None:
+            seen_partitions.add(signature_key(t))
+        return c
+
+    best_tree, best_c = None, float("inf")
+    best_raw = None
+    branch_rows: list[dict] = []
+    branch_budget_total = int(branch_evals) * len(seeds)
+    for idx, (p, seed) in enumerate(seeds):
+        if budget.exhausted():
+            skipped["budget"] += len(seeds) - idx
+            break
+        n0 = int(state["n_evals"])
+        # The seed is the bare root cut (two leaves): its rms is the root-position landscape
+        # of this atmosphere, and the "before" number of the branch.
+        seed_rms = float(evaluate(binning_tree=seed)[1]["rms"])
+        bb = _Budget(
+            max_evals=min(n0 + int(branch_evals), budget.max_evals),
+            max_seconds=budget.max_seconds,
+            state=state,
+            t0=budget.t0,
+            should_stop=budget.should_stop,
+        )
+        # The branch's grow bar is absolute (0 by default): a branch is a short local
+        # search around one seed, and any strict improvement counts. The main path's
+        # relative bar (`grow_tol_rel`) needs a running-best reference that a per-branch
+        # budget does not carry, so the branch uses the absolute one.
+        gtol = grow_tol if grow_tol is not None else 0.0
+        if not np.isfinite(gtol):
+            gtol = 0.0
+        tree, c = _root_branch_search(
+            seed,
+            _counting_cost,
+            cfg=cfg,
+            budget=bb,
+            min_gap_tau=min_gap_tau,
+            min_gap_lam=min_gap_lam,
+            max_groups=max_groups,
+            beam_width=beam_width,
+            beam_positions=beam_positions,
+            beam_leaves=beam_leaves,
+            grow_tol=gtol,
+            explore=explore,
+            explore_rounds=explore_rounds,
+            alloc=alloc,
+            alloc_mirror=alloc_mirror,
+            alloc_lam_lo=alloc_lam_lo,
+            alloc_lam_hi=alloc_lam_hi,
+            alloc_dlam=alloc_dlam,
+            alloc_tau_lo=alloc_tau_lo,
+            alloc_tau_hi=alloc_tau_hi,
+            alloc_dtau=alloc_dtau,
+            report=(lambda tag, cost, groups: on_progress(tag, cost, groups, state["n_evals"]))
+            if on_progress
+            else None,
+        )
+        used = int(state["n_evals"]) - n0
+        raw = evaluate(binning_tree=tree)[1]
+        row = {
+            "index": idx,
+            "root_tau_seed": p,
+            "seed_rms": seed_rms,
+            "rms": float(raw["rms"]),
+            "cost": float(c),
+            "n_evals": used,
+            "n_leaves": _n_leaves(tree),
+            "root_tau_final": _root_tau_cut(tree),
+        }
+        branch_rows.append(row)
+        if on_branch is not None:
+            on_branch(row)
+        if checkpoint is not None:
+            checkpoint("root-branch", raw)
+        if c < best_c:
+            best_c, best_tree, best_raw = c, tree, raw
+
+    if best_tree is None:  # no branch ran (all positions skipped) -> fall back to a bare root cut
+        p = all_positions[0] if all_positions else 0.5 * (tlo + thi)
+        best_tree = root_tau_branch_seed(p, (tlo, thi), (llo, lhi)) or {
+            "window_tau": [tlo, thi],
+            "window_lam": [llo, lhi],
+            "root": {"leaf": True},
+        }
+        best_c = cost_tree(best_tree)
+        best_raw = evaluate(binning_tree=best_tree)[1]
+
+    rms_values = sorted(float(r["rms"]) for r in branch_rows)
+    seed_values = sorted(float(r["seed_rms"]) for r in branch_rows)
+    n_evals_total = int(state["n_evals"]) - n_evals_start
+
+    def _q(vals, q):
+        if not vals:
+            return None
+        return float(np.percentile(np.asarray(vals, dtype=float), q))
+
+    coverage = {
+        "mode": "root-complete",
+        "n_canonical_positions": len(all_positions),
+        "n_branches_planned": len(seeds),
+        "n_branches_tried": len(branch_rows),
+        "n_branches_skipped": int(sum(skipped.values())),
+        "skip_reasons": dict(skipped),
+        "branch_evals_budget": int(branch_evals),
+        "branch_evals_budget_total": branch_budget_total,
+        "n_evals_total": n_evals_total,
+        "n_evals_run_total": int(state["n_evals"]),
+        "n_partitions_evaluated": int(state["n_evals"]) - n_evals_start,
+        "n_distinct_partitions": len(seen_partitions),
+        "max_groups": int(max_groups),
+        "alloc": str(alloc),
+        "alloc_mirror": bool(alloc_mirror),
+        "beam_width": int(beam_width),
+        "beam_leaves": int(beam_leaves),
+        "beam_positions": [float(f) for f in beam_positions],
+        "best_rms": float(best_raw["rms"]),
+        "best_root_tau": _root_tau_cut(best_tree),
+        "best_seed_rms": (seed_values[0] if seed_values else None),
+        "rms_distribution": {
+            "min": rms_values[0] if rms_values else None,
+            "p25": _q(rms_values, 25),
+            "median": _q(rms_values, 50),
+            "p75": _q(rms_values, 75),
+            "max": rms_values[-1] if rms_values else None,
+        },
+        "seed_rms_distribution": {
+            "min": seed_values[0] if seed_values else None,
+            "median": _q(seed_values, 50),
+            "max": seed_values[-1] if seed_values else None,
+        },
+        "branches": branch_rows,
+    }
+    return best_tree, best_c, coverage
+
+
+def _root_tau_cut(tree) -> float | None:
+    """The root cut's position when the root is a tau cut, else None."""
+    node = tree["root"]
+    if _is_leaf(node) or node.get("axis") != "tau":
+        return None
+    return float(node["at"])
+
+
 # --- shared search scaffolding (both optimizers) --------------------------------------
 def _new_search_context(
     *,
@@ -1510,6 +2031,9 @@ def _new_search_context(
     window,
     min_opacity_delta,
     smooth_window,
+    n_splits,
+    split_mode,
+    rank_mode,
     max_evals,
     max_seconds,
     t0,
@@ -1543,6 +2067,9 @@ def _new_search_context(
         window=window,
         min_opacity_delta=min_opacity_delta,
         smooth_window=smooth_window,
+        n_splits=n_splits,
+        split_mode=split_mode,
+        rank_mode=rank_mode,
     )
     budget = _Budget(
         max_evals=max_evals,
@@ -1622,6 +2149,9 @@ def optimize_qrad(
     explore_rounds=2,  # how many such jumps allowed before the grow bar goes strict
     min_opacity_delta=None,  # min bottom-opacity max/min ratio to split a group (None -> score default)
     smooth_window=None,  # tail-break smoothing window (None -> score default 15)
+    n_splits=None,  # opacity segments per group (None -> score default 3; 1 = no opacity split)
+    split_mode=None,  # segment placement rule: fitted | equal_count | equal_log_width
+    rank_mode=None,  # within-group rank: weighted (kappa*dlambda*B) | raw_kappa
     initial_tau_bins=None,  # staged seeding: N equally-spaced tau cuts, tau-only polish, fine-grid lambda split
     initial_tau_scan=0,  # staged seeding: LHS-scan this many tau-cut sets first, seed from the winner (0 = off)
     freeze_top=True,  # staged seeding: freeze the top tau cut after tau polish (later phases never move/remove it)
@@ -1629,6 +2159,26 @@ def optimize_qrad(
     release_root_evals=80,  # evaluation allowance for that phase, on top of the search budget
     staged_lambda_n_keep=3,  # staged lambda step: fine-grid survivors polished + returned best-first
     seed=None,  # RNG seed for the tau-cut scan (None = fresh entropy; same seed = reproducible run)
+    root_complete=False,  # root-complete staging: seed from every canonical root tau cut
+    root_branch_evals=150,  # evaluation allowance per root-complete branch
+    root_max_branches=0,  # cap on the number of root-complete branches (0 = all)
+    root_beam_width=None,  # beam width inside a branch (None -> the run's beam_width)
+    root_beam_leaves=None,  # beam leaves inside a branch (None -> the run's beam_leaves)
+    root_beam_positions=None,  # beam split fractions inside a branch (None -> the run's)
+    root_positions=None,  # explicit canonical root positions (None -> derive from the atmosphere)
+    root_position_min=None,  # keep only canonical positions >= this
+    root_position_max=None,  # keep only canonical positions <= this
+    root_in_window_tau=None,  # in-window sub-bin tau coords (None -> derive from the atmosphere)
+    root_signature_key=None,  # tree -> exact partition key (None -> derive from the atmosphere)
+    root_alloc="grid",  # branch allocation step: grid (staged fine grid) | beam | both
+    root_alloc_mirror=False,  # also try the mirror (per-column) allocation in the branch grid
+    root_alloc_lam_lo=3.5,  # branch grid: lambda range of the allocation scan (log10 A)
+    root_alloc_lam_hi=4.0,
+    root_alloc_dlam=0.1,
+    root_alloc_tau_lo=0.4,  # branch grid: tau range of the allocation scan (-log10 tau)
+    root_alloc_tau_hi=2.2,
+    root_alloc_dtau=0.2,
+    root_on_branch=None,  # callback(row) fired after every root-complete branch (incremental logs)
     score_fn=None,
     on_progress=None,
     on_eval=None,
@@ -1653,6 +2203,15 @@ def optimize_qrad(
     `on_improve(tree, raw_dict, n_evals)` fires whenever a strictly better binning is found (a
     new global-best penalized cost); `tree` is a deep-copied snapshot of the leaf tiling — used
     by the CLI `--plot` to render every improved binning found during the search.
+    `n_splits` sets the number of opacity segments per group (None -> the scorer's default 3;
+    1 = no opacity split), `split_mode` the rule that places the segment boundaries and
+    `rank_mode` the quantity the within-group rank is built on; all three are forwarded to the
+    scorer only when set, so an injected `score_fn` keeps its 4-positional signature.
+    `root_complete` replaces the single staged seed by the **root-complete** phase: every
+    canonical root tau cut becomes a branch seed and a reduced, allocation-capable pipeline
+    runs inside each branch with the root never frozen (`root_branch_evals` per branch,
+    `root_max_branches` to cap the number of branches). The run's `coverage` report (the
+    scope of the enumeration) is returned in the result dict.
     """
     tau_edges = [float(e) for e in tau_edges]
     lambda_edges = [float(e) for e in lambda_edges]
@@ -1674,6 +2233,9 @@ def optimize_qrad(
         window=window,
         min_opacity_delta=min_opacity_delta,
         smooth_window=smooth_window,
+        n_splits=n_splits,
+        split_mode=split_mode,
+        rank_mode=rank_mode,
         max_evals=max_evals,
         max_seconds=max_seconds,
         t0=t0,
@@ -1748,7 +2310,13 @@ def optimize_qrad(
     _best_cost = float("inf")
     staged = initial_tau_bins is not None
     _did_scan = False
-    if staged:
+    coverage = None
+    if root_complete:
+        # Root-complete staging: the single staged seed is replaced by one branch per
+        # canonical root tau cut (see `root_complete_search`). The staged path below is
+        # skipped entirely, so the run's whole evaluation budget belongs to the branches.
+        rms0 = float("nan")
+    elif staged:
         # Staged seeding overrides every other seed shape: N equally-spaced tau cuts over the
         # outer tau window, tau-only position polish, then the deterministic fine-grid lambda
         # step -- then the normal grow/polish/topology path below. When the grid cannot run
@@ -1947,8 +2515,81 @@ def optimize_qrad(
                 checkpoint("root-release", evaluate(binning_tree=tree)[1])
         return tree, best
 
-    btree, _best_cost = _refine(btree)
+    if root_complete:
+        # Root-complete staging: one branch per canonical root tau cut. The canonical
+        # positions come from the atmosphere's own sub-bin geometry (the score is
+        # piecewise constant in the cut position), so the enumeration is exhaustive in
+        # the root position -- what it is *not* is a global optimum certificate.
+        inv = None
+        if root_positions is None or root_in_window_tau is None or root_signature_key is None:
+            inv = qrad_core.inv_for(model)
+        _tw = (float(tau_edges[0]), float(tau_edges[-1]))
+        _lw = (float(lambda_edges[0]), float(lambda_edges[-1]))
+        if root_positions is not None:
+            positions = [float(p) for p in root_positions]
+        else:
+            positions = canonical_tau_positions(inv, tau_window=_tw, lam_window=_lw, min_gap=min_gap_tau)
+        n_positions_found = len(positions)
+        if root_position_min is not None:
+            positions = [p for p in positions if p >= float(root_position_min)]
+        if root_position_max is not None:
+            positions = [p for p in positions if p <= float(root_position_max)]
+        _iw = root_in_window_tau
+        if _iw is None:
+            _iw = in_window_tau_coords(inv, tau_window=_tw, lam_window=_lw)
+        _sig_key = root_signature_key
+        if _sig_key is None:
+
+            def _sig_key(t):
+                return partition_key(partition_signature(t, inv["tau_at_lam1"], inv["wl_centers"]))
+
+        btree, _best_cost, coverage = root_complete_search(
+            positions,
+            tau_window=_tw,
+            lam_window=_lw,
+            cost_tree=cost_tree,
+            evaluate=evaluate,
+            cfg=cfg,
+            budget=budget,
+            state=state,
+            min_gap_tau=min_gap_tau,
+            min_gap_lam=min_gap_lam,
+            max_groups=max_groups,
+            branch_evals=int(root_branch_evals),
+            max_branches=int(root_max_branches),
+            beam_width=int(root_beam_width) if root_beam_width else int(beam_width),
+            beam_positions=tuple(root_beam_positions) if root_beam_positions else tuple(beam_positions),
+            beam_leaves=int(root_beam_leaves) if root_beam_leaves else int(beam_leaves),
+            grow_tol=grow_tol,
+            grow_tol_rel=grow_tol_rel,
+            explore=explore,
+            explore_rounds=explore_rounds,
+            alloc=str(root_alloc),
+            alloc_mirror=bool(root_alloc_mirror),
+            alloc_lam_lo=root_alloc_lam_lo,
+            alloc_lam_hi=root_alloc_lam_hi,
+            alloc_dlam=root_alloc_dlam,
+            alloc_tau_lo=root_alloc_tau_lo,
+            alloc_tau_hi=root_alloc_tau_hi,
+            alloc_dtau=root_alloc_dtau,
+            in_window_tau=_iw,
+            signature_key=_sig_key,
+            on_branch=root_on_branch,
+            on_progress=on_progress,
+            checkpoint=checkpoint,
+        )
+        coverage["n_canonical_positions_found"] = n_positions_found
+        coverage["position_filter"] = {
+            "min": root_position_min,
+            "max": root_position_max,
+            "explicit": None if root_positions is None else len(root_positions),
+        }
+        rms0 = float(coverage["best_seed_rms"] or float("nan"))
+    else:
+        btree, _best_cost = _refine(btree)
     final_r = evaluate(binning_tree=btree)[1]
+    if root_complete:
+        checkpoint("root-complete", final_r)
     return {
         "binning_tree": _round_tree(btree),
         "tree": True,
@@ -1957,10 +2598,13 @@ def optimize_qrad(
         "n_empty": int(final_r.get("n_empty", 0)),
         "n_leaves": _n_leaves(btree),
         "n_bands_total": int(final_r.get("n_groups", 0)),
+        "n_splits": int(final_r.get("n_splits", 3)),
         "n_evals": state["n_evals"],
         "elapsed": round(time.perf_counter() - t0, 2),
         "stop_reason": budget.stop_reason or "converged",
         "window": list(final_r.get("window", [])),
+        "root_complete": bool(root_complete),
+        "coverage": coverage,
         "history": history,
     }
 
@@ -2006,6 +2650,21 @@ def main(
         "--smooth-window",
         help="Tail-break smoothing window for the split segmentation (default 15; 7 = old behaviour).",
     ),
+    n_splits: int = typer.Option(
+        3,
+        "--n-splits",
+        help="Opacity segments per group (3 = low/mid/high, the default; 1 = no opacity split).",
+    ),
+    split_mode: str = typer.Option(
+        "fitted",
+        "--split-mode",
+        help="Segment placement rule: fitted (least-squares tail break) | equal_count | equal_log_width.",
+    ),
+    rank_mode: str = typer.Option(
+        "weighted",
+        "--rank-mode",
+        help="Within-group rank of the opacity segments: weighted (kappa*dlambda*B) | raw_kappa.",
+    ),
     max_groups: int = typer.Option(8, "--max-groups"),
     initial_tau_bins: int = typer.Option(
         3,
@@ -2038,6 +2697,64 @@ def main(
         "--release-root-evals",
         help="Evaluation allowance for the root-release phase, on top of the search budget.",
     ),
+    root_complete: bool = typer.Option(
+        False,
+        "--root-complete/--no-root-complete",
+        help="Root-complete staging: seed the search from every canonical root tau cut and run a "
+        "reduced, allocation-capable branch pipeline in each (the root is never frozen).",
+    ),
+    root_branch_evals: int = typer.Option(
+        150,
+        "--root-branch-evals",
+        help="Evaluation allowance per root-complete branch.",
+    ),
+    root_max_branches: int = typer.Option(
+        0,
+        "--root-max-branches",
+        help="Cap the number of root-complete branches (0 = all canonical root positions).",
+    ),
+    root_beam_width: int = typer.Option(
+        0,
+        "--root-beam-width",
+        help="Beam width inside a root-complete branch (0 = use --beam-width).",
+    ),
+    root_beam_leaves: int = typer.Option(
+        0,
+        "--root-beam-leaves",
+        help="Widest leaves considered per beam tree inside a branch (0 = use --beam-leaves).",
+    ),
+    root_beam_positions: list[float] = typer.Option(
+        [],
+        "--root-beam-positions",
+        help="Split-position fractions tried per (leaf, axis) inside a branch (empty = use --beam-positions).",
+    ),
+    root_position_min: float = typer.Option(
+        0.0,
+        "--root-position-min",
+        help="Keep only canonical root positions >= this (0 = no lower bound).",
+    ),
+    root_position_max: float = typer.Option(
+        0.0,
+        "--root-position-max",
+        help="Keep only canonical root positions <= this (0 = no upper bound).",
+    ),
+    root_alloc: str = typer.Option(
+        "grid",
+        "--root-alloc",
+        help="Branch allocation step: grid (the staged bottom-region fine grid, re-rooted) | "
+        "beam (the generic beam grow) | both.",
+    ),
+    root_alloc_mirror: bool = typer.Option(
+        False,
+        "--root-alloc-mirror/--no-root-alloc-mirror",
+        help="Also try the mirror (tau stack in the other lambda column) allocation in the branch grid.",
+    ),
+    root_alloc_lam_lo: float = typer.Option(3.5, "--root-alloc-lam-lo", help="Branch grid: lower lambda bound."),
+    root_alloc_lam_hi: float = typer.Option(4.0, "--root-alloc-lam-hi", help="Branch grid: upper lambda bound."),
+    root_alloc_dlam: float = typer.Option(0.1, "--root-alloc-dlam", help="Branch grid: lambda step."),
+    root_alloc_tau_lo: float = typer.Option(0.4, "--root-alloc-tau-lo", help="Branch grid: lower tau bound."),
+    root_alloc_tau_hi: float = typer.Option(2.2, "--root-alloc-tau-hi", help="Branch grid: upper tau bound."),
+    root_alloc_dtau: float = typer.Option(0.2, "--root-alloc-dtau", help="Branch grid: tau step."),
     max_evals: int = typer.Option(400, "--max-evals"),
     max_seconds: float = typer.Option(1800.0, "--max-seconds"),
     window_lo: float = typer.Option(-5.0, "--window-lo", help="Score rms over log10(tau_Ros) >= this."),
@@ -2201,6 +2918,9 @@ def main(
         beam_leaves=beam_leaves,
         min_opacity_delta=min_opacity_delta,
         smooth_window=smooth_window,
+        n_splits=n_splits,
+        split_mode=split_mode,
+        rank_mode=rank_mode,
         binning_tree=loaded_tree,
         initial_tau_bins=None if loaded_tree is not None else (initial_tau_bins if initial_tau_bins else None),
         initial_tau_scan=(
@@ -2210,6 +2930,22 @@ def main(
         freeze_top=freeze_top,
         release_root=release_root,
         release_root_evals=release_root_evals,
+        root_complete=root_complete,
+        root_branch_evals=root_branch_evals,
+        root_max_branches=root_max_branches,
+        root_beam_width=root_beam_width or None,
+        root_beam_leaves=root_beam_leaves or None,
+        root_beam_positions=tuple(root_beam_positions) if root_beam_positions else None,
+        root_position_min=root_position_min or None,
+        root_position_max=root_position_max or None,
+        root_alloc=root_alloc,
+        root_alloc_mirror=root_alloc_mirror,
+        root_alloc_lam_lo=root_alloc_lam_lo,
+        root_alloc_lam_hi=root_alloc_lam_hi,
+        root_alloc_dlam=root_alloc_dlam,
+        root_alloc_tau_lo=root_alloc_tau_lo,
+        root_alloc_tau_hi=root_alloc_tau_hi,
+        root_alloc_dtau=root_alloc_dtau,
         on_progress=_progress,
         on_eval=_on_eval_frame if plot_dir and plot_every else None,
         on_improve=_on_improve if plot_dir else None,
@@ -2220,6 +2956,26 @@ def main(
     print(f"  rms: {result['rms0']:.4e} -> {result['rms']:.4e}  ({imp:+.1f}%)")
     print(f"  general-2D tree: {result['n_leaves']} leaf bands, n_empty={result['n_empty']}")
     print(f"  {result['n_evals']} evals in {result['elapsed']}s")
+    cov = result.get("coverage")
+    if cov:
+        dist = cov["rms_distribution"]
+        print("  [coverage] root-complete scope report")
+        print(
+            f"    canonical root positions: {cov['n_canonical_positions']}  "
+            f"branches tried: {cov['n_branches_tried']}  skipped: {cov['n_branches_skipped']} {cov['skip_reasons']}"
+        )
+        print(
+            f"    eval budget: {cov['branch_evals_budget']}/branch, "
+            f"{cov['branch_evals_budget_total']} planned, {cov['n_evals_total']} used"
+        )
+        print(f"    partitions: {cov['n_distinct_partitions']} distinct of {cov['n_partitions_evaluated']} evaluated")
+        print(
+            f"    branch rms: min {dist['min']:.4e}  p25 {dist['p25']:.4e}  median {dist['median']:.4e}  "
+            f"p75 {dist['p75']:.4e}  max {dist['max']:.4e}"
+        )
+        print(f"    best root tau cut: {cov['best_root_tau']}")
+        if cov.get("best_seed_rms") is not None:
+            print(f"    best bare root-cut seed rms: {cov['best_seed_rms']:.4e} (the 'from' value above)")
     if plot_dir:
         print(f"  binning plots -> {plot_dir} ({_plot_n[0]} improved binnings)")
         # Always emit the final optimized tiling alongside the per-improvement frames.
@@ -2248,6 +3004,7 @@ def main(
             model_name,
             min_opacity_delta=min_opacity_delta,
             smooth_window=smooth_window,
+            n_splits=n_splits,
         )
         print(f"  before/after plot -> {save_plot}")
 
@@ -2260,6 +3017,8 @@ def main(
             binning_tree=result["binning_tree"],
             min_opacity_delta=min_opacity_delta,
             smooth_window=smooth_window,
+            n_splits=n_splits,
+            split_mode=split_mode,
         )
         print(f"  kappa table -> {written}")
 
@@ -2278,7 +3037,9 @@ def _tree_bands_str(tree) -> str:
     return "\n    ".join(f"tau[{tlo:.3f},{thi:.3f}] lam[{llo:.3f},{lhi:.3f}]" for tlo, thi, llo, lhi in rects)
 
 
-def _plot_before_after(before_tree, after_tree, path, model=None, min_opacity_delta=None, smooth_window=None):
+def _plot_before_after(
+    before_tree, after_tree, path, model=None, min_opacity_delta=None, smooth_window=None, n_splits=None
+):
     import matplotlib
 
     matplotlib.use("Agg")
@@ -2287,6 +3048,8 @@ def _plot_before_after(before_tree, after_tree, path, model=None, min_opacity_de
     _kw = {} if min_opacity_delta is None else {"min_opacity_delta": min_opacity_delta}
     if smooth_window is not None:
         _kw["smooth_window"] = smooth_window
+    if n_splits is not None:
+        _kw["n_splits"] = int(n_splits)
     a = qrad_core.score_binning(None, None, None, model, binning_tree=before_tree, **_kw)
     b = qrad_core.score_binning(None, None, None, model, binning_tree=after_tree, **_kw)
     ltau, rho = a["ltau"], a["rho"]

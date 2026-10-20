@@ -7,7 +7,8 @@ test runs `optimize_qrad` on a reduced budget (`initial_tau_scan=0`, `grow=False
 `max_evals` just above the ~540 raw grid evals + polish) and asserts the winner
 basin (rms <= 6.5e7, cleanly below the old-loser floor of >= 7.9e7).
 
-Slow (~10 min/seed at ~1.3 s/eval): kept in this separate file so the data-free
+Slow (~3 min/seed at ~0.35 s/eval; the ~10 min figure predates the profiler fixes):
+kept in this separate file so the data-free
 `test_qrad_optimize` suite stays fast. Gated on `qrad_core.check_data_files()` (which
 honors TAUSORT_DATA_DIR), so they run in a checkout with the gitignored ODF data and
 skip cleanly elsewhere.

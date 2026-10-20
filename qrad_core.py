@@ -10,7 +10,10 @@ The atmosphere is selectable: any validated 1D model under `models/` (see
 `scan_models` / `validate_model_file`). Per-model invariants and reference curves are
 cached (`inv_for` / `reference`, keyed by filename), so the first use of a model pays
 the ~10-30 s precompute and later `score_binning()` calls only re-run the cheap
-per-edge pipeline (assign -> sort -> split -> band-average -> RTE, ~3 s). `None`
+per-edge pipeline (assign -> sort -> split -> band-average -> RTE -> residual,
+~0.33 s per evaluation here). That cost is *not* a transfer-solve cost: 95% of it is
+the band averaging over the ODF sub-bins and 2% the transfer solve, and it grows
+with the number of concurrent searches (measured in `runs_atm5g/costmodel/`). `None`
 selects `DEFAULT_MODEL` (G2_1D.dat).
 
 This is the exact pipeline the webapp used to inline in `compute()`; it lives here so
@@ -467,6 +470,8 @@ def score_binning(
     window=None,
     min_opacity_delta=1.0,
     smooth_window=15,
+    split_mode="fitted",
+    rank_mode="weighted",
     split_lambda_spec=None,
     lambda_per_tau_spec=None,
     tau_per_lambda_spec=None,
@@ -541,6 +546,7 @@ def score_binning(
         wavelength_grid_subbins_centers=inv["wl_centers"],
         write_debug_json=False,
         verbose=False,
+        rank_mode=rank_mode,
     )
     split_band_index = ts.build_split_band_index(
         sorted_per_bin,
@@ -549,6 +555,7 @@ def score_binning(
         n_splits=n_splits,
         smooth_window=smooth_window,
         min_opacity_delta=min_opacity_delta,
+        split_mode=split_mode,
     )
     n_bands = n_groups * n_splits
     _pre = dict(inv.get("band_pre") or {})
@@ -598,6 +605,9 @@ def score_binning(
         "q_golden": ref.get("q_golden"),
         "n_groups": int(n_groups),
         "n_bands": int(n_bands),
+        "n_splits": int(n_splits),
+        "split_mode": str(split_mode),
+        "rank_mode": str(rank_mode),
         "n_empty": int((members == 0).sum()),
         "assigned": int((band_index >= 0).sum()),
         "total_subbins": int(len(band_index)),
@@ -666,6 +676,8 @@ def save_kappa_dat(
     path=None,
     min_opacity_delta=1.0,
     smooth_window=15,
+    split_mode="fitted",
+    rank_mode="weighted",
     split_lambda_spec=None,
     lambda_per_tau_spec=None,
     tau_per_lambda_spec=None,
@@ -746,6 +758,7 @@ def save_kappa_dat(
         wavelength_grid_subbins_centers=inv["wl_centers"],
         write_debug_json=False,
         verbose=False,
+        rank_mode=rank_mode,
     )
     split_band_index = ts.build_split_band_index(
         sorted_per_bin,
@@ -754,6 +767,7 @@ def save_kappa_dat(
         n_splits=n_splits,
         smooth_window=smooth_window,
         min_opacity_delta=min_opacity_delta,
+        split_mode=split_mode,
     )
     n_bands = n_groups * n_splits
     _pre = dict(inv.get("band_pre") or {})
@@ -802,6 +816,8 @@ def save_npy(
     path=None,
     min_opacity_delta=1.0,
     smooth_window=15,
+    split_mode="fitted",
+    rank_mode="weighted",
     split_lambda_spec=None,
     lambda_per_tau_spec=None,
     tau_per_lambda_spec=None,
@@ -855,6 +871,7 @@ def save_npy(
         wavelength_grid_subbins_centers=inv["wl_centers"],
         write_debug_json=False,
         verbose=False,
+        rank_mode=rank_mode,
     )
     split_band_index = ts.build_split_band_index(
         sorted_per_bin,
@@ -863,6 +880,7 @@ def save_npy(
         n_splits=n_splits,
         smooth_window=smooth_window,
         min_opacity_delta=min_opacity_delta,
+        split_mode=split_mode,
     )
     n_bands = n_groups * n_splits
     _pre = dict(inv.get("band_pre") or {})
