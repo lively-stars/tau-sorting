@@ -1,0 +1,250 @@
+{
+ "atms": [
+  "G2_1D",
+  "K4_p05",
+  "mean_atmosphere_group_01",
+  "mean_atmosphere_group_02",
+  "mean_atmosphere_group_03",
+  "mean_atmosphere_group_04",
+  "mean_atmosphere_group_05",
+  "mean_atmosphere_group_06",
+  "mean_atmosphere_group_07",
+  "mean_atmosphere_group_08",
+  "mean_atmosphere_group_09",
+  "mean_atmosphere_group_10"
+ ],
+ "labels": [
+  "G2",
+  "K4",
+  "g01",
+  "g02",
+  "g03",
+  "g04",
+  "g05",
+  "g06",
+  "g07",
+  "g08",
+  "g09",
+  "g10"
+ ],
+ "winners": {
+  "G2_1D": {
+   "tree": "trees/best_436.json",
+   "rms": 43151610.3778026
+  },
+  "K4_p05": {
+   "tree": "trees/atm5g/K4_p05_s0.json",
+   "rms": 31124734.64560731
+  },
+  "mean_atmosphere_group_01": {
+   "tree": "trees/atm5g/mean_atmosphere_group_01_s0.json",
+   "rms": 52196317.925801516
+  },
+  "mean_atmosphere_group_02": {
+   "tree": "trees/atm5g/mean_atmosphere_group_02_s0.json",
+   "rms": 47093709.943491206
+  },
+  "mean_atmosphere_group_03": {
+   "tree": "trees/atm5g/mean_atmosphere_group_03_s0.json",
+   "rms": 41498566.73391813
+  },
+  "mean_atmosphere_group_04": {
+   "tree": "trees/atm5g/mean_atmosphere_group_04_s0.json",
+   "rms": 47133127.02486475
+  },
+  "mean_atmosphere_group_05": {
+   "tree": "trees/atm5g/mean_atmosphere_group_05_s0.json",
+   "rms": 48993709.01619051
+  },
+  "mean_atmosphere_group_06": {
+   "tree": "trees/atm5g/mean_atmosphere_group_06_s1.json",
+   "rms": 36219744.34383624
+  },
+  "mean_atmosphere_group_07": {
+   "tree": "trees/atm5g/mean_atmosphere_group_07_s1.json",
+   "rms": 93354930.59262402
+  },
+  "mean_atmosphere_group_08": {
+   "tree": "trees/atm5g/mean_atmosphere_group_08_s0.json",
+   "rms": 164670933.38087696
+  },
+  "mean_atmosphere_group_09": {
+   "tree": "trees/atm5g/mean_atmosphere_group_09_s0.json",
+   "rms": 503622169.69706005
+  },
+  "mean_atmosphere_group_10": {
+   "tree": "trees/atm5g/mean_atmosphere_group_10_s1.json",
+   "rms": 212021369.36494383
+  }
+ },
+ "matrix_rms": {
+  "G2_1D": {
+   "G2_1D": 43151610.3778026,
+   "K4_p05": 134835851.9415451,
+   "mean_atmosphere_group_01": 87248333.09352267,
+   "mean_atmosphere_group_02": 81312541.12675387,
+   "mean_atmosphere_group_03": 70205924.99283978,
+   "mean_atmosphere_group_04": 72042304.11817862,
+   "mean_atmosphere_group_05": 70952999.43645015,
+   "mean_atmosphere_group_06": 81568275.00741635,
+   "mean_atmosphere_group_07": 102238084.29135424,
+   "mean_atmosphere_group_08": 162552878.01847532,
+   "mean_atmosphere_group_09": 634579683.0636806,
+   "mean_atmosphere_group_10": 239110155.39532685
+  },
+  "K4_p05": {
+   "G2_1D": 158568343.76491877,
+   "K4_p05": 31124734.64560731,
+   "mean_atmosphere_group_01": 70025968.27029872,
+   "mean_atmosphere_group_02": 75078763.74059853,
+   "mean_atmosphere_group_03": 72740510.4768742,
+   "mean_atmosphere_group_04": 91017227.31026739,
+   "mean_atmosphere_group_05": 114131007.75820912,
+   "mean_atmosphere_group_06": 160888521.53277892,
+   "mean_atmosphere_group_07": 218994629.74739227,
+   "mean_atmosphere_group_08": 280303115.24067813,
+   "mean_atmosphere_group_09": 577813091.1512508,
+   "mean_atmosphere_group_10": 307086770.8169188
+  },
+  "mean_atmosphere_group_01": {
+   "G2_1D": 191992262.1960023,
+   "K4_p05": 146006437.68232033,
+   "mean_atmosphere_group_01": 52196317.925801516,
+   "mean_atmosphere_group_02": 45858073.02684816,
+   "mean_atmosphere_group_03": 41901231.82806241,
+   "mean_atmosphere_group_04": 87933208.1776346,
+   "mean_atmosphere_group_05": 111143751.12722899,
+   "mean_atmosphere_group_06": 197412288.4444541,
+   "mean_atmosphere_group_07": 314585970.7088164,
+   "mean_atmosphere_group_08": 403756387.935106,
+   "mean_atmosphere_group_09": 654029230.6544166,
+   "mean_atmosphere_group_10": 487431249.87135243
+  },
+  "mean_atmosphere_group_02": {
+   "G2_1D": 202490986.8034964,
+   "K4_p05": 151565452.29192814,
+   "mean_atmosphere_group_01": 85094028.51525937,
+   "mean_atmosphere_group_02": 47093709.943491206,
+   "mean_atmosphere_group_03": 59323659.08706311,
+   "mean_atmosphere_group_04": 123545958.33392635,
+   "mean_atmosphere_group_05": 123852052.96663196,
+   "mean_atmosphere_group_06": 197866826.2977793,
+   "mean_atmosphere_group_07": 304729272.9731721,
+   "mean_atmosphere_group_08": 400539843.9583537,
+   "mean_atmosphere_group_09": 647598977.9146068,
+   "mean_atmosphere_group_10": 475113424.49977565
+  },
+  "mean_atmosphere_group_03": {
+   "G2_1D": 201981538.63711825,
+   "K4_p05": 162388009.64560568,
+   "mean_atmosphere_group_01": 68329456.88308565,
+   "mean_atmosphere_group_02": 76178735.95673513,
+   "mean_atmosphere_group_03": 41498566.73391813,
+   "mean_atmosphere_group_04": 63996346.718038104,
+   "mean_atmosphere_group_05": 130722145.3813187,
+   "mean_atmosphere_group_06": 209843862.8163555,
+   "mean_atmosphere_group_07": 322749717.34589505,
+   "mean_atmosphere_group_08": 404737918.7812041,
+   "mean_atmosphere_group_09": 621927535.0631028,
+   "mean_atmosphere_group_10": 461041835.0515138
+  },
+  "mean_atmosphere_group_04": {
+   "G2_1D": 53272580.62413684,
+   "K4_p05": 149817007.93709078,
+   "mean_atmosphere_group_01": 79369285.59765095,
+   "mean_atmosphere_group_02": 79508550.45991033,
+   "mean_atmosphere_group_03": 56802880.62322052,
+   "mean_atmosphere_group_04": 47133127.02486475,
+   "mean_atmosphere_group_05": 56747103.5438983,
+   "mean_atmosphere_group_06": 77671946.459158,
+   "mean_atmosphere_group_07": 115561601.98109128,
+   "mean_atmosphere_group_08": 170806355.03111976,
+   "mean_atmosphere_group_09": 645388539.0278844,
+   "mean_atmosphere_group_10": 263109576.54811862
+  },
+  "mean_atmosphere_group_05": {
+   "G2_1D": 90340209.26884423,
+   "K4_p05": 102057373.3734355,
+   "mean_atmosphere_group_01": 51500127.28583832,
+   "mean_atmosphere_group_02": 54220983.38013894,
+   "mean_atmosphere_group_03": 53411618.76031583,
+   "mean_atmosphere_group_04": 52772259.58456684,
+   "mean_atmosphere_group_05": 48993709.01619051,
+   "mean_atmosphere_group_06": 69010377.48134239,
+   "mean_atmosphere_group_07": 124595338.35240273,
+   "mean_atmosphere_group_08": 156590725.4478103,
+   "mean_atmosphere_group_09": 565769766.4082496,
+   "mean_atmosphere_group_10": 188353151.97789592
+  },
+  "mean_atmosphere_group_06": {
+   "G2_1D": 54162148.44188412,
+   "K4_p05": 143894268.54272503,
+   "mean_atmosphere_group_01": 74517979.53020601,
+   "mean_atmosphere_group_02": 60337269.90710662,
+   "mean_atmosphere_group_03": 63673961.098434456,
+   "mean_atmosphere_group_04": 49081038.578022026,
+   "mean_atmosphere_group_05": 29478687.22103654,
+   "mean_atmosphere_group_06": 36219744.34383624,
+   "mean_atmosphere_group_07": 126632210.03233387,
+   "mean_atmosphere_group_08": 179544548.78927353,
+   "mean_atmosphere_group_09": 648265838.1975943,
+   "mean_atmosphere_group_10": 256070207.68905893
+  },
+  "mean_atmosphere_group_07": {
+   "G2_1D": 78652291.5858474,
+   "K4_p05": 112638976.11366816,
+   "mean_atmosphere_group_01": 110342801.23860033,
+   "mean_atmosphere_group_02": 87159021.53549749,
+   "mean_atmosphere_group_03": 68403346.21645834,
+   "mean_atmosphere_group_04": 75745796.76039614,
+   "mean_atmosphere_group_05": 72617873.82901749,
+   "mean_atmosphere_group_06": 80448572.21380861,
+   "mean_atmosphere_group_07": 93354930.59262402,
+   "mean_atmosphere_group_08": 163553359.00087103,
+   "mean_atmosphere_group_09": 631749057.2117162,
+   "mean_atmosphere_group_10": 227309028.05150726
+  },
+  "mean_atmosphere_group_08": {
+   "G2_1D": 110207660.3497599,
+   "K4_p05": 188856704.94260073,
+   "mean_atmosphere_group_01": 120060383.41002001,
+   "mean_atmosphere_group_02": 83296233.33744724,
+   "mean_atmosphere_group_03": 77763672.81316409,
+   "mean_atmosphere_group_04": 63711724.93115865,
+   "mean_atmosphere_group_05": 61616955.25525664,
+   "mean_atmosphere_group_06": 88462055.0372504,
+   "mean_atmosphere_group_07": 131021225.6854652,
+   "mean_atmosphere_group_08": 164670933.38087696,
+   "mean_atmosphere_group_09": 664354531.4941335,
+   "mean_atmosphere_group_10": 289667143.8447604
+  },
+  "mean_atmosphere_group_09": {
+   "G2_1D": 188327356.585266,
+   "K4_p05": 135533292.46736333,
+   "mean_atmosphere_group_01": 137225019.18980044,
+   "mean_atmosphere_group_02": 148479490.57544026,
+   "mean_atmosphere_group_03": 144538685.78411105,
+   "mean_atmosphere_group_04": 159475526.06569424,
+   "mean_atmosphere_group_05": 214340202.74615076,
+   "mean_atmosphere_group_06": 275983625.73663175,
+   "mean_atmosphere_group_07": 269379967.56258506,
+   "mean_atmosphere_group_08": 346028071.1276737,
+   "mean_atmosphere_group_09": 503622169.69706005,
+   "mean_atmosphere_group_10": 260469001.7706142
+  },
+  "mean_atmosphere_group_10": {
+   "G2_1D": 97581228.15811114,
+   "K4_p05": 109429016.97446613,
+   "mean_atmosphere_group_01": 57686556.35359445,
+   "mean_atmosphere_group_02": 53427914.086621076,
+   "mean_atmosphere_group_03": 62080848.64217258,
+   "mean_atmosphere_group_04": 66276711.34984331,
+   "mean_atmosphere_group_05": 76400906.9453432,
+   "mean_atmosphere_group_06": 93049534.71496172,
+   "mean_atmosphere_group_07": 143164923.87020412,
+   "mean_atmosphere_group_08": 186931340.8886159,
+   "mean_atmosphere_group_09": 597777873.0417937,
+   "mean_atmosphere_group_10": 212021369.36494383
+  }
+ }
+}

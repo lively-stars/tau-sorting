@@ -1,0 +1,62 @@
+{
+  "window_tau": [
+    -0.63,
+    7.0
+  ],
+  "window_lam": [
+    3.0,
+    5.0
+  ],
+  "root": {
+    "axis": "tau",
+    "at": 1.52,
+    "lo": {
+      "axis": "lam",
+      "at": 4.25,
+      "lo": {
+        "axis": "lam",
+        "at": 3.3505,
+        "lo": {
+          "leaf": true
+        },
+        "hi": {
+          "leaf": true
+        }
+      },
+      "hi": {
+        "axis": "tau",
+        "at": 0.3775,
+        "lo": {
+          "leaf": true
+        },
+        "hi": {
+          "leaf": true
+        }
+      }
+    },
+    "hi": {
+      "axis": "tau",
+      "at": 4.27,
+      "lo": {
+        "axis": "tau",
+        "at": 2.7125,
+        "lo": {
+          "axis": "tau",
+          "at": 2.1324,
+          "lo": {
+            "leaf": true
+          },
+          "hi": {
+            "leaf": true
+          }
+        },
+        "hi": {
+          "leaf": true
+        }
+      },
+      "hi": {
+        "leaf": true
+      }
+    }
+  }
+}

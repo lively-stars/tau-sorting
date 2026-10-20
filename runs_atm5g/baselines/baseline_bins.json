@@ -1,0 +1,2698 @@
+{
+ "setup": {
+  "objective": "rms of (Q_rad^bin - Q_rad^full)/rho over log10(tau_Ross) in [-5, 3]",
+  "window": [
+   -5.0,
+   3.0
+  ],
+  "smooth_window": 15,
+  "n_splits": 3,
+  "min_opacity_delta": 1.0,
+  "tau_window_search_coords": [
+   -0.63,
+   7.0
+  ],
+  "lambda_window_search_coords": [
+   3.0,
+   5.0
+  ],
+  "models": [
+   "G2_1D.dat",
+   "K4_p05.dat"
+  ],
+  "scorer": "qrad_core.score_binning (tree mode) / qrad_core._qrad_from_table (archived .dat)"
+ },
+ "published": [
+  {
+   "key": "classic8_tau@paper",
+   "label": "classic 8-group tau (no lambda cut)",
+   "source": "repo default --tau-bin-edges (Ludwig 1992 / Vogler et al. 2004 ladder)",
+   "note": "8 groups x 3 opacity segments = 24 bands",
+   "lambda_window": [
+    3.0,
+    5.0
+   ],
+   "lambda_window_tag": "paper",
+   "tree": {
+    "window_tau": [
+     -0.63,
+     7.0
+    ],
+    "window_lam": [
+     3.0,
+     5.0
+    ],
+    "root": {
+     "axis": "tau",
+     "at": -0.4,
+     "lo": {
+      "leaf": true
+     },
+     "hi": {
+      "axis": "tau",
+      "at": -0.2375,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "axis": "tau",
+       "at": -0.075,
+       "lo": {
+        "leaf": true
+       },
+       "hi": {
+        "axis": "tau",
+        "at": 0.15,
+        "lo": {
+         "leaf": true
+        },
+        "hi": {
+         "axis": "tau",
+         "at": 0.7,
+         "lo": {
+          "leaf": true
+         },
+         "hi": {
+          "axis": "tau",
+          "at": 1.5,
+          "lo": {
+           "leaf": true
+          },
+          "hi": {
+           "axis": "tau",
+           "at": 3.8,
+           "lo": {
+            "leaf": true
+           },
+           "hi": {
+            "leaf": true
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "scores": {
+    "G2_1D.dat": {
+     "rms": 259030975.63260233,
+     "max_abs": 1089703188.7845988,
+     "int_q_pct": 0.5866623388391303,
+     "n_groups": 8,
+     "n_bands": 24,
+     "n_empty": 0,
+     "assigned": 2671,
+     "total_subbins": 3936
+    },
+    "K4_p05.dat": {
+     "rms": 119624993.53041123,
+     "max_abs": 434258291.6462185,
+     "int_q_pct": -1.7265660760385066,
+     "n_groups": 8,
+     "n_bands": 24,
+     "n_empty": 0,
+     "assigned": 2647,
+     "total_subbins": 3936
+    }
+   }
+  },
+  {
+   "key": "classic8_tau@full_spectrum",
+   "label": "classic 8-group tau (no lambda cut)",
+   "source": "repo default --tau-bin-edges (Ludwig 1992 / Vogler et al. 2004 ladder)",
+   "note": "8 groups x 3 opacity segments = 24 bands",
+   "lambda_window": [
+    1.9531147652596852,
+    5.0
+   ],
+   "lambda_window_tag": "full_spectrum",
+   "tree": {
+    "window_tau": [
+     -0.63,
+     7.0
+    ],
+    "window_lam": [
+     1.9531147652596852,
+     5.0
+    ],
+    "root": {
+     "axis": "tau",
+     "at": -0.4,
+     "lo": {
+      "leaf": true
+     },
+     "hi": {
+      "axis": "tau",
+      "at": -0.2375,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "axis": "tau",
+       "at": -0.075,
+       "lo": {
+        "leaf": true
+       },
+       "hi": {
+        "axis": "tau",
+        "at": 0.15,
+        "lo": {
+         "leaf": true
+        },
+        "hi": {
+         "axis": "tau",
+         "at": 0.7,
+         "lo": {
+          "leaf": true
+         },
+         "hi": {
+          "axis": "tau",
+          "at": 1.5,
+          "lo": {
+           "leaf": true
+          },
+          "hi": {
+           "axis": "tau",
+           "at": 3.8,
+           "lo": {
+            "leaf": true
+           },
+           "hi": {
+            "leaf": true
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "scores": {
+    "G2_1D.dat": {
+     "rms": 265751613.98593718,
+     "max_abs": 1089746059.6491556,
+     "int_q_pct": 0.5776750097795709,
+     "n_groups": 8,
+     "n_bands": 24,
+     "n_empty": 0,
+     "assigned": 3936,
+     "total_subbins": 3936
+    },
+    "K4_p05.dat": {
+     "rms": 118974708.01805308,
+     "max_abs": 423249097.08994377,
+     "int_q_pct": -1.7270700713166383,
+     "n_groups": 8,
+     "n_bands": 24,
+     "n_empty": 0,
+     "assigned": 3912,
+     "total_subbins": 3936
+    }
+   }
+  },
+  {
+   "key": "classic8_tau_lamsplit@paper",
+   "label": "classic 8-group tau + lambda cut at 3.8 (00111100)",
+   "source": "repo kappa_36band_lm2_sl00111100_sp3_tau_..._lam_3_3.8_5.dat configuration",
+   "note": "12 groups x 3 opacity segments = 36 bands",
+   "lambda_window": [
+    3.0,
+    5.0
+   ],
+   "lambda_window_tag": "paper",
+   "tree": {
+    "window_tau": [
+     -0.63,
+     7.0
+    ],
+    "window_lam": [
+     3.0,
+     5.0
+    ],
+    "root": {
+     "axis": "tau",
+     "at": -0.4,
+     "lo": {
+      "leaf": true
+     },
+     "hi": {
+      "axis": "tau",
+      "at": -0.2375,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "axis": "tau",
+       "at": -0.075,
+       "lo": {
+        "axis": "lam",
+        "at": 3.8,
+        "lo": {
+         "leaf": true
+        },
+        "hi": {
+         "leaf": true
+        }
+       },
+       "hi": {
+        "axis": "tau",
+        "at": 0.15,
+        "lo": {
+         "axis": "lam",
+         "at": 3.8,
+         "lo": {
+          "leaf": true
+         },
+         "hi": {
+          "leaf": true
+         }
+        },
+        "hi": {
+         "axis": "tau",
+         "at": 0.7,
+         "lo": {
+          "axis": "lam",
+          "at": 3.8,
+          "lo": {
+           "leaf": true
+          },
+          "hi": {
+           "leaf": true
+          }
+         },
+         "hi": {
+          "axis": "tau",
+          "at": 1.5,
+          "lo": {
+           "axis": "lam",
+           "at": 3.8,
+           "lo": {
+            "leaf": true
+           },
+           "hi": {
+            "leaf": true
+           }
+          },
+          "hi": {
+           "axis": "tau",
+           "at": 3.8,
+           "lo": {
+            "leaf": true
+           },
+           "hi": {
+            "leaf": true
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "scores": {
+    "G2_1D.dat": {
+     "rms": 156673696.2776176,
+     "max_abs": 710911207.6038858,
+     "int_q_pct": 0.4816264090715101,
+     "n_groups": 12,
+     "n_bands": 36,
+     "n_empty": 0,
+     "assigned": 2671,
+     "total_subbins": 3936
+    },
+    "K4_p05.dat": {
+     "rms": 80017835.1528341,
+     "max_abs": 316446399.41524166,
+     "int_q_pct": -2.119296572384657,
+     "n_groups": 12,
+     "n_bands": 36,
+     "n_empty": 0,
+     "assigned": 2647,
+     "total_subbins": 3936
+    }
+   }
+  },
+  {
+   "key": "classic8_tau_lamsplit@full_spectrum",
+   "label": "classic 8-group tau + lambda cut at 3.8 (00111100)",
+   "source": "repo kappa_36band_lm2_sl00111100_sp3_tau_..._lam_3_3.8_5.dat configuration",
+   "note": "12 groups x 3 opacity segments = 36 bands",
+   "lambda_window": [
+    1.9531147652596852,
+    5.0
+   ],
+   "lambda_window_tag": "full_spectrum",
+   "tree": {
+    "window_tau": [
+     -0.63,
+     7.0
+    ],
+    "window_lam": [
+     1.9531147652596852,
+     5.0
+    ],
+    "root": {
+     "axis": "tau",
+     "at": -0.4,
+     "lo": {
+      "leaf": true
+     },
+     "hi": {
+      "axis": "tau",
+      "at": -0.2375,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "axis": "tau",
+       "at": -0.075,
+       "lo": {
+        "axis": "lam",
+        "at": 3.8,
+        "lo": {
+         "leaf": true
+        },
+        "hi": {
+         "leaf": true
+        }
+       },
+       "hi": {
+        "axis": "tau",
+        "at": 0.15,
+        "lo": {
+         "axis": "lam",
+         "at": 3.8,
+         "lo": {
+          "leaf": true
+         },
+         "hi": {
+          "leaf": true
+         }
+        },
+        "hi": {
+         "axis": "tau",
+         "at": 0.7,
+         "lo": {
+          "axis": "lam",
+          "at": 3.8,
+          "lo": {
+           "leaf": true
+          },
+          "hi": {
+           "leaf": true
+          }
+         },
+         "hi": {
+          "axis": "tau",
+          "at": 1.5,
+          "lo": {
+           "axis": "lam",
+           "at": 3.8,
+           "lo": {
+            "leaf": true
+           },
+           "hi": {
+            "leaf": true
+           }
+          },
+          "hi": {
+           "axis": "tau",
+           "at": 3.8,
+           "lo": {
+            "leaf": true
+           },
+           "hi": {
+            "leaf": true
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "scores": {
+    "G2_1D.dat": {
+     "rms": 178175926.28084728,
+     "max_abs": 710954078.4684427,
+     "int_q_pct": 0.4726390800119642,
+     "n_groups": 12,
+     "n_bands": 36,
+     "n_empty": 0,
+     "assigned": 3936,
+     "total_subbins": 3936
+    },
+    "K4_p05.dat": {
+     "rms": 79988237.8459273,
+     "max_abs": 302201411.63755417,
+     "int_q_pct": -2.1198005676627623,
+     "n_groups": 12,
+     "n_bands": 36,
+     "n_empty": 0,
+     "assigned": 3912,
+     "total_subbins": 3936
+    }
+   }
+  },
+  {
+   "key": "c_2bin_m1p5@paper",
+   "label": "global_tau.h 2-bin (level -1.5)",
+   "source": "diff_binning/global_tau.h_2bins (active Nbands=2)",
+   "note": "2 groups x 3 = 6 bands",
+   "lambda_window": [
+    3.0,
+    5.0
+   ],
+   "lambda_window_tag": "paper",
+   "tree": {
+    "window_tau": [
+     -0.63,
+     7.0
+    ],
+    "window_lam": [
+     3.0,
+     5.0
+    ],
+    "root": {
+     "axis": "tau",
+     "at": 1.5,
+     "lo": {
+      "leaf": true
+     },
+     "hi": {
+      "leaf": true
+     }
+    }
+   },
+   "scores": {
+    "G2_1D.dat": {
+     "rms": 355809123.2939921,
+     "max_abs": 802123551.5697266,
+     "int_q_pct": 1.4723509337114131,
+     "n_groups": 2,
+     "n_bands": 6,
+     "n_empty": 0,
+     "assigned": 2671,
+     "total_subbins": 3936
+    },
+    "K4_p05.dat": {
+     "rms": 238476687.44101265,
+     "max_abs": 793276112.2486553,
+     "int_q_pct": 3.5294256772733776,
+     "n_groups": 2,
+     "n_bands": 6,
+     "n_empty": 0,
+     "assigned": 2647,
+     "total_subbins": 3936
+    }
+   }
+  },
+  {
+   "key": "c_2bin_m1p5@full_spectrum",
+   "label": "global_tau.h 2-bin (level -1.5)",
+   "source": "diff_binning/global_tau.h_2bins (active Nbands=2)",
+   "note": "2 groups x 3 = 6 bands",
+   "lambda_window": [
+    1.9531147652596852,
+    5.0
+   ],
+   "lambda_window_tag": "full_spectrum",
+   "tree": {
+    "window_tau": [
+     -0.63,
+     7.0
+    ],
+    "window_lam": [
+     1.9531147652596852,
+     5.0
+    ],
+    "root": {
+     "axis": "tau",
+     "at": 1.5,
+     "lo": {
+      "leaf": true
+     },
+     "hi": {
+      "leaf": true
+     }
+    }
+   },
+   "scores": {
+    "G2_1D.dat": {
+     "rms": 617875353.2156594,
+     "max_abs": 2323522711.3837714,
+     "int_q_pct": 1.2554029609989072,
+     "n_groups": 2,
+     "n_bands": 6,
+     "n_empty": 0,
+     "assigned": 3936,
+     "total_subbins": 3936
+    },
+    "K4_p05.dat": {
+     "rms": 246055848.8289007,
+     "max_abs": 783770370.3033229,
+     "int_q_pct": 3.4600332011018247,
+     "n_groups": 2,
+     "n_bands": 6,
+     "n_empty": 0,
+     "assigned": 3912,
+     "total_subbins": 3936
+    }
+   }
+  },
+  {
+   "key": "c_2bin_m4p5@paper",
+   "label": "global_tau.h 2-bin (level -4.5, the file's active config)",
+   "source": "global_tau.h (active Nbands=2)",
+   "note": "2 groups x 3 = 6 bands",
+   "lambda_window": [
+    3.0,
+    5.0
+   ],
+   "lambda_window_tag": "paper",
+   "tree": {
+    "window_tau": [
+     -0.63,
+     7.0
+    ],
+    "window_lam": [
+     3.0,
+     5.0
+    ],
+    "root": {
+     "axis": "tau",
+     "at": 4.5,
+     "lo": {
+      "leaf": true
+     },
+     "hi": {
+      "leaf": true
+     }
+    }
+   },
+   "scores": {
+    "G2_1D.dat": {
+     "rms": 947845676.4090979,
+     "max_abs": 2380699307.149212,
+     "int_q_pct": -11.635291275060014,
+     "n_groups": 2,
+     "n_bands": 6,
+     "n_empty": 0,
+     "assigned": 2671,
+     "total_subbins": 3936
+    },
+    "K4_p05.dat": {
+     "rms": 604470993.5560935,
+     "max_abs": 1328407758.2558072,
+     "int_q_pct": -10.88681441622098,
+     "n_groups": 2,
+     "n_bands": 6,
+     "n_empty": 0,
+     "assigned": 2647,
+     "total_subbins": 3936
+    }
+   }
+  },
+  {
+   "key": "c_2bin_m4p5@full_spectrum",
+   "label": "global_tau.h 2-bin (level -4.5, the file's active config)",
+   "source": "global_tau.h (active Nbands=2)",
+   "note": "2 groups x 3 = 6 bands",
+   "lambda_window": [
+    1.9531147652596852,
+    5.0
+   ],
+   "lambda_window_tag": "full_spectrum",
+   "tree": {
+    "window_tau": [
+     -0.63,
+     7.0
+    ],
+    "window_lam": [
+     1.9531147652596852,
+     5.0
+    ],
+    "root": {
+     "axis": "tau",
+     "at": 4.5,
+     "lo": {
+      "leaf": true
+     },
+     "hi": {
+      "leaf": true
+     }
+    }
+   },
+   "scores": {
+    "G2_1D.dat": {
+     "rms": 949841418.2717031,
+     "max_abs": 2380699202.898233,
+     "int_q_pct": -11.637512961356466,
+     "n_groups": 2,
+     "n_bands": 6,
+     "n_empty": 0,
+     "assigned": 3936,
+     "total_subbins": 3936
+    },
+    "K4_p05.dat": {
+     "rms": 604361328.801028,
+     "max_abs": 1328407606.6548755,
+     "int_q_pct": -10.887238496790111,
+     "n_groups": 2,
+     "n_bands": 6,
+     "n_empty": 0,
+     "assigned": 3912,
+     "total_subbins": 3936
+    }
+   }
+  },
+  {
+   "key": "c_4bin@paper",
+   "label": "global_tau.h 4-bin (-0.5, -1.5, -3.0)",
+   "source": "global_tau.h (commented example) / diff_binning/global_tau.h_4bins (active)",
+   "note": "4 groups x 3 = 12 bands",
+   "lambda_window": [
+    3.0,
+    5.0
+   ],
+   "lambda_window_tag": "paper",
+   "tree": {
+    "window_tau": [
+     -0.63,
+     7.0
+    ],
+    "window_lam": [
+     3.0,
+     5.0
+    ],
+    "root": {
+     "axis": "tau",
+     "at": 0.5,
+     "lo": {
+      "leaf": true
+     },
+     "hi": {
+      "axis": "tau",
+      "at": 1.5,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "axis": "tau",
+       "at": 3.0,
+       "lo": {
+        "leaf": true
+       },
+       "hi": {
+        "leaf": true
+       }
+      }
+     }
+    }
+   },
+   "scores": {
+    "G2_1D.dat": {
+     "rms": 292117808.53330714,
+     "max_abs": 1144878455.674784,
+     "int_q_pct": 1.9533375360848138,
+     "n_groups": 4,
+     "n_bands": 12,
+     "n_empty": 0,
+     "assigned": 2671,
+     "total_subbins": 3936
+    },
+    "K4_p05.dat": {
+     "rms": 202925247.93034604,
+     "max_abs": 546118991.8718457,
+     "int_q_pct": 3.005168777076432,
+     "n_groups": 4,
+     "n_bands": 12,
+     "n_empty": 0,
+     "assigned": 2647,
+     "total_subbins": 3936
+    }
+   }
+  },
+  {
+   "key": "c_4bin@full_spectrum",
+   "label": "global_tau.h 4-bin (-0.5, -1.5, -3.0)",
+   "source": "global_tau.h (commented example) / diff_binning/global_tau.h_4bins (active)",
+   "note": "4 groups x 3 = 12 bands",
+   "lambda_window": [
+    1.9531147652596852,
+    5.0
+   ],
+   "lambda_window_tag": "full_spectrum",
+   "tree": {
+    "window_tau": [
+     -0.63,
+     7.0
+    ],
+    "window_lam": [
+     1.9531147652596852,
+     5.0
+    ],
+    "root": {
+     "axis": "tau",
+     "at": 0.5,
+     "lo": {
+      "leaf": true
+     },
+     "hi": {
+      "axis": "tau",
+      "at": 1.5,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "axis": "tau",
+       "at": 3.0,
+       "lo": {
+        "leaf": true
+       },
+       "hi": {
+        "leaf": true
+       }
+      }
+     }
+    }
+   },
+   "scores": {
+    "G2_1D.dat": {
+     "rms": 297490034.8570294,
+     "max_abs": 1144942186.9195797,
+     "int_q_pct": 1.923429154064564,
+     "n_groups": 4,
+     "n_bands": 12,
+     "n_empty": 0,
+     "assigned": 3936,
+     "total_subbins": 3936
+    },
+    "K4_p05.dat": {
+     "rms": 204459177.77080312,
+     "max_abs": 544046215.7273514,
+     "int_q_pct": 2.9937507753698624,
+     "n_groups": 4,
+     "n_bands": 12,
+     "n_empty": 0,
+     "assigned": 3912,
+     "total_subbins": 3936
+    }
+   }
+  },
+  {
+   "key": "c_5bin@paper",
+   "label": "global_tau.h 5-bin (-0.25, -1.5, -3.0) with a lambda cut at bin 175",
+   "source": "global_tau.h (commented Nbands=5 example)",
+   "note": "5 groups x 3 = 15 bands",
+   "lambda_window": [
+    3.0,
+    5.0
+   ],
+   "lambda_window_tag": "paper",
+   "tree": {
+    "window_tau": [
+     -0.63,
+     7.0
+    ],
+    "window_lam": [
+     3.0,
+     5.0
+    ],
+    "root": {
+     "axis": "tau",
+     "at": 0.25,
+     "lo": {
+      "leaf": true
+     },
+     "hi": {
+      "axis": "tau",
+      "at": 1.5,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "axis": "tau",
+       "at": 3.0,
+       "lo": {
+        "leaf": true
+       },
+       "hi": {
+        "axis": "lam",
+        "at": 3.7481880270062002,
+        "lo": {
+         "leaf": true
+        },
+        "hi": {
+         "leaf": true
+        }
+       }
+      }
+     }
+    }
+   },
+   "scores": {
+    "G2_1D.dat": {
+     "rms": 234500147.71335647,
+     "max_abs": 1219795769.9585025,
+     "int_q_pct": 1.375249859886852,
+     "n_groups": 5,
+     "n_bands": 15,
+     "n_empty": 0,
+     "assigned": 2671,
+     "total_subbins": 3936
+    },
+    "K4_p05.dat": {
+     "rms": 180692835.49727172,
+     "max_abs": 467041029.687265,
+     "int_q_pct": 2.5565027070473003,
+     "n_groups": 5,
+     "n_bands": 15,
+     "n_empty": 0,
+     "assigned": 2647,
+     "total_subbins": 3936
+    }
+   }
+  },
+  {
+   "key": "c_5bin@full_spectrum",
+   "label": "global_tau.h 5-bin (-0.25, -1.5, -3.0) with a lambda cut at bin 175",
+   "source": "global_tau.h (commented Nbands=5 example)",
+   "note": "5 groups x 3 = 15 bands",
+   "lambda_window": [
+    1.9531147652596852,
+    5.0
+   ],
+   "lambda_window_tag": "full_spectrum",
+   "tree": {
+    "window_tau": [
+     -0.63,
+     7.0
+    ],
+    "window_lam": [
+     1.9531147652596852,
+     5.0
+    ],
+    "root": {
+     "axis": "tau",
+     "at": 0.25,
+     "lo": {
+      "leaf": true
+     },
+     "hi": {
+      "axis": "tau",
+      "at": 1.5,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "axis": "tau",
+       "at": 3.0,
+       "lo": {
+        "leaf": true
+       },
+       "hi": {
+        "axis": "lam",
+        "at": 3.7481880270062002,
+        "lo": {
+         "leaf": true
+        },
+        "hi": {
+         "leaf": true
+        }
+       }
+      }
+     }
+    }
+   },
+   "scores": {
+    "G2_1D.dat": {
+     "rms": 262922047.07609248,
+     "max_abs": 1219856808.9300163,
+     "int_q_pct": 1.3513556702648541,
+     "n_groups": 5,
+     "n_bands": 15,
+     "n_empty": 0,
+     "assigned": 3936,
+     "total_subbins": 3936
+    },
+    "K4_p05.dat": {
+     "rms": 180883547.36298332,
+     "max_abs": 464308582.54618704,
+     "int_q_pct": 2.5491893823429432,
+     "n_groups": 5,
+     "n_bands": 15,
+     "n_empty": 0,
+     "assigned": 3912,
+     "total_subbins": 3936
+    }
+   }
+  },
+  {
+   "key": "c_12bin_stagger@paper",
+   "label": "global_tau.h 12-bin 'as in stagger'",
+   "source": "global_tau.h (commented) / diff_binning/global_tau.h_12bins (active)",
+   "note": "12 groups x 3 = 36 bands",
+   "lambda_window": [
+    3.0,
+    5.0
+   ],
+   "lambda_window_tag": "paper",
+   "tree": {
+    "window_tau": [
+     -0.63,
+     7.0
+    ],
+    "window_lam": [
+     3.0,
+     5.0
+    ],
+    "root": {
+     "axis": "lam",
+     "at": 3.591064607026499,
+     "lo": {
+      "axis": "tau",
+      "at": 1.46,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "axis": "tau",
+       "at": 3.81,
+       "lo": {
+        "leaf": true
+       },
+       "hi": {
+        "leaf": true
+       }
+      }
+     },
+     "hi": {
+      "axis": "tau",
+      "at": 0.62,
+      "lo": {
+       "axis": "lam",
+       "at": 3.7558748556724915,
+       "lo": {
+        "leaf": true
+       },
+       "hi": {
+        "axis": "lam",
+        "at": 4.332438459915605,
+        "lo": {
+         "leaf": true
+        },
+        "hi": {
+         "leaf": true
+        }
+       }
+      },
+      "hi": {
+       "axis": "tau",
+       "at": 1.5,
+       "lo": {
+        "axis": "lam",
+        "at": 3.806179973983887,
+        "lo": {
+         "leaf": true
+        },
+        "hi": {
+         "leaf": true
+        }
+       },
+       "hi": {
+        "axis": "tau",
+        "at": 2.28,
+        "lo": {
+         "axis": "lam",
+         "at": 3.8573324964312685,
+         "lo": {
+          "leaf": true
+         },
+         "hi": {
+          "leaf": true
+         }
+        },
+        "hi": {
+         "axis": "lam",
+         "at": 4.214843848047698,
+         "lo": {
+          "leaf": true
+         },
+         "hi": {
+          "leaf": true
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "scores": {
+    "G2_1D.dat": {
+     "rms": 348160038.5915846,
+     "max_abs": 599105511.9571074,
+     "int_q_pct": -0.6827679452922076,
+     "n_groups": 12,
+     "n_bands": 36,
+     "n_empty": 0,
+     "assigned": 2671,
+     "total_subbins": 3936
+    },
+    "K4_p05.dat": {
+     "rms": 141384023.81363294,
+     "max_abs": 446799897.68845224,
+     "int_q_pct": -0.09023649181125067,
+     "n_groups": 12,
+     "n_bands": 36,
+     "n_empty": 0,
+     "assigned": 2647,
+     "total_subbins": 3936
+    }
+   }
+  },
+  {
+   "key": "c_12bin_stagger@full_spectrum",
+   "label": "global_tau.h 12-bin 'as in stagger'",
+   "source": "global_tau.h (commented) / diff_binning/global_tau.h_12bins (active)",
+   "note": "12 groups x 3 = 36 bands",
+   "lambda_window": [
+    1.9531147652596852,
+    5.0
+   ],
+   "lambda_window_tag": "full_spectrum",
+   "tree": {
+    "window_tau": [
+     -0.63,
+     7.0
+    ],
+    "window_lam": [
+     1.9531147652596852,
+     5.0
+    ],
+    "root": {
+     "axis": "lam",
+     "at": 3.591064607026499,
+     "lo": {
+      "axis": "tau",
+      "at": 1.46,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "axis": "tau",
+       "at": 3.81,
+       "lo": {
+        "leaf": true
+       },
+       "hi": {
+        "leaf": true
+       }
+      }
+     },
+     "hi": {
+      "axis": "tau",
+      "at": 0.62,
+      "lo": {
+       "axis": "lam",
+       "at": 3.7558748556724915,
+       "lo": {
+        "leaf": true
+       },
+       "hi": {
+        "axis": "lam",
+        "at": 4.332438459915605,
+        "lo": {
+         "leaf": true
+        },
+        "hi": {
+         "leaf": true
+        }
+       }
+      },
+      "hi": {
+       "axis": "tau",
+       "at": 1.5,
+       "lo": {
+        "axis": "lam",
+        "at": 3.806179973983887,
+        "lo": {
+         "leaf": true
+        },
+        "hi": {
+         "leaf": true
+        }
+       },
+       "hi": {
+        "axis": "tau",
+        "at": 2.28,
+        "lo": {
+         "axis": "lam",
+         "at": 3.8573324964312685,
+         "lo": {
+          "leaf": true
+         },
+         "hi": {
+          "leaf": true
+         }
+        },
+        "hi": {
+         "axis": "lam",
+         "at": 4.214843848047698,
+         "lo": {
+          "leaf": true
+         },
+         "hi": {
+          "leaf": true
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "scores": {
+    "G2_1D.dat": {
+     "rms": 363837627.1242938,
+     "max_abs": 599105563.1378001,
+     "int_q_pct": -0.6861036840359921,
+     "n_groups": 12,
+     "n_bands": 36,
+     "n_empty": 0,
+     "assigned": 3936,
+     "total_subbins": 3936
+    },
+    "K4_p05.dat": {
+     "rms": 141340174.30237347,
+     "max_abs": 449231099.2172582,
+     "int_q_pct": -0.09036934552206906,
+     "n_groups": 12,
+     "n_bands": 36,
+     "n_empty": 0,
+     "assigned": 3912,
+     "total_subbins": 3936
+    }
+   }
+  },
+  {
+   "key": "c_15bin_stagger_plus@paper",
+   "label": "diff_binning 15-bin 'as in stagger plus more'",
+   "source": "diff_binning/global_tau.h_15bin (active Nbands=15)",
+   "note": "15 groups x 3 = 45 bands",
+   "lambda_window": [
+    3.0,
+    5.0
+   ],
+   "lambda_window_tag": "paper",
+   "tree": {
+    "window_tau": [
+     -0.63,
+     7.0
+    ],
+    "window_lam": [
+     3.0,
+     5.0
+    ],
+    "root": {
+     "axis": "lam",
+     "at": 3.591064607026499,
+     "lo": {
+      "axis": "tau",
+      "at": 1.46,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "axis": "tau",
+       "at": 3.81,
+       "lo": {
+        "leaf": true
+       },
+       "hi": {
+        "axis": "tau",
+        "at": 6.0,
+        "lo": {
+         "leaf": true
+        },
+        "hi": {
+         "leaf": true
+        }
+       }
+      }
+     },
+     "hi": {
+      "axis": "tau",
+      "at": 0.62,
+      "lo": {
+       "axis": "lam",
+       "at": 3.7558748556724915,
+       "lo": {
+        "leaf": true
+       },
+       "hi": {
+        "axis": "lam",
+        "at": 4.332438459915605,
+        "lo": {
+         "leaf": true
+        },
+        "hi": {
+         "leaf": true
+        }
+       }
+      },
+      "hi": {
+       "axis": "tau",
+       "at": 1.5,
+       "lo": {
+        "axis": "lam",
+        "at": 3.806179973983887,
+        "lo": {
+         "leaf": true
+        },
+        "hi": {
+         "leaf": true
+        }
+       },
+       "hi": {
+        "axis": "tau",
+        "at": 2.28,
+        "lo": {
+         "axis": "lam",
+         "at": 3.8573324964312685,
+         "lo": {
+          "leaf": true
+         },
+         "hi": {
+          "leaf": true
+         }
+        },
+        "hi": {
+         "axis": "tau",
+         "at": 4.0,
+         "lo": {
+          "axis": "lam",
+          "at": 4.214843848047698,
+          "lo": {
+           "leaf": true
+          },
+          "hi": {
+           "leaf": true
+          }
+         },
+         "hi": {
+          "axis": "lam",
+          "at": 4.214843848047698,
+          "lo": {
+           "leaf": true
+          },
+          "hi": {
+           "leaf": true
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "scores": {
+    "G2_1D.dat": {
+     "rms": 343046441.62508565,
+     "max_abs": 599071443.4142452,
+     "int_q_pct": -0.6788675631575536,
+     "n_groups": 15,
+     "n_bands": 45,
+     "n_empty": 2,
+     "assigned": 2671,
+     "total_subbins": 3936
+    },
+    "K4_p05.dat": {
+     "rms": 139604741.707518,
+     "max_abs": 446798317.3270522,
+     "int_q_pct": -0.08471758818254084,
+     "n_groups": 15,
+     "n_bands": 45,
+     "n_empty": 3,
+     "assigned": 2647,
+     "total_subbins": 3936
+    }
+   }
+  },
+  {
+   "key": "c_15bin_stagger_plus@full_spectrum",
+   "label": "diff_binning 15-bin 'as in stagger plus more'",
+   "source": "diff_binning/global_tau.h_15bin (active Nbands=15)",
+   "note": "15 groups x 3 = 45 bands",
+   "lambda_window": [
+    1.9531147652596852,
+    5.0
+   ],
+   "lambda_window_tag": "full_spectrum",
+   "tree": {
+    "window_tau": [
+     -0.63,
+     7.0
+    ],
+    "window_lam": [
+     1.9531147652596852,
+     5.0
+    ],
+    "root": {
+     "axis": "lam",
+     "at": 3.591064607026499,
+     "lo": {
+      "axis": "tau",
+      "at": 1.46,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "axis": "tau",
+       "at": 3.81,
+       "lo": {
+        "leaf": true
+       },
+       "hi": {
+        "axis": "tau",
+        "at": 6.0,
+        "lo": {
+         "leaf": true
+        },
+        "hi": {
+         "leaf": true
+        }
+       }
+      }
+     },
+     "hi": {
+      "axis": "tau",
+      "at": 0.62,
+      "lo": {
+       "axis": "lam",
+       "at": 3.7558748556724915,
+       "lo": {
+        "leaf": true
+       },
+       "hi": {
+        "axis": "lam",
+        "at": 4.332438459915605,
+        "lo": {
+         "leaf": true
+        },
+        "hi": {
+         "leaf": true
+        }
+       }
+      },
+      "hi": {
+       "axis": "tau",
+       "at": 1.5,
+       "lo": {
+        "axis": "lam",
+        "at": 3.806179973983887,
+        "lo": {
+         "leaf": true
+        },
+        "hi": {
+         "leaf": true
+        }
+       },
+       "hi": {
+        "axis": "tau",
+        "at": 2.28,
+        "lo": {
+         "axis": "lam",
+         "at": 3.8573324964312685,
+         "lo": {
+          "leaf": true
+         },
+         "hi": {
+          "leaf": true
+         }
+        },
+        "hi": {
+         "axis": "tau",
+         "at": 4.0,
+         "lo": {
+          "axis": "lam",
+          "at": 4.214843848047698,
+          "lo": {
+           "leaf": true
+          },
+          "hi": {
+           "leaf": true
+          }
+         },
+         "hi": {
+          "axis": "lam",
+          "at": 4.214843848047698,
+          "lo": {
+           "leaf": true
+          },
+          "hi": {
+           "leaf": true
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "scores": {
+    "G2_1D.dat": {
+     "rms": 343108657.3285669,
+     "max_abs": 599071599.5016356,
+     "int_q_pct": -0.6790393254497371,
+     "n_groups": 15,
+     "n_bands": 45,
+     "n_empty": 2,
+     "assigned": 3936,
+     "total_subbins": 3936
+    },
+    "K4_p05.dat": {
+     "rms": 139775830.86252794,
+     "max_abs": 449229518.8558582,
+     "int_q_pct": -0.0848504418933992,
+     "n_groups": 15,
+     "n_bands": 45,
+     "n_empty": 3,
+     "assigned": 3912,
+     "total_subbins": 3936
+    }
+   }
+  }
+ ],
+ "optimized": [
+  {
+   "key": "opt_cap5_best",
+   "label": "optimized, leaf cap 5 (paper best)",
+   "source": "trees/released/trees__best_436.json",
+   "note": "",
+   "native_model": "G2_1D.dat",
+   "scores": {
+    "G2_1D.dat": {
+     "rms": 40399420.57924528,
+     "max_abs": 115338688.72274734,
+     "int_q_pct": -0.17744078264925384,
+     "n_groups": 5,
+     "n_bands": 15,
+     "n_empty": 0
+    },
+    "K4_p05.dat": {
+     "rms": 134390831.93237332,
+     "max_abs": 381875723.6756457,
+     "int_q_pct": -1.2543090980896514,
+     "n_groups": 5,
+     "n_bands": 15,
+     "n_empty": 0
+    }
+   },
+   "tree": {
+    "window_tau": [
+     -0.63,
+     7.0
+    ],
+    "window_lam": [
+     3.0,
+     5.0
+    ],
+    "root": {
+     "axis": "tau",
+     "at": 3.4699999999999998,
+     "lo": {
+      "axis": "lam",
+      "at": 3.82,
+      "lo": {
+       "axis": "tau",
+       "at": 1.05,
+       "lo": {
+        "leaf": true
+       },
+       "hi": {
+        "leaf": true
+       }
+      },
+      "hi": {
+       "axis": "lam",
+       "at": 4.343,
+       "lo": {
+        "leaf": true
+       },
+       "hi": {
+        "leaf": true
+       }
+      }
+     },
+     "hi": {
+      "leaf": true
+     }
+    }
+   }
+  },
+  {
+   "key": "opt_cap4",
+   "label": "optimized, leaf cap 4",
+   "source": "trees/released/trees__cap4_best.json",
+   "note": "",
+   "native_model": "G2_1D.dat",
+   "scores": {
+    "G2_1D.dat": {
+     "rms": 99805069.51032938,
+     "max_abs": 288311352.74571455,
+     "int_q_pct": 0.2453757795963075,
+     "n_groups": 4,
+     "n_bands": 12,
+     "n_empty": 0
+    },
+    "K4_p05.dat": {
+     "rms": 88334123.70395927,
+     "max_abs": 174471551.93707833,
+     "int_q_pct": -1.7100686305609718,
+     "n_groups": 4,
+     "n_bands": 12,
+     "n_empty": 0
+    }
+   },
+   "tree": {
+    "window_tau": [
+     -0.63,
+     7.0
+    ],
+    "window_lam": [
+     3.0,
+     5.0
+    ],
+    "root": {
+     "axis": "tau",
+     "at": 1.72,
+     "lo": {
+      "axis": "lam",
+      "at": 4.25,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "leaf": true
+      }
+     },
+     "hi": {
+      "axis": "tau",
+      "at": 4.07,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "leaf": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "opt_cap3",
+   "label": "optimized, leaf cap 3",
+   "source": "trees/released/trees__cap3_best.json",
+   "note": "",
+   "native_model": "G2_1D.dat",
+   "scores": {
+    "G2_1D.dat": {
+     "rms": 123905596.30420297,
+     "max_abs": 481985085.90342516,
+     "int_q_pct": -0.3196117565461071,
+     "n_groups": 3,
+     "n_bands": 9,
+     "n_empty": 0
+    },
+    "K4_p05.dat": {
+     "rms": 227875304.47861493,
+     "max_abs": 744405891.9822804,
+     "int_q_pct": 2.4319903068125934,
+     "n_groups": 3,
+     "n_bands": 9,
+     "n_empty": 0
+    }
+   },
+   "tree": {
+    "window_tau": [
+     -0.63,
+     7.0
+    ],
+    "window_lam": [
+     3.0,
+     5.0
+    ],
+    "root": {
+     "axis": "tau",
+     "at": 2.07,
+     "lo": {
+      "leaf": true
+     },
+     "hi": {
+      "axis": "tau",
+      "at": 4.87,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "leaf": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "opt_cap2",
+   "label": "optimized, leaf cap 2",
+   "source": "trees/released/trees__cap2_best.json",
+   "note": "",
+   "native_model": "G2_1D.dat",
+   "scores": {
+    "G2_1D.dat": {
+     "rms": 180922164.58086038,
+     "max_abs": 506901450.1601884,
+     "int_q_pct": -0.33915427775008916,
+     "n_groups": 2,
+     "n_bands": 6,
+     "n_empty": 0
+    },
+    "K4_p05.dat": {
+     "rms": 229442070.29717973,
+     "max_abs": 767058645.047272,
+     "int_q_pct": 2.784075361736903,
+     "n_groups": 2,
+     "n_bands": 6,
+     "n_empty": 0
+    }
+   },
+   "tree": {
+    "window_tau": [
+     -0.63,
+     7.0
+    ],
+    "window_lam": [
+     3.0,
+     5.0
+    ],
+    "root": {
+     "axis": "tau",
+     "at": 2.02,
+     "lo": {
+      "leaf": true
+     },
+     "hi": {
+      "leaf": true
+     }
+    }
+   }
+  },
+  {
+   "key": "opt_cap6",
+   "label": "optimized, leaf cap 6",
+   "source": "trees/released/trees__cap6_best.json",
+   "note": "",
+   "native_model": "G2_1D.dat",
+   "scores": {
+    "G2_1D.dat": {
+     "rms": 43687053.2038781,
+     "max_abs": 177302591.67637172,
+     "int_q_pct": -0.27071701933707243,
+     "n_groups": 6,
+     "n_bands": 18,
+     "n_empty": 0
+    },
+    "K4_p05.dat": {
+     "rms": 176302237.76878136,
+     "max_abs": 364133274.17622304,
+     "int_q_pct": -1.4987825855466737,
+     "n_groups": 6,
+     "n_bands": 18,
+     "n_empty": 0
+    }
+   },
+   "tree": {
+    "window_tau": [
+     -0.63,
+     7.0
+    ],
+    "window_lam": [
+     3.0,
+     5.0
+    ],
+    "root": {
+     "axis": "tau",
+     "at": 4.27,
+     "lo": {
+      "axis": "lam",
+      "at": 3.82,
+      "lo": {
+       "axis": "tau",
+       "at": 1.05,
+       "lo": {
+        "leaf": true
+       },
+       "hi": {
+        "axis": "tau",
+        "at": 1.95,
+        "lo": {
+         "leaf": true
+        },
+        "hi": {
+         "axis": "tau",
+         "at": 2.6,
+         "lo": {
+          "leaf": true
+         },
+         "hi": {
+          "leaf": true
+         }
+        }
+       }
+      },
+      "hi": {
+       "leaf": true
+      }
+     },
+     "hi": {
+      "leaf": true
+     }
+    }
+   }
+  },
+  {
+   "key": "opt_k4_cap5",
+   "label": "optimized on K4, leaf cap 5 (K4 best)",
+   "source": "trees/released/trees__k4_cap5_best.json",
+   "note": "",
+   "native_model": "K4_p05.dat",
+   "scores": {
+    "G2_1D.dat": {
+     "rms": 168188662.21145967,
+     "max_abs": 869775311.9837515,
+     "int_q_pct": 0.3327940909056888,
+     "n_groups": 5,
+     "n_bands": 15,
+     "n_empty": 0
+    },
+    "K4_p05.dat": {
+     "rms": 29636485.50388558,
+     "max_abs": 134872668.76127803,
+     "int_q_pct": -0.8051427972360676,
+     "n_groups": 5,
+     "n_bands": 15,
+     "n_empty": 0
+    }
+   },
+   "tree": {
+    "window_tau": [
+     -0.63,
+     7.0
+    ],
+    "window_lam": [
+     3.0,
+     5.0
+    ],
+    "root": {
+     "axis": "tau",
+     "at": 0.9199999999999999,
+     "lo": {
+      "axis": "lam",
+      "at": 3.94,
+      "lo": {
+       "axis": "tau",
+       "at": 0.5499999999999999,
+       "lo": {
+        "leaf": true
+       },
+       "hi": {
+        "leaf": true
+       }
+      },
+      "hi": {
+       "leaf": true
+      }
+     },
+     "hi": {
+      "axis": "tau",
+      "at": 2.8455,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "leaf": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": "opt_k4_cap6",
+   "label": "optimized on K4, leaf cap 6 (K4 best overall)",
+   "source": "trees/released/trees__k4_cap6_best.json",
+   "note": "",
+   "native_model": "K4_p05.dat",
+   "scores": {
+    "G2_1D.dat": {
+     "rms": 160809534.0561497,
+     "max_abs": 912412398.4223858,
+     "int_q_pct": 0.3804325320865897,
+     "n_groups": 6,
+     "n_bands": 18,
+     "n_empty": 0
+    },
+    "K4_p05.dat": {
+     "rms": 28937129.535422985,
+     "max_abs": 128590565.25392373,
+     "int_q_pct": -0.7871347607579225,
+     "n_groups": 6,
+     "n_bands": 18,
+     "n_empty": 0
+    }
+   },
+   "tree": {
+    "window_tau": [
+     -0.63,
+     7.0
+    ],
+    "window_lam": [
+     3.0,
+     5.0
+    ],
+    "root": {
+     "axis": "tau",
+     "at": 1.4200000000000002,
+     "lo": {
+      "axis": "lam",
+      "at": 3.94,
+      "lo": {
+       "axis": "tau",
+       "at": 0.5,
+       "lo": {
+        "leaf": true
+       },
+       "hi": {
+        "leaf": true
+       }
+      },
+      "hi": {
+       "axis": "tau",
+       "at": 0.425,
+       "lo": {
+        "leaf": true
+       },
+       "hi": {
+        "leaf": true
+       }
+      }
+     },
+     "hi": {
+      "axis": "tau",
+      "at": 2.9455,
+      "lo": {
+       "leaf": true
+      },
+      "hi": {
+       "leaf": true
+      }
+     }
+    }
+   }
+  }
+ ],
+ "archived_tables": [
+  {
+   "label": "kappa_24band_tree8_sp3_69a16ead.dat",
+   "scores": {
+    "G2_1D.dat": {
+     "rms": 240961655.4141046,
+     "max_abs": 797066808.9742205,
+     "n_bands": 24,
+     "path": "/Users/cernetic/tau-sorting/tau-sorting/kappa_24band_tree8_sp3_69a16ead.dat"
+    },
+    "K4_p05.dat": {
+     "rms": 190883023.1664353,
+     "max_abs": 485897991.9068781,
+     "n_bands": 24,
+     "path": "/Users/cernetic/tau-sorting/tau-sorting/kappa_24band_tree8_sp3_69a16ead.dat"
+    }
+   }
+  },
+  {
+   "label": "kappa_24band_tree8_sp3_6ab429b0.dat",
+   "scores": {
+    "G2_1D.dat": {
+     "rms": 121973084.04985966,
+     "max_abs": 466962916.3931225,
+     "n_bands": 24,
+     "path": "/Users/cernetic/tau-sorting/tau-sorting/kappa_24band_tree8_sp3_6ab429b0.dat"
+    },
+    "K4_p05.dat": {
+     "rms": 318926528.9617003,
+     "max_abs": 696013098.7715372,
+     "n_bands": 24,
+     "path": "/Users/cernetic/tau-sorting/tau-sorting/kappa_24band_tree8_sp3_6ab429b0.dat"
+    }
+   }
+  },
+  {
+   "label": "kappa_24band_tree8_sp3_9eaf9333.dat",
+   "scores": {
+    "G2_1D.dat": {
+     "rms": 96463671.40148744,
+     "max_abs": 281070252.85920876,
+     "n_bands": 24,
+     "path": "/Users/cernetic/tau-sorting/tau-sorting/kappa_24band_tree8_sp3_9eaf9333.dat"
+    },
+    "K4_p05.dat": {
+     "rms": 299845476.560891,
+     "max_abs": 696178846.7668302,
+     "n_bands": 24,
+     "path": "/Users/cernetic/tau-sorting/tau-sorting/kappa_24band_tree8_sp3_9eaf9333.dat"
+    }
+   }
+  },
+  {
+   "label": "kappa_24band_tree8_sp3_d4b55b4c.dat",
+   "scores": {
+    "G2_1D.dat": {
+     "rms": 68655242.05039811,
+     "max_abs": 262135779.1654611,
+     "n_bands": 24,
+     "path": "/Users/cernetic/tau-sorting/tau-sorting/kappa_24band_tree8_sp3_d4b55b4c.dat"
+    },
+    "K4_p05.dat": {
+     "rms": 171285080.84708783,
+     "max_abs": 493828269.1910608,
+     "n_bands": 24,
+     "path": "/Users/cernetic/tau-sorting/tau-sorting/kappa_24band_tree8_sp3_d4b55b4c.dat"
+    }
+   }
+  },
+  {
+   "label": "data/kappa_grey.dat (grey baseline)",
+   "scores": {
+    "G2_1D.dat": {
+     "rms": 741901888.5312772,
+     "max_abs": 2884157872.7781453,
+     "n_bands": 1,
+     "path": "/Users/cernetic/tau-sorting/tau-sorting/data/kappa_grey.dat"
+    },
+    "K4_p05.dat": {
+     "rms": 584640028.640992,
+     "max_abs": 1438469175.249987,
+     "n_bands": 1,
+     "path": "/Users/cernetic/tau-sorting/tau-sorting/data/kappa_grey.dat"
+    }
+   }
+  }
+ ],
+ "crosschecks": {
+  "tau_reference_offset": {
+   "G2_1D.dat": {
+    "model": "G2_1D.dat",
+    "offset_dex_median": -0.08911505757267879,
+    "offset_dex_mean": 0.01624165490193582,
+    "offset_dex_p10": -0.12754834067362364,
+    "offset_dex_p90": 0.21413139492755295,
+    "offset_dex_absmax": 0.21413139492755295,
+    "n_subbins": 3936
+   },
+   "K4_p05.dat": {
+    "model": "K4_p05.dat",
+    "offset_dex_median": 0.10946978939510199,
+    "offset_dex_mean": 0.11101767623675979,
+    "offset_dex_p10": -0.0953326503820714,
+    "offset_dex_p90": 0.29066094070015325,
+    "offset_dex_absmax": 0.3108252224793535,
+    "n_subbins": 3936
+   }
+  },
+  "classic_vs_archived_dat": {
+   "classic8_tau_lamsplit": {
+    "archived": "kappa_36band_lm2_sl00111100_sp3_tau_-0.6347_-0.4_-0.2375_-0.075_0.15_0.7_1.5_3.8_7_lam_3_3.8_5.dat",
+    "archived_exists": true,
+    "members_per_band": [
+     23,
+     206,
+     17,
+     54,
+     236,
+     30,
+     11,
+     75,
+     10,
+     95,
+     352,
+     50,
+     8,
+     29,
+     4,
+     51,
+     185,
+     24,
+     15,
+     52,
+     8,
+     64,
+     330,
+     44,
+     19,
+     65,
+     9,
+     13,
+     46,
+     7,
+     43,
+     151,
+     21,
+     63,
+     231,
+     30
+    ],
+    "n_groups": 12,
+    "n_bands": 36,
+    "rms": 156673696.2776176,
+    "scan": [
+     {
+      "smooth_window": 5,
+      "kap_mean_max_abs_diff": 0.5553127974271774,
+      "B_band_max_abs_diff": 0.4516420364379883,
+      "empty_band_mask_equal": true,
+      "n_bands_fresh": 36,
+      "n_bands_archived": 36
+     },
+     {
+      "smooth_window": 7,
+      "kap_mean_max_abs_diff": 1.9073486328125e-06,
+      "B_band_max_abs_diff": 0.0,
+      "empty_band_mask_equal": true,
+      "n_bands_fresh": 36,
+      "n_bands_archived": 36
+     },
+     {
+      "smooth_window": 15,
+      "kap_mean_max_abs_diff": 2.173628121614456,
+      "B_band_max_abs_diff": 0.9979572296142578,
+      "empty_band_mask_equal": true,
+      "n_bands_fresh": 36,
+      "n_bands_archived": 36
+     },
+     {
+      "smooth_window": 21,
+      "kap_mean_max_abs_diff": 2.173628121614456,
+      "B_band_max_abs_diff": 1.1310296058654785,
+      "empty_band_mask_equal": true,
+      "n_bands_fresh": 36,
+      "n_bands_archived": 36
+     }
+    ],
+    "best": {
+     "smooth_window": 7,
+     "kap_mean_max_abs_diff": 1.9073486328125e-06,
+     "B_band_max_abs_diff": 0.0,
+     "empty_band_mask_equal": true,
+     "n_bands_fresh": 36,
+     "n_bands_archived": 36
+    },
+    "reproduced": true
+   },
+   "classic8_tau": {
+    "archived": "kappa_24band_tg8_sp3_tau_-0.6347_-0.4_-0.2375_-0.075_0.15_0.7_1.5_3.8_7_lam_3_5.dat",
+    "archived_exists": true,
+    "members_per_band": [
+     23,
+     206,
+     17,
+     54,
+     236,
+     30,
+     114,
+     455,
+     24,
+     60,
+     211,
+     30,
+     100,
+     363,
+     50,
+     31,
+     113,
+     15,
+     43,
+     151,
+     21,
+     63,
+     231,
+     30
+    ],
+    "n_groups": 8,
+    "n_bands": 24,
+    "rms": 259030975.63260233,
+    "scan": [
+     {
+      "smooth_window": 5,
+      "kap_mean_max_abs_diff": 9.5367431640625e-07,
+      "B_band_max_abs_diff": 0.0,
+      "empty_band_mask_equal": true,
+      "n_bands_fresh": 24,
+      "n_bands_archived": 24
+     },
+     {
+      "smooth_window": 7,
+      "kap_mean_max_abs_diff": 9.5367431640625e-07,
+      "B_band_max_abs_diff": 0.0,
+      "empty_band_mask_equal": true,
+      "n_bands_fresh": 24,
+      "n_bands_archived": 24
+     },
+     {
+      "smooth_window": 15,
+      "kap_mean_max_abs_diff": 2.173628121614456,
+      "B_band_max_abs_diff": 0.9979572296142578,
+      "empty_band_mask_equal": true,
+      "n_bands_fresh": 24,
+      "n_bands_archived": 24
+     },
+     {
+      "smooth_window": 21,
+      "kap_mean_max_abs_diff": 3.0527920722961426,
+      "B_band_max_abs_diff": 0.9979572296142578,
+      "empty_band_mask_equal": true,
+      "n_bands_fresh": 24,
+      "n_bands_archived": 24
+     }
+    ],
+    "best": {
+     "smooth_window": 5,
+     "kap_mean_max_abs_diff": 9.5367431640625e-07,
+     "B_band_max_abs_diff": 0.0,
+     "empty_band_mask_equal": true,
+     "n_bands_fresh": 24,
+     "n_bands_archived": 24
+    },
+    "reproduced": true
+   }
+  },
+  "c_level_mismatch": {
+   "c_2bin_m1p5": {
+    "G2_1D.dat": {
+     "model": "G2_1D.dat",
+     "n_subbins_in_levels": 3936,
+     "n_mismatch": 11,
+     "mismatch_fraction": 0.0027947154471544716,
+     "per_level": {
+      "-1.50": {
+       "n_subbins": 3936,
+       "n_mismatch": 11,
+       "mismatch_fraction": 0.0027947154471544716
+      }
+     }
+    },
+    "K4_p05.dat": {
+     "model": "K4_p05.dat",
+     "n_subbins_in_levels": 3936,
+     "n_mismatch": 17,
+     "mismatch_fraction": 0.004319105691056911,
+     "per_level": {
+      "-1.50": {
+       "n_subbins": 3936,
+       "n_mismatch": 17,
+       "mismatch_fraction": 0.004319105691056911
+      }
+     }
+    }
+   },
+   "c_2bin_m4p5": {
+    "G2_1D.dat": {
+     "model": "G2_1D.dat",
+     "n_subbins_in_levels": 3936,
+     "n_mismatch": 2,
+     "mismatch_fraction": 0.0005081300813008131,
+     "per_level": {
+      "-4.50": {
+       "n_subbins": 3936,
+       "n_mismatch": 2,
+       "mismatch_fraction": 0.0005081300813008131
+      }
+     }
+    },
+    "K4_p05.dat": {
+     "model": "K4_p05.dat",
+     "n_subbins_in_levels": 3936,
+     "n_mismatch": 43,
+     "mismatch_fraction": 0.01092479674796748,
+     "per_level": {
+      "-4.50": {
+       "n_subbins": 3936,
+       "n_mismatch": 43,
+       "mismatch_fraction": 0.01092479674796748
+      }
+     }
+    }
+   },
+   "c_4bin": {
+    "G2_1D.dat": {
+     "model": "G2_1D.dat",
+     "n_subbins_in_levels": 11808,
+     "n_mismatch": 58,
+     "mismatch_fraction": 0.004911924119241192,
+     "per_level": {
+      "-3.00": {
+       "n_subbins": 3936,
+       "n_mismatch": 0,
+       "mismatch_fraction": 0.0
+      },
+      "-1.50": {
+       "n_subbins": 3936,
+       "n_mismatch": 11,
+       "mismatch_fraction": 0.0027947154471544716
+      },
+      "-0.50": {
+       "n_subbins": 3936,
+       "n_mismatch": 47,
+       "mismatch_fraction": 0.011941056910569106
+      }
+     }
+    },
+    "K4_p05.dat": {
+     "model": "K4_p05.dat",
+     "n_subbins_in_levels": 11808,
+     "n_mismatch": 42,
+     "mismatch_fraction": 0.003556910569105691,
+     "per_level": {
+      "-3.00": {
+       "n_subbins": 3936,
+       "n_mismatch": 25,
+       "mismatch_fraction": 0.0063516260162601625
+      },
+      "-1.50": {
+       "n_subbins": 3936,
+       "n_mismatch": 17,
+       "mismatch_fraction": 0.004319105691056911
+      },
+      "-0.50": {
+       "n_subbins": 3936,
+       "n_mismatch": 0,
+       "mismatch_fraction": 0.0
+      }
+     }
+    }
+   },
+   "c_5bin": {
+    "G2_1D.dat": {
+     "model": "G2_1D.dat",
+     "n_subbins_in_levels": 11808,
+     "n_mismatch": 66,
+     "mismatch_fraction": 0.005589430894308943,
+     "per_level": {
+      "-3.00": {
+       "n_subbins": 3936,
+       "n_mismatch": 0,
+       "mismatch_fraction": 0.0
+      },
+      "-1.50": {
+       "n_subbins": 3936,
+       "n_mismatch": 11,
+       "mismatch_fraction": 0.0027947154471544716
+      },
+      "-0.25": {
+       "n_subbins": 3936,
+       "n_mismatch": 55,
+       "mismatch_fraction": 0.013973577235772357
+      }
+     }
+    },
+    "K4_p05.dat": {
+     "model": "K4_p05.dat",
+     "n_subbins_in_levels": 11808,
+     "n_mismatch": 132,
+     "mismatch_fraction": 0.011178861788617886,
+     "per_level": {
+      "-3.00": {
+       "n_subbins": 3936,
+       "n_mismatch": 25,
+       "mismatch_fraction": 0.0063516260162601625
+      },
+      "-1.50": {
+       "n_subbins": 3936,
+       "n_mismatch": 17,
+       "mismatch_fraction": 0.004319105691056911
+      },
+      "-0.25": {
+       "n_subbins": 3936,
+       "n_mismatch": 90,
+       "mismatch_fraction": 0.022865853658536585
+      }
+     }
+    }
+   },
+   "c_12bin_stagger": {
+    "G2_1D.dat": {
+     "model": "G2_1D.dat",
+     "n_subbins_in_levels": 9900,
+     "n_mismatch": 56,
+     "mismatch_fraction": 0.0056565656565656566,
+     "per_level": {
+      "-3.81": {
+       "n_subbins": 1908,
+       "n_mismatch": 0,
+       "mismatch_fraction": 0.0
+      },
+      "-2.28": {
+       "n_subbins": 2028,
+       "n_mismatch": 4,
+       "mismatch_fraction": 0.0019723865877712033
+      },
+      "-1.50": {
+       "n_subbins": 2028,
+       "n_mismatch": 1,
+       "mismatch_fraction": 0.0004930966469428008
+      },
+      "-1.46": {
+       "n_subbins": 1908,
+       "n_mismatch": 10,
+       "mismatch_fraction": 0.005241090146750524
+      },
+      "-0.62": {
+       "n_subbins": 2028,
+       "n_mismatch": 41,
+       "mismatch_fraction": 0.02021696252465483
+      }
+     }
+    },
+    "K4_p05.dat": {
+     "model": "K4_p05.dat",
+     "n_subbins_in_levels": 9900,
+     "n_mismatch": 81,
+     "mismatch_fraction": 0.008181818181818182,
+     "per_level": {
+      "-3.81": {
+       "n_subbins": 1908,
+       "n_mismatch": 34,
+       "mismatch_fraction": 0.01781970649895178
+      },
+      "-2.28": {
+       "n_subbins": 2028,
+       "n_mismatch": 2,
+       "mismatch_fraction": 0.0009861932938856016
+      },
+      "-1.50": {
+       "n_subbins": 2028,
+       "n_mismatch": 11,
+       "mismatch_fraction": 0.005424063116370809
+      },
+      "-1.46": {
+       "n_subbins": 1908,
+       "n_mismatch": 9,
+       "mismatch_fraction": 0.0047169811320754715
+      },
+      "-0.62": {
+       "n_subbins": 2028,
+       "n_mismatch": 25,
+       "mismatch_fraction": 0.01232741617357002
+      }
+     }
+    }
+   },
+   "c_15bin_stagger_plus": {
+    "G2_1D.dat": {
+     "model": "G2_1D.dat",
+     "n_subbins_in_levels": 13836,
+     "n_mismatch": 84,
+     "mismatch_fraction": 0.006071118820468344,
+     "per_level": {
+      "-6.00": {
+       "n_subbins": 1908,
+       "n_mismatch": 28,
+       "mismatch_fraction": 0.014675052410901468
+      },
+      "-4.00": {
+       "n_subbins": 2028,
+       "n_mismatch": 0,
+       "mismatch_fraction": 0.0
+      },
+      "-3.81": {
+       "n_subbins": 1908,
+       "n_mismatch": 0,
+       "mismatch_fraction": 0.0
+      },
+      "-2.28": {
+       "n_subbins": 2028,
+       "n_mismatch": 4,
+       "mismatch_fraction": 0.0019723865877712033
+      },
+      "-1.50": {
+       "n_subbins": 2028,
+       "n_mismatch": 1,
+       "mismatch_fraction": 0.0004930966469428008
+      },
+      "-1.46": {
+       "n_subbins": 1908,
+       "n_mismatch": 10,
+       "mismatch_fraction": 0.005241090146750524
+      },
+      "-0.62": {
+       "n_subbins": 2028,
+       "n_mismatch": 41,
+       "mismatch_fraction": 0.02021696252465483
+      }
+     }
+    },
+    "K4_p05.dat": {
+     "model": "K4_p05.dat",
+     "n_subbins_in_levels": 13836,
+     "n_mismatch": 86,
+     "mismatch_fraction": 0.006215669268574733,
+     "per_level": {
+      "-6.00": {
+       "n_subbins": 1908,
+       "n_mismatch": 0,
+       "mismatch_fraction": 0.0
+      },
+      "-4.00": {
+       "n_subbins": 2028,
+       "n_mismatch": 5,
+       "mismatch_fraction": 0.002465483234714004
+      },
+      "-3.81": {
+       "n_subbins": 1908,
+       "n_mismatch": 34,
+       "mismatch_fraction": 0.01781970649895178
+      },
+      "-2.28": {
+       "n_subbins": 2028,
+       "n_mismatch": 2,
+       "mismatch_fraction": 0.0009861932938856016
+      },
+      "-1.50": {
+       "n_subbins": 2028,
+       "n_mismatch": 11,
+       "mismatch_fraction": 0.005424063116370809
+      },
+      "-1.46": {
+       "n_subbins": 1908,
+       "n_mismatch": 9,
+       "mismatch_fraction": 0.0047169811320754715
+      },
+      "-0.62": {
+       "n_subbins": 2028,
+       "n_mismatch": 25,
+       "mismatch_fraction": 0.01232741617357002
+      }
+     }
+    }
+   }
+  }
+ },
+ "band_budget": {
+  "G2_1D.dat": [
+   {
+    "published_key": "c_2bin_m1p5@paper",
+    "published_label": "global_tau.h 2-bin (level -1.5)",
+    "n_bands": 6,
+    "n_groups": 2,
+    "published_rms": 355809123.2939921,
+    "optimized_key": "opt_cap2",
+    "optimized_label": "optimized, leaf cap 2",
+    "optimized_rms": 180922164.58086038,
+    "optimized_n_groups": 2,
+    "ratio_published_over_optimized": 1.966641976223807
+   },
+   {
+    "published_key": "c_2bin_m4p5@paper",
+    "published_label": "global_tau.h 2-bin (level -4.5, the file's active config)",
+    "n_bands": 6,
+    "n_groups": 2,
+    "published_rms": 947845676.4090979,
+    "optimized_key": "opt_cap2",
+    "optimized_label": "optimized, leaf cap 2",
+    "optimized_rms": 180922164.58086038,
+    "optimized_n_groups": 2,
+    "ratio_published_over_optimized": 5.2389693579278
+   },
+   {
+    "published_key": "c_4bin@paper",
+    "published_label": "global_tau.h 4-bin (-0.5, -1.5, -3.0)",
+    "n_bands": 12,
+    "n_groups": 4,
+    "published_rms": 292117808.53330714,
+    "optimized_key": "opt_cap4",
+    "optimized_label": "optimized, leaf cap 4",
+    "optimized_rms": 99805069.51032938,
+    "optimized_n_groups": 4,
+    "ratio_published_over_optimized": 2.926883473620288
+   },
+   {
+    "published_key": "c_5bin@paper",
+    "published_label": "global_tau.h 5-bin (-0.25, -1.5, -3.0) with a lambda cut at bin 175",
+    "n_bands": 15,
+    "n_groups": 5,
+    "published_rms": 234500147.71335647,
+    "optimized_key": "opt_cap5_best",
+    "optimized_label": "optimized, leaf cap 5 (paper best)",
+    "optimized_rms": 40399420.57924528,
+    "optimized_n_groups": 5,
+    "ratio_published_over_optimized": 5.8045423511303555
+   },
+   {
+    "published_key": "classic8_tau@paper",
+    "published_label": "classic 8-group tau (no lambda cut)",
+    "n_bands": 24,
+    "n_groups": 8,
+    "published_rms": 259030975.63260233,
+    "optimized_key": "kappa_24band_tree8_sp3_9eaf9333.dat",
+    "optimized_label": "optimized, leaf cap 8 (archived kappa_24band_tree8_sp3_9eaf9333.dat)",
+    "optimized_rms": 96463671.40148744,
+    "optimized_n_groups": 8,
+    "ratio_published_over_optimized": 2.6852697172855913
+   },
+   {
+    "published_key": "classic8_tau_lamsplit@paper",
+    "published_label": "classic 8-group tau + lambda cut at 3.8 (00111100)",
+    "n_bands": 36,
+    "n_groups": 12,
+    "published_rms": 156673696.2776176,
+    "optimized_key": null,
+    "optimized_label": null,
+    "optimized_rms": null
+   },
+   {
+    "published_key": "c_12bin_stagger@paper",
+    "published_label": "global_tau.h 12-bin 'as in stagger'",
+    "n_bands": 36,
+    "n_groups": 12,
+    "published_rms": 348160038.5915846,
+    "optimized_key": null,
+    "optimized_label": null,
+    "optimized_rms": null
+   },
+   {
+    "published_key": "c_15bin_stagger_plus@paper",
+    "published_label": "diff_binning 15-bin 'as in stagger plus more'",
+    "n_bands": 45,
+    "n_groups": 15,
+    "published_rms": 343046441.62508565,
+    "optimized_key": null,
+    "optimized_label": null,
+    "optimized_rms": null
+   }
+  ],
+  "K4_p05.dat": [
+   {
+    "published_key": "c_2bin_m1p5@paper",
+    "published_label": "global_tau.h 2-bin (level -1.5)",
+    "n_bands": 6,
+    "n_groups": 2,
+    "published_rms": 238476687.44101265,
+    "optimized_key": "opt_cap2",
+    "optimized_label": "optimized, leaf cap 2",
+    "optimized_rms": 229442070.29717973,
+    "optimized_n_groups": 2,
+    "ratio_published_over_optimized": 1.0393764627913749
+   },
+   {
+    "published_key": "c_2bin_m4p5@paper",
+    "published_label": "global_tau.h 2-bin (level -4.5, the file's active config)",
+    "n_bands": 6,
+    "n_groups": 2,
+    "published_rms": 604470993.5560935,
+    "optimized_key": "opt_cap2",
+    "optimized_label": "optimized, leaf cap 2",
+    "optimized_rms": 229442070.29717973,
+    "optimized_n_groups": 2,
+    "ratio_published_over_optimized": 2.634525537418512
+   },
+   {
+    "published_key": "c_4bin@paper",
+    "published_label": "global_tau.h 4-bin (-0.5, -1.5, -3.0)",
+    "n_bands": 12,
+    "n_groups": 4,
+    "published_rms": 202925247.93034604,
+    "optimized_key": "opt_cap4",
+    "optimized_label": "optimized, leaf cap 4",
+    "optimized_rms": 88334123.70395927,
+    "optimized_n_groups": 4,
+    "ratio_published_over_optimized": 2.297246402878513
+   },
+   {
+    "published_key": "c_5bin@paper",
+    "published_label": "global_tau.h 5-bin (-0.25, -1.5, -3.0) with a lambda cut at bin 175",
+    "n_bands": 15,
+    "n_groups": 5,
+    "published_rms": 180692835.49727172,
+    "optimized_key": "opt_cap5_best",
+    "optimized_label": "optimized, leaf cap 5 (paper best)",
+    "optimized_rms": 134390831.93237332,
+    "optimized_n_groups": 5,
+    "ratio_published_over_optimized": 1.3445324573048107
+   },
+   {
+    "published_key": "classic8_tau@paper",
+    "published_label": "classic 8-group tau (no lambda cut)",
+    "n_bands": 24,
+    "n_groups": 8,
+    "published_rms": 119624993.53041123,
+    "optimized_key": "kappa_24band_tree8_sp3_9eaf9333.dat",
+    "optimized_label": "optimized, leaf cap 8 (archived kappa_24band_tree8_sp3_9eaf9333.dat)",
+    "optimized_rms": 299845476.560891,
+    "optimized_n_groups": 8,
+    "ratio_published_over_optimized": 0.39895547167315176
+   },
+   {
+    "published_key": "classic8_tau_lamsplit@paper",
+    "published_label": "classic 8-group tau + lambda cut at 3.8 (00111100)",
+    "n_bands": 36,
+    "n_groups": 12,
+    "published_rms": 80017835.1528341,
+    "optimized_key": null,
+    "optimized_label": null,
+    "optimized_rms": null
+   },
+   {
+    "published_key": "c_12bin_stagger@paper",
+    "published_label": "global_tau.h 12-bin 'as in stagger'",
+    "n_bands": 36,
+    "n_groups": 12,
+    "published_rms": 141384023.81363294,
+    "optimized_key": null,
+    "optimized_label": null,
+    "optimized_rms": null
+   },
+   {
+    "published_key": "c_15bin_stagger_plus@paper",
+    "published_label": "diff_binning 15-bin 'as in stagger plus more'",
+    "n_bands": 45,
+    "n_groups": 15,
+    "published_rms": 139604741.707518,
+    "optimized_key": null,
+    "optimized_label": null,
+    "optimized_rms": null
+   }
+  ]
+ }
+}

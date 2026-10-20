@@ -1,0 +1,225 @@
+{
+ "model": "mean_atmosphere_group_05.dat",
+ "tag": "grid-150-full-shard1",
+ "started": "2026-10-20T00:02:25",
+ "cli": "uv run python qrad_optimize.py --model mean_atmosphere_group_05.dat --max-groups 5 --root-complete --root-branch-evals 150 --root-max-branches 0 --root-alloc grid --n-splits 3 --split-mode fitted --rank-mode weighted --smooth-window 15 --seed 0 --window-lo -5.0 --window-hi 3.0 --max-evals 15000000 --max-seconds 1000000000 --root-alloc-lam-lo 3.7 --root-alloc-lam-hi 3.9 --root-alloc-dlam 0.1 --root-alloc-tau-lo 0.4 --root-alloc-tau-hi 2.2 --root-alloc-dtau 0.2 --position-stride 4 --position-offset 1",
+ "args": {
+  "model": "mean_atmosphere_group_05.dat",
+  "seed": 0,
+  "branch_evals": 150,
+  "max_branches": 0,
+  "max_groups": 5,
+  "alloc": "grid",
+  "alloc_mirror": false,
+  "alloc_lam_lo": 3.7,
+  "alloc_lam_hi": 3.9,
+  "alloc_dlam": 0.1,
+  "alloc_tau_lo": 0.4,
+  "alloc_tau_hi": 2.2,
+  "alloc_dtau": 0.2,
+  "n_splits": 3,
+  "split_mode": "fitted",
+  "rank_mode": "weighted",
+  "smooth_window": 15,
+  "min_gap_tau": 0.15,
+  "min_gap_lam": 0.1,
+  "position_min": 0.0,
+  "position_max": 0.0,
+  "position_stride": 4,
+  "position_offset": 1,
+  "out": "runs_atm5g/rootcomplete/g05_grid150_full_s1.json",
+  "tree_out": "runs_atm5g/rootcomplete/g05_grid150_full_s1_tree.json",
+  "control_tree": "",
+  "max_seconds": 1000000000.0,
+  "tag": "grid-150-full-shard1"
+ },
+ "seed": 0,
+ "window": [
+  -5.0,
+  3.0
+ ],
+ "tau_window": [
+  -0.63,
+  7.0
+ ],
+ "lam_window": [
+  3.0,
+  5.0
+ ],
+ "n_canonical_positions_found": 90,
+ "canonical_positions": [
+  -0.26091927363088885,
+  0.13870561894979946,
+  0.4151550604420755,
+  0.6754277781776907,
+  0.9478639560897747,
+  1.2390007998888417,
+  1.5470912400316243,
+  1.8692335974033272,
+  2.20079991909768,
+  2.5376855535167975,
+  2.8766073177026983,
+  3.2113733349172353,
+  3.5375072442278723,
+  3.8535539582333405,
+  4.158642509333072,
+  4.4530666801144925,
+  4.739010302523467,
+  5.021434207502147,
+  5.304799638047442,
+  5.595379909244431,
+  5.905149975274112,
+  6.260606708043877,
+  6.754068101006615
+ ],
+ "status": "running",
+ "branches": [
+  {
+   "index": 0,
+   "root_tau_seed": -0.26091927363088885,
+   "seed_rms": 1667414966.3561022,
+   "rms": 452048149.7332749,
+   "cost": 452048149.7332749,
+   "n_evals": 152,
+   "n_leaves": 5,
+   "root_tau_final": 0.03908072636911117
+  },
+  {
+   "index": 1,
+   "root_tau_seed": 0.13870561894979946,
+   "seed_rms": 503154435.1174103,
+   "rms": 323530555.3705859,
+   "cost": 323530555.3705859,
+   "n_evals": 152,
+   "n_leaves": 5,
+   "root_tau_final": 0.3887056189497995
+  },
+  {
+   "index": 2,
+   "root_tau_seed": 0.4151550604420755,
+   "seed_rms": 363771538.56336087,
+   "rms": 320113176.53598595,
+   "cost": 320113176.53598595,
+   "n_evals": 152,
+   "n_leaves": 5,
+   "root_tau_final": 0.4151550604420755
+  },
+  {
+   "index": 3,
+   "root_tau_seed": 0.6754277781776907,
+   "seed_rms": 412186424.65447915,
+   "rms": 263648709.78379652,
+   "cost": 263648709.78379652,
+   "n_evals": 152,
+   "n_leaves": 5,
+   "root_tau_final": 0.7754277781776907
+  },
+  {
+   "index": 4,
+   "root_tau_seed": 0.9478639560897747,
+   "seed_rms": 301779299.96793467,
+   "rms": 165503384.64715445,
+   "cost": 165503384.64715445,
+   "n_evals": 153,
+   "n_leaves": 5,
+   "root_tau_final": 1.2478639560897749
+  },
+  {
+   "index": 5,
+   "root_tau_seed": 1.2390007998888417,
+   "seed_rms": 232369688.05712906,
+   "rms": 165697065.99131712,
+   "cost": 165697065.99131712,
+   "n_evals": 153,
+   "n_leaves": 5,
+   "root_tau_final": 1.2390007998888417
+  },
+  {
+   "index": 6,
+   "root_tau_seed": 1.5470912400316243,
+   "seed_rms": 181055333.88513088,
+   "rms": 86114064.0759651,
+   "cost": 86114064.0759651,
+   "n_evals": 153,
+   "n_leaves": 5,
+   "root_tau_final": 1.8470912400316246
+  },
+  {
+   "index": 7,
+   "root_tau_seed": 1.8692335974033272,
+   "seed_rms": 173000978.19693208,
+   "rms": 86238351.7911706,
+   "cost": 86238351.7911706,
+   "n_evals": 153,
+   "n_leaves": 5,
+   "root_tau_final": 1.8692335974033272
+  },
+  {
+   "index": 8,
+   "root_tau_seed": 2.20079991909768,
+   "seed_rms": 171811986.6871095,
+   "rms": 63623580.99565554,
+   "cost": 63623580.99565554,
+   "n_evals": 157,
+   "n_leaves": 5,
+   "root_tau_final": 2.3007999190976802
+  },
+  {
+   "index": 9,
+   "root_tau_seed": 2.5376855535167975,
+   "seed_rms": 240419252.2463237,
+   "rms": 61967762.05851478,
+   "cost": 61967762.05851478,
+   "n_evals": 159,
+   "n_leaves": 5,
+   "root_tau_final": 2.6376855535167976
+  },
+  {
+   "index": 10,
+   "root_tau_seed": 2.8766073177026983,
+   "seed_rms": 451068778.08302087,
+   "rms": 48569502.77576344,
+   "cost": 48569502.77576344,
+   "n_evals": 159,
+   "n_leaves": 5,
+   "root_tau_final": 2.9766073177026984
+  },
+  {
+   "index": 11,
+   "root_tau_seed": 3.2113733349172353,
+   "seed_rms": 654323116.9428283,
+   "rms": 43006388.91791749,
+   "cost": 43006388.91791749,
+   "n_evals": 159,
+   "n_leaves": 5,
+   "root_tau_final": 3.1113733349172352
+  },
+  {
+   "index": 12,
+   "root_tau_seed": 3.5375072442278723,
+   "seed_rms": 823145149.3287214,
+   "rms": 46068921.11591439,
+   "cost": 46068921.11591439,
+   "n_evals": 159,
+   "n_leaves": 5,
+   "root_tau_final": 3.5375072442278723
+  },
+  {
+   "index": 13,
+   "root_tau_seed": 3.8535539582333405,
+   "seed_rms": 691582162.2091342,
+   "rms": 48632827.51147136,
+   "cost": 48632827.51147136,
+   "n_evals": 159,
+   "n_leaves": 5,
+   "root_tau_final": 3.8535539582333405
+  }
+ ],
+ "host": {
+  "platform": "macOS-15.8.1-arm64-arm-64bit",
+  "python": "3.12.7",
+  "cpu_count": 8,
+  "omp_num_threads": "1"
+ },
+ "elapsed": 3886.1
+}

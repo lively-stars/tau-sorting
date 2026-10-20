@@ -1,0 +1,440 @@
+{
+ "model": "mean_atmosphere_group_05.dat",
+ "tag": "beam-220-stride6",
+ "started": "2026-10-20T02:22:36",
+ "cli": "uv run python qrad_optimize.py --model mean_atmosphere_group_05.dat --max-groups 5 --root-complete --root-branch-evals 220 --root-max-branches 0 --root-alloc beam --n-splits 3 --split-mode fitted --rank-mode weighted --smooth-window 15 --seed 0 --window-lo -5.0 --window-hi 3.0 --max-evals 22000000 --max-seconds 1000000000 --root-alloc-lam-lo 3.7 --root-alloc-lam-hi 3.9 --root-alloc-dlam 0.1 --root-alloc-tau-lo 0.4 --root-alloc-tau-hi 2.2 --root-alloc-dtau 0.2 --position-stride 6",
+ "args": {
+  "model": "mean_atmosphere_group_05.dat",
+  "seed": 0,
+  "branch_evals": 220,
+  "max_branches": 0,
+  "max_groups": 5,
+  "alloc": "beam",
+  "alloc_mirror": false,
+  "alloc_lam_lo": 3.7,
+  "alloc_lam_hi": 3.9,
+  "alloc_dlam": 0.1,
+  "alloc_tau_lo": 0.4,
+  "alloc_tau_hi": 2.2,
+  "alloc_dtau": 0.2,
+  "n_splits": 3,
+  "split_mode": "fitted",
+  "rank_mode": "weighted",
+  "smooth_window": 15,
+  "min_gap_tau": 0.15,
+  "min_gap_lam": 0.1,
+  "position_min": 0.0,
+  "position_max": 0.0,
+  "position_stride": 6,
+  "position_offset": 0,
+  "out": "runs_atm5g/rootcomplete/g05_beam220_stride6.json",
+  "tree_out": "runs_atm5g/rootcomplete/g05_beam220_stride6_tree.json",
+  "control_tree": "",
+  "max_seconds": 1000000000.0,
+  "tag": "beam-220-stride6"
+ },
+ "seed": 0,
+ "window": [
+  -5.0,
+  3.0
+ ],
+ "tau_window": [
+  -0.63,
+  7.0
+ ],
+ "lam_window": [
+  3.0,
+  5.0
+ ],
+ "n_canonical_positions_found": 90,
+ "canonical_positions": [
+  -0.38945974958512813,
+  0.21307600428047874,
+  0.6097665642019275,
+  1.0188540085439646,
+  1.4686801516042913,
+  1.9514439470353984,
+  2.453025829706355,
+  2.9608995371648543,
+  3.456879593203544,
+  3.930895238684002,
+  4.380390310140583,
+  4.809767986835045,
+  5.233589201731213,
+  5.670390846447727,
+  6.164609870306738
+ ],
+ "status": "done",
+ "branches": [
+  {
+   "index": 0,
+   "root_tau_seed": -0.38945974958512813,
+   "seed_rms": 2505456753.2107816,
+   "rms": 113556761.56252377,
+   "cost": 113556761.56252377,
+   "n_evals": 222,
+   "n_leaves": 5,
+   "root_tau_final": -0.38945974958512813
+  },
+  {
+   "index": 1,
+   "root_tau_seed": 0.21307600428047874,
+   "seed_rms": 474138387.0735536,
+   "rms": 53548015.99726879,
+   "cost": 53548015.99726879,
+   "n_evals": 223,
+   "n_leaves": 5,
+   "root_tau_final": 0.21307600428047876
+  },
+  {
+   "index": 2,
+   "root_tau_seed": 0.6097665642019275,
+   "seed_rms": 348112792.4966766,
+   "rms": 50406292.543984756,
+   "cost": 50406292.543984756,
+   "n_evals": 223,
+   "n_leaves": 5,
+   "root_tau_final": 0.6097665642019275
+  },
+  {
+   "index": 3,
+   "root_tau_seed": 1.0188540085439646,
+   "seed_rms": 268328001.2691025,
+   "rms": 67604416.97209722,
+   "cost": 67604416.97209722,
+   "n_evals": 223,
+   "n_leaves": 5,
+   "root_tau_final": 0.6688540085439646
+  },
+  {
+   "index": 4,
+   "root_tau_seed": 1.4686801516042913,
+   "seed_rms": 195647362.35147676,
+   "rms": 60315477.04771212,
+   "cost": 60315477.04771212,
+   "n_evals": 223,
+   "n_leaves": 5,
+   "root_tau_final": 1.6686801516042915
+  },
+  {
+   "index": 5,
+   "root_tau_seed": 1.9514439470353984,
+   "seed_rms": 194987021.8958209,
+   "rms": 83164865.41523029,
+   "cost": 83164865.41523029,
+   "n_evals": 222,
+   "n_leaves": 5,
+   "root_tau_final": 1.9514439470353984
+  },
+  {
+   "index": 6,
+   "root_tau_seed": 2.453025829706355,
+   "seed_rms": 222586316.41036168,
+   "rms": 53664131.434910364,
+   "cost": 53664131.434910364,
+   "n_evals": 222,
+   "n_leaves": 5,
+   "root_tau_final": 2.653025829706355
+  },
+  {
+   "index": 7,
+   "root_tau_seed": 2.9608995371648543,
+   "seed_rms": 495686496.93585753,
+   "rms": 50599804.814216726,
+   "cost": 50599804.814216726,
+   "n_evals": 222,
+   "n_leaves": 5,
+   "root_tau_final": 2.9608995371648543
+  },
+  {
+   "index": 8,
+   "root_tau_seed": 3.456879593203544,
+   "seed_rms": 810555218.6129826,
+   "rms": 86283026.25915976,
+   "cost": 86283026.25915976,
+   "n_evals": 222,
+   "n_leaves": 5,
+   "root_tau_final": 3.556879593203544
+  },
+  {
+   "index": 9,
+   "root_tau_seed": 3.930895238684002,
+   "seed_rms": 692839268.3684471,
+   "rms": 77561272.15212126,
+   "cost": 77561272.15212126,
+   "n_evals": 223,
+   "n_leaves": 5,
+   "root_tau_final": 3.830895238684002
+  },
+  {
+   "index": 10,
+   "root_tau_seed": 4.380390310140583,
+   "seed_rms": 865920506.5548054,
+   "rms": 84411283.85618065,
+   "cost": 84411283.85618065,
+   "n_evals": 223,
+   "n_leaves": 5,
+   "root_tau_final": 3.9803903101405838
+  },
+  {
+   "index": 11,
+   "root_tau_seed": 4.809767986835045,
+   "seed_rms": 946231236.8119963,
+   "rms": 90252769.74871717,
+   "cost": 90252769.74871717,
+   "n_evals": 223,
+   "n_leaves": 5,
+   "root_tau_final": 4.409767986835046
+  },
+  {
+   "index": 12,
+   "root_tau_seed": 5.233589201731213,
+   "seed_rms": 948126342.2767642,
+   "rms": 89747550.04960647,
+   "cost": 89747550.04960647,
+   "n_evals": 223,
+   "n_leaves": 5,
+   "root_tau_final": 4.833589201731215
+  },
+  {
+   "index": 13,
+   "root_tau_seed": 5.670390846447727,
+   "seed_rms": 1029786229.3749859,
+   "rms": 90619066.39372693,
+   "cost": 90619066.39372693,
+   "n_evals": 223,
+   "n_leaves": 5,
+   "root_tau_final": 5.270390846447729
+  },
+  {
+   "index": 14,
+   "root_tau_seed": 6.164609870306738,
+   "seed_rms": 3622618774.3582377,
+   "rms": 89738963.7896032,
+   "cost": 89738963.7896032,
+   "n_evals": 223,
+   "n_leaves": 5,
+   "root_tau_final": 6.064609870306739
+  }
+ ],
+ "host": {
+  "platform": "macOS-15.8.1-arm64-arm-64bit",
+  "python": "3.12.7",
+  "cpu_count": 8,
+  "omp_num_threads": "1"
+ },
+ "elapsed": 1384.2,
+ "result": {
+  "rms": 50406292.543984756,
+  "rms0": 194987021.8958209,
+  "n_evals": 3356,
+  "n_leaves": 5,
+  "n_empty": 0,
+  "elapsed": 1373.11,
+  "stop_reason": "converged"
+ },
+ "coverage": {
+  "mode": "root-complete",
+  "n_canonical_positions": 15,
+  "n_branches_planned": 15,
+  "n_branches_tried": 15,
+  "n_branches_skipped": 0,
+  "skip_reasons": {
+   "infeasible": 0,
+   "empty_child": 0,
+   "max_branches": 0,
+   "budget": 0
+  },
+  "branch_evals_budget": 220,
+  "branch_evals_budget_total": 3300,
+  "n_evals_total": 3355,
+  "n_evals_run_total": 3355,
+  "n_partitions_evaluated": 3355,
+  "n_distinct_partitions": 2383,
+  "max_groups": 5,
+  "alloc": "beam",
+  "alloc_mirror": false,
+  "beam_width": 3,
+  "beam_leaves": 4,
+  "beam_positions": [
+   0.35,
+   0.5,
+   0.65
+  ],
+  "best_rms": 50406292.543984756,
+  "best_root_tau": 0.6097665642019275,
+  "best_seed_rms": 194987021.8958209,
+  "rms_distribution": {
+   "min": 50406292.543984756,
+   "p25": 56989804.24131124,
+   "median": 83164865.41523029,
+   "p75": 89743256.91960484,
+   "max": 113556761.56252377
+  },
+  "seed_rms_distribution": {
+   "min": 194987021.8958209,
+   "median": 692839268.3684471,
+   "max": 3622618774.3582377
+  },
+  "branches": [
+   {
+    "index": 0,
+    "root_tau_seed": -0.38945974958512813,
+    "seed_rms": 2505456753.2107816,
+    "rms": 113556761.56252377,
+    "cost": 113556761.56252377,
+    "n_evals": 222,
+    "n_leaves": 5,
+    "root_tau_final": -0.38945974958512813
+   },
+   {
+    "index": 1,
+    "root_tau_seed": 0.21307600428047874,
+    "seed_rms": 474138387.0735536,
+    "rms": 53548015.99726879,
+    "cost": 53548015.99726879,
+    "n_evals": 223,
+    "n_leaves": 5,
+    "root_tau_final": 0.21307600428047876
+   },
+   {
+    "index": 2,
+    "root_tau_seed": 0.6097665642019275,
+    "seed_rms": 348112792.4966766,
+    "rms": 50406292.543984756,
+    "cost": 50406292.543984756,
+    "n_evals": 223,
+    "n_leaves": 5,
+    "root_tau_final": 0.6097665642019275
+   },
+   {
+    "index": 3,
+    "root_tau_seed": 1.0188540085439646,
+    "seed_rms": 268328001.2691025,
+    "rms": 67604416.97209722,
+    "cost": 67604416.97209722,
+    "n_evals": 223,
+    "n_leaves": 5,
+    "root_tau_final": 0.6688540085439646
+   },
+   {
+    "index": 4,
+    "root_tau_seed": 1.4686801516042913,
+    "seed_rms": 195647362.35147676,
+    "rms": 60315477.04771212,
+    "cost": 60315477.04771212,
+    "n_evals": 223,
+    "n_leaves": 5,
+    "root_tau_final": 1.6686801516042915
+   },
+   {
+    "index": 5,
+    "root_tau_seed": 1.9514439470353984,
+    "seed_rms": 194987021.8958209,
+    "rms": 83164865.41523029,
+    "cost": 83164865.41523029,
+    "n_evals": 222,
+    "n_leaves": 5,
+    "root_tau_final": 1.9514439470353984
+   },
+   {
+    "index": 6,
+    "root_tau_seed": 2.453025829706355,
+    "seed_rms": 222586316.41036168,
+    "rms": 53664131.434910364,
+    "cost": 53664131.434910364,
+    "n_evals": 222,
+    "n_leaves": 5,
+    "root_tau_final": 2.653025829706355
+   },
+   {
+    "index": 7,
+    "root_tau_seed": 2.9608995371648543,
+    "seed_rms": 495686496.93585753,
+    "rms": 50599804.814216726,
+    "cost": 50599804.814216726,
+    "n_evals": 222,
+    "n_leaves": 5,
+    "root_tau_final": 2.9608995371648543
+   },
+   {
+    "index": 8,
+    "root_tau_seed": 3.456879593203544,
+    "seed_rms": 810555218.6129826,
+    "rms": 86283026.25915976,
+    "cost": 86283026.25915976,
+    "n_evals": 222,
+    "n_leaves": 5,
+    "root_tau_final": 3.556879593203544
+   },
+   {
+    "index": 9,
+    "root_tau_seed": 3.930895238684002,
+    "seed_rms": 692839268.3684471,
+    "rms": 77561272.15212126,
+    "cost": 77561272.15212126,
+    "n_evals": 223,
+    "n_leaves": 5,
+    "root_tau_final": 3.830895238684002
+   },
+   {
+    "index": 10,
+    "root_tau_seed": 4.380390310140583,
+    "seed_rms": 865920506.5548054,
+    "rms": 84411283.85618065,
+    "cost": 84411283.85618065,
+    "n_evals": 223,
+    "n_leaves": 5,
+    "root_tau_final": 3.9803903101405838
+   },
+   {
+    "index": 11,
+    "root_tau_seed": 4.809767986835045,
+    "seed_rms": 946231236.8119963,
+    "rms": 90252769.74871717,
+    "cost": 90252769.74871717,
+    "n_evals": 223,
+    "n_leaves": 5,
+    "root_tau_final": 4.409767986835046
+   },
+   {
+    "index": 12,
+    "root_tau_seed": 5.233589201731213,
+    "seed_rms": 948126342.2767642,
+    "rms": 89747550.04960647,
+    "cost": 89747550.04960647,
+    "n_evals": 223,
+    "n_leaves": 5,
+    "root_tau_final": 4.833589201731215
+   },
+   {
+    "index": 13,
+    "root_tau_seed": 5.670390846447727,
+    "seed_rms": 1029786229.3749859,
+    "rms": 90619066.39372693,
+    "cost": 90619066.39372693,
+    "n_evals": 223,
+    "n_leaves": 5,
+    "root_tau_final": 5.270390846447729
+   },
+   {
+    "index": 14,
+    "root_tau_seed": 6.164609870306738,
+    "seed_rms": 3622618774.3582377,
+    "rms": 89738963.7896032,
+    "cost": 89738963.7896032,
+    "n_evals": 223,
+    "n_leaves": 5,
+    "root_tau_final": 6.064609870306739
+   }
+  ],
+  "n_canonical_positions_found": 15,
+  "position_filter": {
+   "min": null,
+   "max": null,
+   "explicit": 15
+  }
+ },
+ "finished": "2026-10-20T02:45:29",
+ "tree_file": "runs_atm5g/rootcomplete/g05_beam220_stride6_tree.json"
+}

@@ -1,0 +1,244 @@
+{
+ "model": "mean_atmosphere_group_05.dat",
+ "tag": "grid-150-full-shard3",
+ "started": "2026-10-20T00:02:01",
+ "cli": "uv run python qrad_optimize.py --model mean_atmosphere_group_05.dat --max-groups 5 --root-complete --root-branch-evals 150 --root-max-branches 0 --root-alloc grid --n-splits 3 --split-mode fitted --rank-mode weighted --smooth-window 15 --seed 0 --window-lo -5.0 --window-hi 3.0 --max-evals 15000000 --max-seconds 1000000000 --root-alloc-lam-lo 3.7 --root-alloc-lam-hi 3.9 --root-alloc-dlam 0.1 --root-alloc-tau-lo 0.4 --root-alloc-tau-hi 2.2 --root-alloc-dtau 0.2 --position-stride 4 --position-offset 3",
+ "args": {
+  "model": "mean_atmosphere_group_05.dat",
+  "seed": 0,
+  "branch_evals": 150,
+  "max_branches": 0,
+  "max_groups": 5,
+  "alloc": "grid",
+  "alloc_mirror": false,
+  "alloc_lam_lo": 3.7,
+  "alloc_lam_hi": 3.9,
+  "alloc_dlam": 0.1,
+  "alloc_tau_lo": 0.4,
+  "alloc_tau_hi": 2.2,
+  "alloc_dtau": 0.2,
+  "n_splits": 3,
+  "split_mode": "fitted",
+  "rank_mode": "weighted",
+  "smooth_window": 15,
+  "min_gap_tau": 0.15,
+  "min_gap_lam": 0.1,
+  "position_min": 0.0,
+  "position_max": 0.0,
+  "position_stride": 4,
+  "position_offset": 3,
+  "out": "runs_atm5g/rootcomplete/g05_grid150_full_s3.json",
+  "tree_out": "runs_atm5g/rootcomplete/g05_grid150_full_s3_tree.json",
+  "control_tree": "",
+  "max_seconds": 1000000000.0,
+  "tag": "grid-150-full-shard3"
+ },
+ "seed": 0,
+ "window": [
+  -5.0,
+  3.0
+ ],
+ "tau_window": [
+  -0.63,
+  7.0
+ ],
+ "lam_window": [
+  3.0,
+  5.0
+ ],
+ "n_canonical_positions_found": 90,
+ "canonical_positions": [
+  -0.03646392885692982,
+  0.2827106582325325,
+  0.5446859975727194,
+  0.8094288835634482,
+  1.0910501293618697,
+  1.3912060684218246,
+  1.7066668656168789,
+  2.0341673570481933,
+  2.3686334958033086,
+  2.707325734293788,
+  3.0448499685670143,
+  3.375656316076908,
+  3.696863333330392,
+  4.007527191568281,
+  4.307108766562317,
+  4.596817555242229,
+  4.880390804667208,
+  5.1626796358347455,
+  5.448607135800347,
+  5.7468113249254005,
+  6.07415444683974,
+  6.477362843153179
+ ],
+ "status": "running",
+ "branches": [
+  {
+   "index": 0,
+   "root_tau_seed": -0.03646392885692982,
+   "seed_rms": 633515657.0510808,
+   "rms": 452048149.7332749,
+   "cost": 452048149.7332749,
+   "n_evals": 152,
+   "n_leaves": 5,
+   "root_tau_final": 0.0635360711430702
+  },
+  {
+   "index": 1,
+   "root_tau_seed": 0.2827106582325325,
+   "seed_rms": 407511472.1186142,
+   "rms": 323530555.3705859,
+   "cost": 323530555.3705859,
+   "n_evals": 152,
+   "n_leaves": 5,
+   "root_tau_final": 0.3827106582325325
+  },
+  {
+   "index": 2,
+   "root_tau_seed": 0.5446859975727194,
+   "seed_rms": 383593074.2292384,
+   "rms": 307746597.23423105,
+   "cost": 307746597.23423105,
+   "n_evals": 152,
+   "n_leaves": 5,
+   "root_tau_final": 0.5946859975727194
+  },
+  {
+   "index": 3,
+   "root_tau_seed": 0.8094288835634482,
+   "seed_rms": 311486390.8730246,
+   "rms": 235584970.0885264,
+   "cost": 235584970.0885264,
+   "n_evals": 152,
+   "n_leaves": 5,
+   "root_tau_final": 0.8094288835634482
+  },
+  {
+   "index": 4,
+   "root_tau_seed": 1.0910501293618697,
+   "seed_rms": 284085474.8109015,
+   "rms": 165503384.64715445,
+   "cost": 165503384.64715445,
+   "n_evals": 153,
+   "n_leaves": 5,
+   "root_tau_final": 1.2410501293618699
+  },
+  {
+   "index": 5,
+   "root_tau_seed": 1.3912060684218246,
+   "seed_rms": 223034563.60431555,
+   "rms": 119720439.63339715,
+   "cost": 119720439.63339715,
+   "n_evals": 153,
+   "n_leaves": 5,
+   "root_tau_final": 1.5912060684218248
+  },
+  {
+   "index": 6,
+   "root_tau_seed": 1.7066668656168789,
+   "seed_rms": 183860689.0142006,
+   "rms": 86238351.7911706,
+   "cost": 86238351.7911706,
+   "n_evals": 153,
+   "n_leaves": 5,
+   "root_tau_final": 1.906666865616879
+  },
+  {
+   "index": 7,
+   "root_tau_seed": 2.0341673570481933,
+   "seed_rms": 199547011.31617793,
+   "rms": 69631806.95130032,
+   "cost": 69631806.95130032,
+   "n_evals": 155,
+   "n_leaves": 5,
+   "root_tau_final": 2.1341673570481934
+  },
+  {
+   "index": 8,
+   "root_tau_seed": 2.3686334958033086,
+   "seed_rms": 172953052.7159747,
+   "rms": 69564790.61816342,
+   "cost": 69564790.61816342,
+   "n_evals": 159,
+   "n_leaves": 5,
+   "root_tau_final": 2.4686334958033087
+  },
+  {
+   "index": 9,
+   "root_tau_seed": 2.707325734293788,
+   "seed_rms": 326554797.63065344,
+   "rms": 58719629.024904765,
+   "cost": 58719629.024904765,
+   "n_evals": 159,
+   "n_leaves": 5,
+   "root_tau_final": 2.607325734293788
+  },
+  {
+   "index": 10,
+   "root_tau_seed": 3.0448499685670143,
+   "seed_rms": 503768248.285324,
+   "rms": 43006388.91791749,
+   "cost": 43006388.91791749,
+   "n_evals": 159,
+   "n_leaves": 5,
+   "root_tau_final": 3.1448499685670144
+  },
+  {
+   "index": 11,
+   "root_tau_seed": 3.375656316076908,
+   "seed_rms": 801222508.7061919,
+   "rms": 46547516.332522795,
+   "cost": 46547516.332522795,
+   "n_evals": 159,
+   "n_leaves": 5,
+   "root_tau_final": 3.475656316076908
+  },
+  {
+   "index": 12,
+   "root_tau_seed": 3.696863333330392,
+   "seed_rms": 938084219.8912919,
+   "rms": 48909098.291476905,
+   "cost": 48909098.291476905,
+   "n_evals": 159,
+   "n_leaves": 5,
+   "root_tau_final": 3.596863333330392
+  },
+  {
+   "index": 13,
+   "root_tau_seed": 4.007527191568281,
+   "seed_rms": 756862507.6220366,
+   "rms": 46383664.793860525,
+   "cost": 46383664.793860525,
+   "n_evals": 159,
+   "n_leaves": 5,
+   "root_tau_final": 4.1075271915682805
+  },
+  {
+   "index": 14,
+   "root_tau_seed": 4.307108766562317,
+   "seed_rms": 865115482.4926496,
+   "rms": 44400140.80886051,
+   "cost": 44400140.80886051,
+   "n_evals": 159,
+   "n_leaves": 5,
+   "root_tau_final": 4.407108766562317
+  },
+  {
+   "index": 15,
+   "root_tau_seed": 4.596817555242229,
+   "seed_rms": 896620317.2416832,
+   "rms": 46149706.80890233,
+   "cost": 46149706.80890233,
+   "n_evals": 159,
+   "n_leaves": 5,
+   "root_tau_final": 4.696817555242228
+  }
+ ],
+ "host": {
+  "platform": "macOS-15.8.1-arm64-arm-64bit",
+  "python": "3.12.7",
+  "cpu_count": 8,
+  "omp_num_threads": "1"
+ },
+ "elapsed": 4071.8
+}

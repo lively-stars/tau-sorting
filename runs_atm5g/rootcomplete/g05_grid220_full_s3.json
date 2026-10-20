@@ -1,0 +1,587 @@
+{
+ "model": "mean_atmosphere_group_05.dat",
+ "tag": "grid-220-full-shard3",
+ "started": "2026-10-20T01:33:17",
+ "cli": "uv run python qrad_optimize.py --model mean_atmosphere_group_05.dat --max-groups 5 --root-complete --root-branch-evals 220 --root-max-branches 0 --root-alloc grid --n-splits 3 --split-mode fitted --rank-mode weighted --smooth-window 15 --seed 0 --window-lo -5.0 --window-hi 3.0 --max-evals 22000000 --max-seconds 1000000000 --root-alloc-lam-lo 3.7 --root-alloc-lam-hi 3.9 --root-alloc-dlam 0.1 --root-alloc-tau-lo 0.4 --root-alloc-tau-hi 2.2 --root-alloc-dtau 0.2 --position-stride 4 --position-offset 3",
+ "args": {
+  "model": "mean_atmosphere_group_05.dat",
+  "seed": 0,
+  "branch_evals": 220,
+  "max_branches": 0,
+  "max_groups": 5,
+  "alloc": "grid",
+  "alloc_mirror": false,
+  "alloc_lam_lo": 3.7,
+  "alloc_lam_hi": 3.9,
+  "alloc_dlam": 0.1,
+  "alloc_tau_lo": 0.4,
+  "alloc_tau_hi": 2.2,
+  "alloc_dtau": 0.2,
+  "n_splits": 3,
+  "split_mode": "fitted",
+  "rank_mode": "weighted",
+  "smooth_window": 15,
+  "min_gap_tau": 0.15,
+  "min_gap_lam": 0.1,
+  "position_min": 0.0,
+  "position_max": 0.0,
+  "position_stride": 4,
+  "position_offset": 3,
+  "out": "runs_atm5g/rootcomplete/g05_grid220_full_s3.json",
+  "tree_out": "runs_atm5g/rootcomplete/g05_grid220_full_s3_tree.json",
+  "control_tree": "",
+  "max_seconds": 1000000000.0,
+  "tag": "grid-220-full-shard3"
+ },
+ "seed": 0,
+ "window": [
+  -5.0,
+  3.0
+ ],
+ "tau_window": [
+  -0.63,
+  7.0
+ ],
+ "lam_window": [
+  3.0,
+  5.0
+ ],
+ "n_canonical_positions_found": 90,
+ "canonical_positions": [
+  -0.03646392885692982,
+  0.2827106582325325,
+  0.5446859975727194,
+  0.8094288835634482,
+  1.0910501293618697,
+  1.3912060684218246,
+  1.7066668656168789,
+  2.0341673570481933,
+  2.3686334958033086,
+  2.707325734293788,
+  3.0448499685670143,
+  3.375656316076908,
+  3.696863333330392,
+  4.007527191568281,
+  4.307108766562317,
+  4.596817555242229,
+  4.880390804667208,
+  5.1626796358347455,
+  5.448607135800347,
+  5.7468113249254005,
+  6.07415444683974,
+  6.477362843153179
+ ],
+ "status": "done",
+ "branches": [
+  {
+   "index": 0,
+   "root_tau_seed": -0.03646392885692982,
+   "seed_rms": 633515657.0510808,
+   "rms": 452030945.2330948,
+   "cost": 452030945.2330948,
+   "n_evals": 222,
+   "n_leaves": 5,
+   "root_tau_final": 0.0635360711430702
+  },
+  {
+   "index": 1,
+   "root_tau_seed": 0.2827106582325325,
+   "seed_rms": 407511472.1186142,
+   "rms": 320113176.53598595,
+   "cost": 320113176.53598595,
+   "n_evals": 222,
+   "n_leaves": 5,
+   "root_tau_final": 0.3827106582325325
+  },
+  {
+   "index": 2,
+   "root_tau_seed": 0.5446859975727194,
+   "seed_rms": 383593074.2292384,
+   "rms": 297023054.8787575,
+   "cost": 297023054.8787575,
+   "n_evals": 222,
+   "n_leaves": 5,
+   "root_tau_final": 0.5946859975727194
+  },
+  {
+   "index": 3,
+   "root_tau_seed": 0.8094288835634482,
+   "seed_rms": 311486390.8730246,
+   "rms": 234507018.8598199,
+   "cost": 234507018.8598199,
+   "n_evals": 222,
+   "n_leaves": 5,
+   "root_tau_final": 0.8094288835634482
+  },
+  {
+   "index": 4,
+   "root_tau_seed": 1.0910501293618697,
+   "seed_rms": 284085474.8109015,
+   "rms": 165503384.64715445,
+   "cost": 165503384.64715445,
+   "n_evals": 222,
+   "n_leaves": 5,
+   "root_tau_final": 1.2410501293618699
+  },
+  {
+   "index": 5,
+   "root_tau_seed": 1.3912060684218246,
+   "seed_rms": 223034563.60431555,
+   "rms": 119718649.30606,
+   "cost": 119718649.30606,
+   "n_evals": 222,
+   "n_leaves": 5,
+   "root_tau_final": 1.5912060684218248
+  },
+  {
+   "index": 6,
+   "root_tau_seed": 1.7066668656168789,
+   "seed_rms": 183860689.0142006,
+   "rms": 65618111.742021024,
+   "cost": 65618111.742021024,
+   "n_evals": 223,
+   "n_leaves": 5,
+   "root_tau_final": 2.2066668656168793
+  },
+  {
+   "index": 7,
+   "root_tau_seed": 2.0341673570481933,
+   "seed_rms": 199547011.31617793,
+   "rms": 62996898.54459644,
+   "cost": 62996898.54459644,
+   "n_evals": 223,
+   "n_leaves": 5,
+   "root_tau_final": 2.2841673570481933
+  },
+  {
+   "index": 8,
+   "root_tau_seed": 2.3686334958033086,
+   "seed_rms": 172953052.7159747,
+   "rms": 54151448.138175204,
+   "cost": 54151448.138175204,
+   "n_evals": 223,
+   "n_leaves": 5,
+   "root_tau_final": 2.568633495803309
+  },
+  {
+   "index": 9,
+   "root_tau_seed": 2.707325734293788,
+   "seed_rms": 326554797.63065344,
+   "rms": 49137999.54335686,
+   "cost": 49137999.54335686,
+   "n_evals": 223,
+   "n_leaves": 5,
+   "root_tau_final": 2.607325734293788
+  },
+  {
+   "index": 10,
+   "root_tau_seed": 3.0448499685670143,
+   "seed_rms": 503768248.285324,
+   "rms": 39452277.5720721,
+   "cost": 39452277.5720721,
+   "n_evals": 223,
+   "n_leaves": 5,
+   "root_tau_final": 3.1448499685670144
+  },
+  {
+   "index": 11,
+   "root_tau_seed": 3.375656316076908,
+   "seed_rms": 801222508.7061919,
+   "rms": 28829664.756953076,
+   "cost": 28829664.756953076,
+   "n_evals": 223,
+   "n_leaves": 5,
+   "root_tau_final": 3.575656316076908
+  },
+  {
+   "index": 12,
+   "root_tau_seed": 3.696863333330392,
+   "seed_rms": 938084219.8912919,
+   "rms": 28809133.7207138,
+   "cost": 28809133.7207138,
+   "n_evals": 223,
+   "n_leaves": 5,
+   "root_tau_final": 3.596863333330392
+  },
+  {
+   "index": 13,
+   "root_tau_seed": 4.007527191568281,
+   "seed_rms": 756862507.6220366,
+   "rms": 29478687.22103654,
+   "cost": 29478687.22103654,
+   "n_evals": 223,
+   "n_leaves": 5,
+   "root_tau_final": 4.1075271915682805
+  },
+  {
+   "index": 14,
+   "root_tau_seed": 4.307108766562317,
+   "seed_rms": 865115482.4926496,
+   "rms": 29764594.3463899,
+   "cost": 29764594.3463899,
+   "n_evals": 223,
+   "n_leaves": 5,
+   "root_tau_final": 4.407108766562317
+  },
+  {
+   "index": 15,
+   "root_tau_seed": 4.596817555242229,
+   "seed_rms": 896620317.2416832,
+   "rms": 30402147.203499608,
+   "cost": 30402147.203499608,
+   "n_evals": 223,
+   "n_leaves": 5,
+   "root_tau_final": 4.596817555242229
+  },
+  {
+   "index": 16,
+   "root_tau_seed": 4.880390804667208,
+   "seed_rms": 933407914.8954206,
+   "rms": 30623498.376427542,
+   "cost": 30623498.376427542,
+   "n_evals": 223,
+   "n_leaves": 5,
+   "root_tau_final": 4.6803908046672085
+  },
+  {
+   "index": 17,
+   "root_tau_seed": 5.1626796358347455,
+   "seed_rms": 910730410.3826275,
+   "rms": 33291722.489190552,
+   "cost": 33291722.489190552,
+   "n_evals": 223,
+   "n_leaves": 5,
+   "root_tau_final": 5.262679635834745
+  },
+  {
+   "index": 18,
+   "root_tau_seed": 5.448607135800347,
+   "seed_rms": 935807430.8157538,
+   "rms": 33471684.606672723,
+   "cost": 33471684.606672723,
+   "n_evals": 223,
+   "n_leaves": 5,
+   "root_tau_final": 5.248607135800348
+  },
+  {
+   "index": 19,
+   "root_tau_seed": 5.7468113249254005,
+   "seed_rms": 1030918899.8077645,
+   "rms": 36175610.145335086,
+   "cost": 36175610.145335086,
+   "n_evals": 223,
+   "n_leaves": 5,
+   "root_tau_final": 5.7468113249254005
+  },
+  {
+   "index": 20,
+   "root_tau_seed": 6.07415444683974,
+   "seed_rms": 3173997280.7539134,
+   "rms": 1419168281.462146,
+   "cost": 1419168281.462146,
+   "n_evals": 223,
+   "n_leaves": 5,
+   "root_tau_final": 6.17415444683974
+  },
+  {
+   "index": 21,
+   "root_tau_seed": 6.477362843153179,
+   "seed_rms": 4163229978.596121,
+   "rms": 1363716599.8324118,
+   "cost": 1363716599.8324118,
+   "n_evals": 223,
+   "n_leaves": 5,
+   "root_tau_final": 6.677362843153178
+  }
+ ],
+ "host": {
+  "platform": "macOS-15.8.1-arm64-arm-64bit",
+  "python": "3.12.7",
+  "cpu_count": 8,
+  "omp_num_threads": "1"
+ },
+ "elapsed": 2633.7,
+ "result": {
+  "rms": 28809133.7207138,
+  "rms0": 172953052.7159747,
+  "n_evals": 4923,
+  "n_leaves": 5,
+  "n_empty": 0,
+  "elapsed": 2623.47,
+  "stop_reason": "converged"
+ },
+ "coverage": {
+  "mode": "root-complete",
+  "n_canonical_positions": 22,
+  "n_branches_planned": 22,
+  "n_branches_tried": 22,
+  "n_branches_skipped": 0,
+  "skip_reasons": {
+   "infeasible": 0,
+   "empty_child": 0,
+   "max_branches": 0,
+   "budget": 0
+  },
+  "branch_evals_budget": 220,
+  "branch_evals_budget_total": 4840,
+  "n_evals_total": 4922,
+  "n_evals_run_total": 4922,
+  "n_partitions_evaluated": 4922,
+  "n_distinct_partitions": 3356,
+  "max_groups": 5,
+  "alloc": "grid",
+  "alloc_mirror": false,
+  "beam_width": 3,
+  "beam_leaves": 4,
+  "beam_positions": [
+   0.35,
+   0.5,
+   0.65
+  ],
+  "best_rms": 28809133.7207138,
+  "best_root_tau": 3.596863333330392,
+  "best_seed_rms": 172953052.7159747,
+  "rms_distribution": {
+   "min": 28809133.7207138,
+   "p25": 31290554.404618293,
+   "median": 51644723.84076603,
+   "p75": 217256110.30665353,
+   "max": 1419168281.462146
+  },
+  "seed_rms_distribution": {
+   "min": 172953052.7159747,
+   "median": 695189082.3365587,
+   "max": 4163229978.596121
+  },
+  "branches": [
+   {
+    "index": 0,
+    "root_tau_seed": -0.03646392885692982,
+    "seed_rms": 633515657.0510808,
+    "rms": 452030945.2330948,
+    "cost": 452030945.2330948,
+    "n_evals": 222,
+    "n_leaves": 5,
+    "root_tau_final": 0.0635360711430702
+   },
+   {
+    "index": 1,
+    "root_tau_seed": 0.2827106582325325,
+    "seed_rms": 407511472.1186142,
+    "rms": 320113176.53598595,
+    "cost": 320113176.53598595,
+    "n_evals": 222,
+    "n_leaves": 5,
+    "root_tau_final": 0.3827106582325325
+   },
+   {
+    "index": 2,
+    "root_tau_seed": 0.5446859975727194,
+    "seed_rms": 383593074.2292384,
+    "rms": 297023054.8787575,
+    "cost": 297023054.8787575,
+    "n_evals": 222,
+    "n_leaves": 5,
+    "root_tau_final": 0.5946859975727194
+   },
+   {
+    "index": 3,
+    "root_tau_seed": 0.8094288835634482,
+    "seed_rms": 311486390.8730246,
+    "rms": 234507018.8598199,
+    "cost": 234507018.8598199,
+    "n_evals": 222,
+    "n_leaves": 5,
+    "root_tau_final": 0.8094288835634482
+   },
+   {
+    "index": 4,
+    "root_tau_seed": 1.0910501293618697,
+    "seed_rms": 284085474.8109015,
+    "rms": 165503384.64715445,
+    "cost": 165503384.64715445,
+    "n_evals": 222,
+    "n_leaves": 5,
+    "root_tau_final": 1.2410501293618699
+   },
+   {
+    "index": 5,
+    "root_tau_seed": 1.3912060684218246,
+    "seed_rms": 223034563.60431555,
+    "rms": 119718649.30606,
+    "cost": 119718649.30606,
+    "n_evals": 222,
+    "n_leaves": 5,
+    "root_tau_final": 1.5912060684218248
+   },
+   {
+    "index": 6,
+    "root_tau_seed": 1.7066668656168789,
+    "seed_rms": 183860689.0142006,
+    "rms": 65618111.742021024,
+    "cost": 65618111.742021024,
+    "n_evals": 223,
+    "n_leaves": 5,
+    "root_tau_final": 2.2066668656168793
+   },
+   {
+    "index": 7,
+    "root_tau_seed": 2.0341673570481933,
+    "seed_rms": 199547011.31617793,
+    "rms": 62996898.54459644,
+    "cost": 62996898.54459644,
+    "n_evals": 223,
+    "n_leaves": 5,
+    "root_tau_final": 2.2841673570481933
+   },
+   {
+    "index": 8,
+    "root_tau_seed": 2.3686334958033086,
+    "seed_rms": 172953052.7159747,
+    "rms": 54151448.138175204,
+    "cost": 54151448.138175204,
+    "n_evals": 223,
+    "n_leaves": 5,
+    "root_tau_final": 2.568633495803309
+   },
+   {
+    "index": 9,
+    "root_tau_seed": 2.707325734293788,
+    "seed_rms": 326554797.63065344,
+    "rms": 49137999.54335686,
+    "cost": 49137999.54335686,
+    "n_evals": 223,
+    "n_leaves": 5,
+    "root_tau_final": 2.607325734293788
+   },
+   {
+    "index": 10,
+    "root_tau_seed": 3.0448499685670143,
+    "seed_rms": 503768248.285324,
+    "rms": 39452277.5720721,
+    "cost": 39452277.5720721,
+    "n_evals": 223,
+    "n_leaves": 5,
+    "root_tau_final": 3.1448499685670144
+   },
+   {
+    "index": 11,
+    "root_tau_seed": 3.375656316076908,
+    "seed_rms": 801222508.7061919,
+    "rms": 28829664.756953076,
+    "cost": 28829664.756953076,
+    "n_evals": 223,
+    "n_leaves": 5,
+    "root_tau_final": 3.575656316076908
+   },
+   {
+    "index": 12,
+    "root_tau_seed": 3.696863333330392,
+    "seed_rms": 938084219.8912919,
+    "rms": 28809133.7207138,
+    "cost": 28809133.7207138,
+    "n_evals": 223,
+    "n_leaves": 5,
+    "root_tau_final": 3.596863333330392
+   },
+   {
+    "index": 13,
+    "root_tau_seed": 4.007527191568281,
+    "seed_rms": 756862507.6220366,
+    "rms": 29478687.22103654,
+    "cost": 29478687.22103654,
+    "n_evals": 223,
+    "n_leaves": 5,
+    "root_tau_final": 4.1075271915682805
+   },
+   {
+    "index": 14,
+    "root_tau_seed": 4.307108766562317,
+    "seed_rms": 865115482.4926496,
+    "rms": 29764594.3463899,
+    "cost": 29764594.3463899,
+    "n_evals": 223,
+    "n_leaves": 5,
+    "root_tau_final": 4.407108766562317
+   },
+   {
+    "index": 15,
+    "root_tau_seed": 4.596817555242229,
+    "seed_rms": 896620317.2416832,
+    "rms": 30402147.203499608,
+    "cost": 30402147.203499608,
+    "n_evals": 223,
+    "n_leaves": 5,
+    "root_tau_final": 4.596817555242229
+   },
+   {
+    "index": 16,
+    "root_tau_seed": 4.880390804667208,
+    "seed_rms": 933407914.8954206,
+    "rms": 30623498.376427542,
+    "cost": 30623498.376427542,
+    "n_evals": 223,
+    "n_leaves": 5,
+    "root_tau_final": 4.6803908046672085
+   },
+   {
+    "index": 17,
+    "root_tau_seed": 5.1626796358347455,
+    "seed_rms": 910730410.3826275,
+    "rms": 33291722.489190552,
+    "cost": 33291722.489190552,
+    "n_evals": 223,
+    "n_leaves": 5,
+    "root_tau_final": 5.262679635834745
+   },
+   {
+    "index": 18,
+    "root_tau_seed": 5.448607135800347,
+    "seed_rms": 935807430.8157538,
+    "rms": 33471684.606672723,
+    "cost": 33471684.606672723,
+    "n_evals": 223,
+    "n_leaves": 5,
+    "root_tau_final": 5.248607135800348
+   },
+   {
+    "index": 19,
+    "root_tau_seed": 5.7468113249254005,
+    "seed_rms": 1030918899.8077645,
+    "rms": 36175610.145335086,
+    "cost": 36175610.145335086,
+    "n_evals": 223,
+    "n_leaves": 5,
+    "root_tau_final": 5.7468113249254005
+   },
+   {
+    "index": 20,
+    "root_tau_seed": 6.07415444683974,
+    "seed_rms": 3173997280.7539134,
+    "rms": 1419168281.462146,
+    "cost": 1419168281.462146,
+    "n_evals": 223,
+    "n_leaves": 5,
+    "root_tau_final": 6.17415444683974
+   },
+   {
+    "index": 21,
+    "root_tau_seed": 6.477362843153179,
+    "seed_rms": 4163229978.596121,
+    "rms": 1363716599.8324118,
+    "cost": 1363716599.8324118,
+    "n_evals": 223,
+    "n_leaves": 5,
+    "root_tau_final": 6.677362843153178
+   }
+  ],
+  "n_canonical_positions_found": 22,
+  "position_filter": {
+   "min": null,
+   "max": null,
+   "explicit": 22
+  }
+ },
+ "finished": "2026-10-20T02:17:01",
+ "tree_file": "runs_atm5g/rootcomplete/g05_grid220_full_s3_tree.json"
+}
