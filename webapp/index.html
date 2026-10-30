@@ -156,7 +156,7 @@
     <div class="hint">Below this opacity dynamic range a group stays a single band instead of low/mid/high.
        <code>1</code> = always split (default).</div>
 
-    <label>Scoring window &nbsp;<span class="hint">(log₁₀ τ_Ros, lo → hi)<span id="win_intq_note" style="display:none"> — ignored by ∫Q</span></span></label>
+    <label>Scoring window &nbsp;<span class="hint">(log₁₀ τ_Ros, lo → hi)</span></label>
     <div class="opt-row" id="win_row">
       <span class="opt-n"><input type="number" id="win_lo" step="0.5" value="-5" /> to
         <input type="number" id="win_hi" step="0.5" value="3" /></span>
@@ -184,7 +184,8 @@
     <details id="qadv">
       <summary>Advanced optimizer settings &amp; stopping conditions</summary>
       <div class="adv-grid">
-        <label>metric <select id="qv_metric"><option value="rms">rms</option><option value="maxabs">max |Δ|</option><option value="int_q">∫Q</option></select></label>
+        <label>metric <select id="qv_metric"><option value="rms">rms</option><option value="maxabs">max |Δ|</option><option value="blend">rms+max blend</option></select></label>
+        <label>blend w <input type="number" id="qv_blend" min="0" max="1" step="0.1" value="0.5" title="blend weight w in [0,1]: (1-w)*rms + w*max|Δ| (0 = rms, 1 = max)" /></label>
         <label>beam width <input type="number" id="qv_beamwidth" min="1" max="12" value="3" title="rival tree topologies kept in parallel each grow round (1 = greedy)" /></label>
         <label>max &tau;-groups <input type="number" id="qv_maxgroups" min="2" max="8" value="5" /></label>
         <label>initial &tau;-bins <input type="number" id="qv_initbins" min="0" max="8" value="3" title="staged seeding: N equally-spaced tau cuts, polish tau, lambda-split bottom two (0 = off)" /></label>
@@ -202,7 +203,7 @@
         <label class="flag"><input type="checkbox" id="qv_pgl"> per-group-&lambda; seed</label>
       </div>
       <div class="hint" style="margin-top:6px">Stops: time (right of the button), max evals, target rms, or plateau
-         (rms stalled N evals). <code>0</code> = that stop is off. <b>∫Q</b> metric ignores the τ-window.</div>
+         (rms stalled N evals). <code>0</code> = that stop is off. Blend metric: (1−w)·rms + w·max|Δ|, same units.</div>
     </details>
     <div class="hint">Minimizes the Q_rad residual <em>directly</em> (full RTE per step, ~2.5&nbsp;s). Warm-starts
        from the current binning and loads the result when done.<a href="#" id="qcancel">cancel</a><br>
@@ -472,11 +473,11 @@ async function init() {
 }
 
 function setStatus(msg, err=false){ const s=$('status'); s.textContent=msg; s.className=err?'err':''; }
-// ∫Q ignores the scoring window: dim the inputs + show the note when it is the metric.
+// Blend metric weight: only applies when the metric is rms+max blend (w=0 → rms, w=1 → max).
 function syncWinIntq(){
-  const intq = $('qv_metric').value === 'int_q';
-  $('win_row').style.opacity = intq ? '0.45' : '';
-  $('win_intq_note').style.display = intq ? '' : 'none';
+  const blend = $('qv_metric').value === 'blend';
+  const el = $('qv_blend');
+  if (el) el.closest('label').style.opacity = blend ? '' : '0.45';
 }
 // Optimizer status line, shown under the Optimize Q_rad button + progress bar (not the global status).
 function setQStatus(msg, err=false){ const e=$('qstatus'); e.textContent=msg; e.style.color = err ? 'var(--bad)' : ''; }
@@ -596,6 +597,7 @@ async function qoptStart() {
     max_seconds: Math.max(20, Math.min(1800, parseInt($('qbudget').value,10)||1800)),
     window_lo: +$('win_lo').value, window_hi: +$('win_hi').value,
     metric: $('qv_metric').value,
+    metric_blend: parseFloat($('qv_blend').value) || 0,
     beam_width: parseInt($('qv_beamwidth').value,10) || 3,
     max_groups: parseInt($('qv_maxgroups').value,10) || undefined,
     initial_tau_bins: parseInt($('qv_initbins').value,10) || 0,

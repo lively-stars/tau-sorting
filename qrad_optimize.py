@@ -139,6 +139,7 @@ def make_evaluator(
     model,
     *,
     metric="rms",
+    metric_blend=0.5,
     empty_penalty=EMPTY_PENALTY,
     score_fn=None,
     on_eval=None,
@@ -156,16 +157,23 @@ def make_evaluator(
     (which would otherwise *lower* rms and let the search collapse groups). `model` selects
     the atmosphere passed through to `score_fn`; `window` (log10 tau_Ross (lo,hi)) narrows the
     rms/max_abs scoring range and is forwarded only when set, so an injected `score_fn` keeps
-    its 4-positional signature by default. `n_splits` (opacity segments per group) is likewise
+    its 4-positional signature by default. `metric` is rms | maxabs | blend, where blend is
+    (1 - metric_blend) * rms + metric_blend * max_abs (same units; 0 = rms, 1 = maxabs).
+    `n_splits` (opacity segments per group) is likewise
     forwarded only when set, so an injected `score_fn` without that keyword still works.
     `score_fn` is dependency-injected (defaults to
     qrad_core.score_binning) so the search logic is unit-testable against an analytic objective
     with no ODF. `state["n_evals"]` counts calls. `on_eval(n_evals, cost, raw_dict)` (optional)
     fires after every evaluation — used by the webapp for a live progress ticker.
     """
+    if metric not in ("rms", "maxabs", "blend"):
+        raise ValueError(f"metric must be rms|maxabs|blend, got {metric!r}")
+    if not 0.0 <= float(metric_blend) <= 1.0:
+        raise ValueError(f"metric_blend must be in [0, 1], got {metric_blend!r}")
     score = score_fn if score_fn is not None else qrad_core.score_binning
     state = {"n_evals": 0}
-    _key = {"rms": "rms", "maxabs": "max_abs", "int_q": "int_q_pct"}[metric]
+    _key = {"rms": "rms", "maxabs": "max_abs"}[metric] if metric != "blend" else None
+    _w = float(metric_blend)
     _kw = {} if window is None else {"window": (float(window[0]), float(window[1]))}
     if min_opacity_delta is not None:
         _kw["min_opacity_delta"] = float(min_opacity_delta)
@@ -184,7 +192,10 @@ def make_evaluator(
         # (tau, lambda, flags) / lambda_edges_per_tau branches are gone — those groupings are now
         # normalized to a tree before evaluation (see optimize_qrad's seeding shim).
         r = score(None, None, None, model, binning_tree=binning_tree, **_kw)
-        base = abs(float(r[_key]))
+        if _key is not None:
+            base = abs(float(r[_key]))
+        else:
+            base = (1.0 - _w) * abs(float(r["rms"])) + _w * abs(float(r["max_abs"]))
         cost = base * (1.0 + empty_penalty * int(r.get("n_empty", 0)))
         state["n_evals"] += 1
         if on_eval is not None:
@@ -2025,6 +2036,7 @@ def _new_search_context(
     *,
     model,
     metric,
+    metric_blend=0.5,
     empty_penalty,
     score_fn,
     on_eval,
@@ -2061,6 +2073,7 @@ def _new_search_context(
     evaluate, state = make_evaluator(
         model,
         metric=metric,
+        metric_blend=metric_blend,
         empty_penalty=empty_penalty,
         score_fn=score_fn,
         on_eval=_record_on_eval,
@@ -2122,6 +2135,7 @@ def optimize_qrad(
     grow=True,
     topo: bool | None = None,  # topology search (SPLIT/TRANSPLANT/REALLOC); None -> follow grow
     metric="rms",
+    metric_blend=0.5,  # blend weight w in [0, 1] for metric="blend": (1-w)*rms + w*max_abs
     min_gap_tau=MIN_GAP_TAU,
     min_gap_lam=MIN_GAP_LAM,
     empty_penalty=EMPTY_PENALTY,
@@ -2227,6 +2241,7 @@ def optimize_qrad(
     evaluate, state, budget, cfg, history, checkpoint, on_step = _new_search_context(
         model=model,
         metric=metric,
+        metric_blend=metric_blend,
         empty_penalty=empty_penalty,
         score_fn=score_fn,
         on_eval=on_eval,
@@ -2637,7 +2652,12 @@ def main(
     per_group_lambda: bool = typer.Option(
         False, "--per-group-lambda/--shared-lambda", help="Give each tau group its own lambda split."
     ),
-    metric: str = typer.Option("rms", "--metric", help="Objective: rms | maxabs | int_q."),
+    metric: str = typer.Option("rms", "--metric", help="Objective: rms | maxabs | blend."),
+    metric_blend: float = typer.Option(
+        0.5,
+        "--metric-blend",
+        help="Blend weight w in [0, 1] for --metric blend: (1-w)*rms + w*maxabs (0 = rms, 1 = maxabs).",
+    ),
     min_gap_tau: float = typer.Option(MIN_GAP_TAU, "--min-gap-tau"),
     min_gap_lam: float = typer.Option(MIN_GAP_LAM, "--min-gap-lam"),
     min_opacity_delta: float = typer.Option(
@@ -2757,8 +2777,8 @@ def main(
     root_alloc_dtau: float = typer.Option(0.2, "--root-alloc-dtau", help="Branch grid: tau step."),
     max_evals: int = typer.Option(400, "--max-evals"),
     max_seconds: float = typer.Option(1800.0, "--max-seconds"),
-    window_lo: float = typer.Option(-5.0, "--window-lo", help="Score rms over log10(tau_Ros) >= this."),
-    window_hi: float = typer.Option(3.0, "--window-hi", help="Score rms over log10(tau_Ros) <= this."),
+    window_lo: float = typer.Option(-5.0, "--window-lo", help="Score rms/maxabs over log10(tau_Ros) >= this."),
+    window_hi: float = typer.Option(3.0, "--window-hi", help="Score rms/maxabs over log10(tau_Ros) <= this."),
     target_rms: float = typer.Option(0.0, "--target-rms", help="Stop once rms <= this (0 = off)."),
     plateau_evals: int = typer.Option(0, "--plateau-evals", help="Stop if rms stalls this many evals (0 = off)."),
     grow_tol_rel: float = typer.Option(
@@ -2806,6 +2826,10 @@ def main(
         raise typer.BadParameter(f"model models/{model_name} is not valid: {report['error']}")
     if plot_every and not plot.strip():
         raise typer.BadParameter("--plot-every requires --plot (no directory to write frames to).")
+    if metric not in ("rms", "maxabs", "blend"):
+        raise typer.BadParameter(f"--metric must be rms|maxabs|blend, got {metric!r}")
+    if not 0.0 <= metric_blend <= 1.0:
+        raise typer.BadParameter(f"--metric-blend must be in [0, 1], got {metric_blend!r}")
 
     print("[startup] precomputing invariants (reads the ODF; ~10-30s)...")
     try:
@@ -2819,7 +2843,9 @@ def main(
     if len(flags) != n_tau:
         raise typer.BadParameter(f"--split-lambda has {len(flags)} entries, expected {n_tau}")
 
-    print(f"[qrad-opt] atmosphere=models/{model_name} metric={metric} beam_width={beam_width} grow={grow}")
+    print(
+        f"[qrad-opt] atmosphere=models/{model_name} metric={metric} blend={metric_blend} beam_width={beam_width} grow={grow}"
+    )
     print(f"[qrad-opt] start: tau={_fmt(tau_bin_edges)} lam={_fmt(lambda_bin_edges)} flags={_flags_str(flags)}")
 
     def _progress(tag, value, groups, n):
@@ -2903,6 +2929,7 @@ def main(
         grow=grow,
         topo=topo,
         metric=metric,
+        metric_blend=metric_blend,
         min_gap_tau=min_gap_tau,
         min_gap_lam=min_gap_lam,
         max_groups=max_groups,

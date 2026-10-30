@@ -237,6 +237,7 @@ def _run_qrad_opt(tau_edges, lambda_edges, flags, model, opt):
             grow=opt["grow"],
             topo=(None if opt.get("topo") is None else bool(opt["topo"])),
             metric=opt["metric"],
+            metric_blend=float(opt.get("metric_blend", 0.5)),
             beam_width=opt["beam_width"],
             max_seconds=opt["max_seconds"],
             max_evals=opt["max_evals"],
@@ -614,8 +615,14 @@ class Handler(BaseHTTPRequestHandler):
                     flags = qc.parse_split_lambda_flags(split_spec)
                 qc.reference(model)  # warm the chosen model's reference before threading
                 metric = req.get("metric", "rms")
-                if metric not in ("rms", "maxabs", "int_q"):
-                    raise ValueError(f"metric must be rms|maxabs|int_q, got {metric!r}")
+                if metric not in ("rms", "maxabs", "blend"):
+                    raise ValueError(f"metric must be rms|maxabs|blend, got {metric!r}")
+                try:
+                    metric_blend = float(req.get("metric_blend", 0.5))
+                except (TypeError, ValueError):
+                    raise ValueError(f"metric_blend must be a number in [0, 1], got {req.get('metric_blend')!r}")
+                if not 0.0 <= metric_blend <= 1.0:
+                    raise ValueError(f"metric_blend must be in [0, 1], got {metric_blend!r}")
                 target = req.get("target_rms")
                 opt = {
                     "grow": bool(req.get("grow", True)),
@@ -633,6 +640,7 @@ class Handler(BaseHTTPRequestHandler):
                     # the custom-seed predicate (_has_custom_seed) can see it
                     "split_lambda_spec": split_spec,
                     "metric": metric,
+                    "metric_blend": metric_blend,
                     "beam_width": max(1, int(req.get("beam_width", 3) or 3)),  # 1 = greedy grow, >= 2 = beam
                     # Budget fallbacks match the CLI (`qrad_optimize main --help`):
                     # batch runs get evals, interactive runs get the clock.

@@ -197,7 +197,8 @@ averaging, 2% the transfer solve), so it is a **run-and-wait / batch tool**, bou
 bands. Guardrails keep edges strictly increasing and above a per-axis min-gap, and an empty-band
 penalty stops the search from collapsing groups. `--split-lambda`, `--per-group-lambda`, and
 `--lambda-bin-edges` are **seed shapes** (not optimizer modes): once seeded, the grow/polish/topo
-reshapes the tree freely. Pick the objective with `--metric rms|maxabs|int_q` and the grow
+reshapes the tree freely. Pick the objective with `--metric rms|maxabs|blend` (blend:
+`(1-w)*rms + w*maxabs`, weight via `--metric-blend`) and the grow
 strategy with `--beam-width` (1 = greedy, ≥ 2 = beam); cap the leaf count with `--max-groups`.
 `--topo/--no-topo` runs the topology search independently of grow (default follows `--grow`), so
 `--no-grow --topo` restructures without beam growth.
