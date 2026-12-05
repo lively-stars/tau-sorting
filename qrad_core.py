@@ -644,7 +644,7 @@ def save_kappa_dat(
         clamped,
         n_bands,
         n_splits,
-        binning_tree=binning_tree,
+        binning_tree=tree if splits is not None else binning_tree,
         tau_per_lambda=tau_per_lambda,
     )
     written = str(path) if path is not None else name
