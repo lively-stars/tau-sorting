@@ -112,11 +112,14 @@ class TestPartitionSignature(unittest.TestCase):
         # [tau<1.0 & lam>=4.0] is empty ; [tau>=1.0] holds sub-bins 2,3 -> rank 1
         self.assertEqual(sig, (0, 0, 1, 1))
 
-    def test_out_of_window_subbins_are_minus_one(self):
-        tree = qo.tree_from_lpt([-0.63, 1.0], [[3.0, 5.0]])
+    def test_out_of_window_subbins(self):
+        # tau window [-0.63, 1.0] excludes sub-bins 2, 3 by depth, lambda window [3.0, 4.5]
+        # excludes sub-bin 3 by wavelength. The tau window is open-ended for membership
+        # (assign_tree extend_tau_window), so only the lambda-excluded sub-bin is -1.
+        tree = qo.tree_from_lpt([-0.63, 1.0], [[3.0, 4.5]])
         tau, wl = self._grid()
         sig = qo.partition_signature(tree, tau, wl)
-        self.assertEqual(sig, (0, 0, -1, -1))
+        self.assertEqual(sig, (0, 0, 0, -1))
 
     def test_same_partition_gives_the_same_signature(self):
         # a lam cut at 4.0 and one at 4.5 induce the same partition of this grid

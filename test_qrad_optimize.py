@@ -374,25 +374,34 @@ class TestTreeEquivalence(unittest.TestCase):
     def test_assign_tree_membership_self_consistent(self):
         # for several lpt binnings (incl. mixed split/unsplit tau groups) and thousands of
         # random (tau_rosseland, wavelength) points, every assigned sub-bin lies inside its leaf
-        # rectangle (>= lo, < hi) and out-of-window points are -1.
+        # rectangle (>= lo, < hi). With the strict window, out-of-window points are -1; with the
+        # default open-ended tau window, every in-lambda point is assigned and lies in its leaf
+        # rectangle once its tau is clamped into the window (the edge leaves are open-ended).
         rng = np.random.default_rng(7)
         n = 4000
         for tau_edges, lpt in self.LPT_CASES:
             with self.subTest(tau=tau_edges, lpt=lpt):
                 tau = [float(e) for e in tau_edges]
                 tree = qo.tree_from_lpt(tau, lpt)
-                tv = 10.0 ** (-rng.uniform(-1, 7, n))
+                tw = tree["window_tau"]
+                tv = 10.0 ** (-rng.uniform(-1, 8, n))  # straddles both tau window edges
                 wl = 10.0 ** (rng.uniform(3, 5, n)) / 1e8
-                bi = ts.assign_tree(tv, wl, tree["root"], tree["window_tau"], tree["window_lam"])
-                gte, gle = ts.build_group_specs_tree(tree["root"], tree["window_tau"], tree["window_lam"])
-                # sanity: most points land somewhere (not all rejected)
-                self.assertGreater((bi >= 0).sum(), n // 4)
+                gte, gle = ts.build_group_specs_tree(tree["root"], tw, tree["window_lam"])
                 xs = np.log10(wl * 1e8)
                 ys = -np.log10(np.clip(tv, 1e-300, None))
-                for i in np.flatnonzero(bi >= 0):
-                    te, le = gte[bi[i]], gle[bi[i]]
-                    self.assertTrue(te[0] <= ys[i] < te[1], (i, te.tolist(), ys[i]))
-                    self.assertTrue(le[0] <= xs[i] < le[1], (i, le.tolist(), xs[i]))
+                for extend in (False, True):
+                    bi = ts.assign_tree(tv, wl, tree["root"], tw, tree["window_lam"], extend_tau_window=extend)
+                    in_tau = (ys >= tw[0]) & (ys < tw[1])
+                    if extend:
+                        self.assertTrue((bi >= 0).all())  # nothing dropped for its depth
+                        yc = np.clip(ys, tw[0], np.nextafter(tw[1], -np.inf))
+                    else:
+                        np.testing.assert_array_equal(bi >= 0, in_tau)
+                        yc = ys
+                    for i in np.flatnonzero(bi >= 0):
+                        te, le = gte[bi[i]], gle[bi[i]]
+                        self.assertTrue(te[0] <= yc[i] < te[1], (extend, i, te.tolist(), ys[i]))
+                        self.assertTrue(le[0] <= xs[i] < le[1], (extend, i, le.tolist(), xs[i]))
 
     @staticmethod
     def _data_ready():

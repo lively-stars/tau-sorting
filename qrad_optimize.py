@@ -815,7 +815,8 @@ def partition_signature(tree, tau_rosseland, wl_centers) -> tuple[int, ...]:
     """Exact signature of the partition a tree induces on the sub-bin grid.
 
     The tuple is the leaf index of every sub-bin (in the ODF's sub-bin order), relabelled
-    by first occurrence, with -1 for the sub-bins outside the tree's window. Two trees
+    by first occurrence, with -1 for the sub-bins outside the tree's lambda window (the tau
+    window is open-ended for membership, see `tausort.assign_tree`). Two trees
     with the same signature induce the same partition and therefore score identically.
     Unlike `_tree_signature` (which rounds the rectangle corners to 3 decimals and can
     therefore collide for genuinely different partitions) this key is exact.

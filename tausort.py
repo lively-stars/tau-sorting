@@ -1658,14 +1658,24 @@ def assign_tree(
     root: dict,
     tau_window: tuple[float, float] | list[float],
     lambda_window: tuple[float, float] | list[float],
+    *,
+    extend_tau_window: bool = True,
 ) -> NDArray[np.int32]:
     """Assign each sub-bin to a guillotine-tree leaf group (vectorized).
 
     A sub-bin's coordinate is (x = log10 lambda[A], y = -log10 tau). Starting from the root
     rectangle, at each cut it goes to the lo child when its coordinate is ``< at`` else the hi
     child (the digitize(right=False) convention: a point on a cut lands in the hi child), down to
-    a leaf. Sub-bins outside the root rectangle are -1. Uses the RAW (un-clamped) ``tau_window``
-    for membership; the descriptor's top-edge clamp is applied separately by build_group_specs_tree.
+    a leaf. Uses the RAW (un-clamped) ``tau_window`` for membership; the descriptor's top-edge
+    clamp is applied separately by build_group_specs_tree.
+
+    ``extend_tau_window`` (default True): the tau window is widened, for membership only, to
+    cover every sub-bin inside the lambda window, so the deepest and shallowest tau leaves are
+    open-ended and no sub-bin is dropped for its depth -- as in tausort.c, whose outer band
+    limits are +-99. The tree's cuts and the caller's window are unchanged. Without it, a
+    sub-bin whose tau_lambda=1 level lands just outside the window is silently lost from every
+    band (e.g. 95 sub-bins of mean_atmosphere_group_09 at the -0.63 edge). Sub-bins outside the
+    lambda window are still -1.
 
     Returns int32[nsubbins] leaf group id in [0, n_groups) or -1, in lo-before-hi DFS order.
     """
@@ -1673,6 +1683,11 @@ def assign_tree(
     y_data = -np.log10(np.clip(tau_rosseland, 1.0e-300, None))  # -log10 tau
     tw0, tw1 = float(tau_window[0]), float(tau_window[1])
     lw0, lw1 = float(lambda_window[0]), float(lambda_window[1])
+    if extend_tau_window:
+        y_in_lam = y_data[(x_data >= lw0) & (x_data < lw1)]
+        if y_in_lam.size:
+            tw0 = min(tw0, float(y_in_lam.min()))
+            tw1 = max(tw1, float(np.nextafter(y_in_lam.max(), np.inf)))  # upper edge is exclusive
     group_index = np.full(x_data.shape, -1, dtype=np.int32)
     inside = np.flatnonzero((y_data >= tw0) & (y_data < tw1) & (x_data >= lw0) & (x_data < lw1))
 

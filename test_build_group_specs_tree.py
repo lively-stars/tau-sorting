@@ -43,10 +43,11 @@ class TestGuillotineBinning(unittest.TestCase):
 
     def test_assign_matches_descriptor_containment(self):
         # every assigned sub-bin must land in a group whose rectangle contains its (x, y),
-        # with the right=False convention (>= lo, < hi), and -1 iff outside the root rect.
+        # with the right=False convention (>= lo, < hi), and -1 iff outside the root rect
+        # (strict window: extend_tau_window=False; the open-ended default is tested below).
         pts = [(3.4, 0.5), (4.2, 0.5), (3.4, 3.0), (4.2, 3.0), (2.5, 1.0), (3.5, 8.0)]
         tau, wl = _subbins(pts)
-        g = assign_tree(tau, wl, _TREE, _WIN_TAU, _WIN_LAM)
+        g = assign_tree(tau, wl, _TREE, _WIN_TAU, _WIN_LAM, extend_tau_window=False)
         gte, gle = build_group_specs_tree(_TREE, _WIN_TAU, _WIN_LAM)
         expected = [0, 1, 2, 2, -1, -1]
         self.assertEqual(g.tolist(), expected)
@@ -56,6 +57,29 @@ class TestGuillotineBinning(unittest.TestCase):
             te, le = gte[g[i]], gle[g[i]]
             self.assertTrue(te[0] <= y < te[1], f"pt {i} y={y} not in tau {te}")
             self.assertTrue(le[0] <= x < le[1], f"pt {i} x={x} not in lam {le}")
+
+    def test_tau_window_extends_to_cover_all_subbins(self):
+        # Default: sub-bins deeper than the window (y < -0.63) join the deepest tau leaf and
+        # sub-bins shallower than it (y >= 7) join the shallowest one, following the cuts —
+        # none is dropped for its depth (tausort.c's outer band limits are +-99). Sub-bins
+        # outside the lambda window stay -1.
+        pts = [(3.4, -0.71), (4.2, -2.0), (3.5, 8.0), (4.9, 7.0), (2.5, -0.71), (3.4, 0.5)]
+        tau, wl = _subbins(pts)
+        g = assign_tree(tau, wl, _TREE, _WIN_TAU, _WIN_LAM)
+        self.assertEqual(g.tolist(), [0, 1, 2, 2, -1, 0])
+        # the strict window drops the four out-of-window depths
+        g_strict = assign_tree(tau, wl, _TREE, _WIN_TAU, _WIN_LAM, extend_tau_window=False)
+        self.assertEqual(g_strict.tolist(), [-1, -1, -1, -1, -1, 0])
+
+    def test_tau_window_extension_leaves_in_window_assignment_unchanged(self):
+        # when every sub-bin already lies inside the window, the extension is a no-op
+        rng = np.random.default_rng(3)
+        pts = list(zip(rng.uniform(3.0, 5.0, 500), rng.uniform(-0.63, 7.0, 500)))
+        tau, wl = _subbins(pts)
+        np.testing.assert_array_equal(
+            assign_tree(tau, wl, _TREE, _WIN_TAU, _WIN_LAM),
+            assign_tree(tau, wl, _TREE, _WIN_TAU, _WIN_LAM, extend_tau_window=False),
+        )
 
     def test_empty_leaf_id_alignment(self):
         # tree: cut lam@3.8 -> {lo: leaf0, hi: cut tau@1.23 -> (leaf1, leaf2)}.
